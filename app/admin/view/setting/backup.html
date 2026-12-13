@@ -1,0 +1,39 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" onclick="return confirm('将使用 mysqldump 导出整库，确认开始备份？')" href="/index.php/admin/setting/backupDo">立即备份数据库</a>
+    <a class="btn" href="/index.php/admin/setting/customSetting">自定义配置</a>
+    <span style="color:#8d97a5;">备份文件保存于 runtime/databak/，还原会用备份覆盖当前数据库，请谨慎操作</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>备份文件</th>
+            <th style="width:110px;">大小</th>
+            <th style="width:180px;">备份时间</th>
+            <th style="width:230px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="files" item="v">
+            <tr>
+                <td>{$v.file}</td>
+                <td>{$v.size_text}</td>
+                <td>{:date('Y-m-d H:i:s', $v['time'])}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/setting/backupDown?file={$v.file}">下载</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('还原会用该备份覆盖当前数据库，且不可撤销，确认继续？')" href="/index.php/admin/setting/backupRestore?file={$v.file}">还原</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该备份文件？')" href="/index.php/admin/setting/backupDel?file={$v.file}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="files"><tr><td colspan="4" class="empty">暂无备份文件，点击「立即备份数据库」生成</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

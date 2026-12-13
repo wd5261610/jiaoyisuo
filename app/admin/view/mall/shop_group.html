@@ -1,0 +1,39 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <span style="color:#8d97a5;">商户等级决定商家可发布商品数量、入驻价格与平台手续费比例</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>等级</th>
+            <th>等级名称</th>
+            <th>可发布商品数</th>
+            <th>入驻费用</th>
+            <th>手续费比例</th>
+            <th style="width:120px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="list" item="v">
+            <tr>
+                <td>{$v.groupid}</td>
+                <td>{$v.level}</td>
+                <td><b>{$v.name}</b></td>
+                <td>{$v.goosnum}</td>
+                <td>{$v.price}</td>
+                <td>{$v.shouxu}%</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/mall/shopGroupForm?groupid={$v.groupid}">修改</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="list"><tr><td colspan="7" class="empty">暂无商户等级</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

@@ -1,0 +1,74 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/project/applies" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="st">
+            <option value="-1" <if condition="$st eq '-1'">selected</if>>全部状态</option>
+            <option value="0" <if condition="$st eq '0'">selected</if>>待审核</option>
+            <option value="1" <if condition="$st eq '1'">selected</if>>已通过</option>
+            <option value="2" <if condition="$st eq '2'">selected</if>>已拒绝</option>
+        </select>
+        <button type="submit" class="btn primary">筛选</button>
+        <a class="btn" href="/index.php/admin/project/applies">重置</a>
+        <a class="btn" href="/index.php/admin/project/index">返回项目管理</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>申请人</th>
+            <th>项目名称</th>
+            <th>分类</th>
+            <th>目标金额</th>
+            <th>每份金额</th>
+            <th>收益率</th>
+            <th>周期</th>
+            <th>联系方式</th>
+            <th>状态</th>
+            <th>申请时间</th>
+            <th style="width:160px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.username}</b></td>
+                <td style="white-space:normal;max-width:240px;">
+                    {$v.title}
+                    <div style="color:#a0a9b5;font-size:12px;">{$v.intro}</div>
+                </td>
+                <td><if condition="$v['cate'] eq ''">-<else />{$v.cate}</if></td>
+                <td>{$v.target_amount}</td>
+                <td>{$v.unit_amount}</td>
+                <td>{$v.return_rate}%</td>
+                <td>{$v.period_days} 天</td>
+                <td>{$v.contact}</td>
+                <td>
+                    <if condition="$v['status'] eq 0"><span class="tag gray">待审核</span></if>
+                    <if condition="$v['status'] eq 1"><span class="tag">已通过</span></if>
+                    <if condition="$v['status'] eq 2"><span class="tag red">已拒绝</span></if>
+                </td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+                <td>
+                    <if condition="$v['status'] eq 0">
+                        <a class="link-blue" onclick="return confirm('确认通过该申请？将自动生成帮扶项目。')" href="/index.php/admin/project/auditApply?id={$v.id}&st=1">通过</a>
+                        &nbsp;|&nbsp;
+                        <a class="link-danger" onclick="return confirm('确认拒绝该申请？')" href="/index.php/admin/project/auditApply?id={$v.id}&st=2">拒绝</a>
+                    </if>
+                    <if condition="$v['status'] eq 1 and $v['project_id'] gt 0">
+                        <a class="link-blue" href="/index.php/admin/project/form?id={$v.project_id}">查看项目</a>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="12" class="empty">暂无项目申请</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

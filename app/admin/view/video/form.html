@@ -1,0 +1,63 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/video/save" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>视频标题</label>
+        <div class="ctrl">
+            <input type="text" name="title" value="{$vo.title|default=''}" style="min-width:460px;" placeholder="如：新手必看：矿机收益怎么算" />
+        </div>
+    </div>
+    <div class="form-row">
+        <label>视频链接</label>
+        <div class="ctrl" style="flex-direction:column;align-items:flex-start;gap:6px;">
+            <input type="text" name="url" value="{$vo.url|default=''}" style="min-width:560px;" placeholder="https://... .mp4 或 B站 / YouTube 视频页地址" />
+            <span class="tip" style="line-height:1.9;">
+                1. 视频直链（.mp4 / .m3u8），前台直接用播放器播放；<br />
+                2. B 站视频地址（含 BV 号），自动转为嵌入播放器；<br />
+                3. YouTube 视频地址，自动转为嵌入播放器；<br />
+                4. 其他平台请填写 iframe 嵌入地址（如腾讯视频、优酷分享链接）。
+            </span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>视频封面</label>
+        <div class="ctrl">
+            <input type="file" name="cover" />
+            <if condition="!empty($vo['cover'])">
+                <img src="/Public/Videouploads/{$vo.cover}" style="height:48px;border-radius:3px;" />
+            </if>
+            <span class="tip">建议 16:9，jpg/png，3MB 以内</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>视频简介</label>
+        <div class="ctrl">
+            <textarea name="intro" rows="4" style="min-width:560px;height:auto;padding:8px 10px;">{$vo.intro|default=''}</textarea>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>状态</label>
+        <div class="ctrl">
+            <select name="status">
+                <option value="1" <if condition="empty($vo) or $vo['status'] neq 0">selected</if>>上架</option>
+                <option value="0" <if condition="!empty($vo) and $vo['status'] eq 0">selected</if>>下架</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>排序</label>
+        <div class="ctrl">
+            <input type="text" name="sort" value="{$vo.sort|default=0}" style="width:80px;" />
+            <span class="tip">数字越小越靠前</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/video/index">返回列表</a>
+    </div>
+</form>
+</block>

@@ -1,0 +1,40 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn" href="/index.php/admin/notice/msgReceive">收件箱</a>
+    <span style="color:#8d97a5;">平台管理员发出的留言，以及已回复过的会员留言</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:60px;">ID</th>
+            <th style="width:140px;">会员</th>
+            <th>主题</th>
+            <th>留言内容</th>
+            <th>平台回复</th>
+            <th style="width:150px;">发送时间</th>
+            <th style="width:150px;">回复时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.from}</b></td>
+                <td>{$v.subject}</td>
+                <td style="white-space:normal;max-width:300px;color:#5d6875;">{$v.content}</td>
+                <td style="white-space:normal;max-width:300px;">
+                    <if condition="$v['reply'] neq ''">{$v.reply}<else /><span class="tag gray">未回复</span></if>
+                </td>
+                <td>{:date('Y-m-d H:i:s', $v['sendtime'])}</td>
+                <td><if condition="$v['writetime'] gt 0">{:date('Y-m-d H:i:s', $v['writetime'])}<else />-</if></td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="7" class="empty">暂无发件记录</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

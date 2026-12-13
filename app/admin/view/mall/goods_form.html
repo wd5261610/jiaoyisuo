@@ -1,0 +1,58 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/mall/goodsSave" enctype="multipart/form-data">
+    <input type="hidden" name="gid" value="{$vo.gid|default=''}" />
+
+    <div class="form-row">
+        <label>商品名称</label>
+        <div class="ctrl"><input type="text" name="gname" value="{$vo.gname|default=''}" style="min-width:420px;" /></div>
+    </div>
+    <div class="form-row">
+        <label>商品图片</label>
+        <div class="ctrl">
+            <input type="file" name="gpic" />
+            <if condition="!empty($vo['gpic'])">
+                <img src="/Public/Goodsuploads/{$vo.gpic}" style="height:56px;border-radius:4px;" />
+            </if>
+            <span class="tip">jpg / png / gif，2MB 以内</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>商品简介</label>
+        <div class="ctrl"><input type="text" name="gintroduce" value="{$vo.gintroduce|default=''}" style="min-width:520px;" /></div>
+    </div>
+    <div class="form-row">
+        <label>兑换价格</label>
+        <div class="ctrl"><input type="text" name="goldprice" value="{$vo.goldprice|default=0}" style="width:120px;" /> 金币<span class="tip">必填，须大于 0</span></div>
+    </div>
+    <div class="form-row">
+        <label>市场价格</label>
+        <div class="ctrl"><input type="text" name="gprice" value="{$vo.gprice|default=0}" style="width:120px;" /> 元<span class="tip">留空或 0 时自动等于兑换价格</span></div>
+    </div>
+    <div class="form-row">
+        <label>库存</label>
+        <div class="ctrl"><input type="text" name="goodnums" value="{$vo.goodnums|default=0}" style="width:120px;" /> 件</div>
+    </div>
+    <div class="form-row">
+        <label>规格说明</label>
+        <div class="ctrl">
+            <textarea name="gspecifications" rows="3" style="min-width:520px;height:auto;padding:8px 10px;">{$vo.gspecifications|default=''}</textarea>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>状态</label>
+        <div class="ctrl">
+            <select name="issale">
+                <option value="1" <if condition="empty($vo) or $vo['issale'] eq 1">selected</if>>直接上架（在售）</option>
+                <option value="0" <if condition="!empty($vo) and $vo['issale'] eq 0">selected</if>>存入仓库（不展示）</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/mall/goods">返回列表</a>
+    </div>
+</form>
+</block>

@@ -1,0 +1,46 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <strong>会员等级</strong>
+    <span class="tip" style="color:#8d97a5;">等级由低到高排列，改名与参数调整后立即生效</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:70px;">编号</th>
+            <th style="width:70px;">level 级</th>
+            <th>会员组名称</th>
+            <th>直推人数</th>
+            <th>团队人数</th>
+            <th>团队算力</th>
+            <th>可拥有算力</th>
+            <th>出币倍数</th>
+            <th>交易手续费</th>
+            <th>团队收益</th>
+            <th style="width:90px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="list" item="v">
+            <tr>
+                <td>{$v.groupid}</td>
+                <td>{$v.level}</td>
+                <td><b>{$v.name}</b></td>
+                <td>{$v.tjjnum}</td>
+                <td>{$v.teamnum}</td>
+                <td>{$v.teamsuanli}</td>
+                <td>{$v.mysuanli}</td>
+                <td>{$v.csbl}</td>
+                <td>{$v.shouxu}</td>
+                <td>{$v.ldj} 代</td>
+                <td><a class="link-blue" href="/index.php/admin/member/editGroup?groupid={$v.groupid}">查看修改</a></td>
+            </tr>
+        </foreach>
+        <empty name="list"><tr><td colspan="11" class="empty">暂无会员等级</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

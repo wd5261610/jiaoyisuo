@@ -1,0 +1,104 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/project/index" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="项目名称" />
+        <select name="st">
+            <option value="-1" <if condition="$st eq '-1'">selected</if>>全部状态</option>
+            <option value="1" <if condition="$st eq '1'">selected</if>>进行中</option>
+            <option value="2" <if condition="$st eq '2'">selected</if>>已结束</option>
+            <option value="3" <if condition="$st eq '3'">selected</if>>已结算</option>
+            <option value="0" <if condition="$st eq '0'">selected</if>>已下架</option>
+        </select>
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/project/index">重置</a>
+        <a class="btn primary" href="/index.php/admin/project/form">新增项目</a>
+        <a class="btn" href="/index.php/admin/project/supports">帮扶记录</a>
+        <a class="btn" href="/index.php/admin/project/applies">项目申请</a>
+        <a class="btn" href="/index.php/admin/project/stats">统计报表</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>封面</th>
+            <th>项目名称</th>
+            <th>分类</th>
+            <th>目标金额</th>
+            <th>已帮扶</th>
+            <th>进度</th>
+            <th>每份</th>
+            <th>收益率</th>
+            <th>周期</th>
+            <th>结算方式</th>
+            <th>时间</th>
+            <th>笔数</th>
+            <th>状态</th>
+            <th>排序</th>
+            <th style="width:200px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <if condition="$v['cover']">
+                        <img src="/Public/Projectuploads/{$v.cover}" style="width:64px;height:36px;object-fit:cover;border-radius:3px;" />
+                    <else />-</if>
+                </td>
+                <td style="white-space:normal;max-width:260px;">
+                    <b>{$v.title}</b>
+                    <div style="color:#a0a9b5;font-size:12px;">{$v.intro}</div>
+                </td>
+                <td><if condition="$v['cate'] eq ''">-<else />{$v.cate}</if></td>
+                <td>{$v.target_amount}</td>
+                <td>{$v.raised_amount}</td>
+                <td style="min-width:90px;">
+                    <div style="height:6px;background:#eef1f5;border-radius:3px;overflow:hidden;">
+                        <div style="height:6px;width:{$v.percent}%;background:#f7971e;"></div>
+                    </div>
+                    <span style="font-size:11px;color:#8d97a5;">{$v.percent}%</span>
+                </td>
+                <td>{$v.unit_amount}</td>
+                <td>{$v.return_rate}%</td>
+                <td>{$v.period_days} 天</td>
+                <td><if condition="$v['settle_type'] eq 1"><span class="tag blue">按日发放</span><else /><span class="tag gray">到期一次性</span></if></td>
+                <td>{$v.time_text}</td>
+                <td>{$v.support_count}</td>
+                <td>
+                    <if condition="$v['status'] eq 1"><span class="tag">进行中</span></if>
+                    <if condition="$v['status'] eq 2"><span class="tag gray">已结束</span></if>
+                    <if condition="$v['status'] eq 3"><span class="tag blue">已结算</span></if>
+                    <if condition="$v['status'] eq 0"><span class="tag red">已下架</span></if>
+                </td>
+                <td>{$v.sort}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/project/form?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" onclick="return confirm('确认上架/下架该项目？')" href="/index.php/admin/project/toggle?id={$v.id}">上下架</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="/index.php/admin/project/supports?pid={$v.id}">记录</a>
+                    <if condition="$v['settle_type'] eq 1 and $v['status'] neq 3">
+                        <br />
+                        <a class="link-blue" onclick="return confirm('确认发放截至今日的每日收益？')" href="/index.php/admin/project/payDaily?id={$v.id}">发收益</a>
+                    </if>
+                    <if condition="$v['status'] neq 3">
+                        &nbsp;|&nbsp;
+                        <a class="link-danger" onclick="return confirm('确认结算该项目？将向所有待结算记录发放本金+收益，且不可撤销。')" href="/index.php/admin/project/settle?id={$v.id}">结算</a>
+                    </if>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该项目？已有帮扶记录的项目不能删除。')" href="/index.php/admin/project/del?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="16" class="empty">暂无项目，点击「新增项目」创建</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

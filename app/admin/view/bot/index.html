@@ -1,0 +1,79 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box" style="display:block;">
+    <div style="margin-bottom:10px;color:#6b7684;">
+        机器人在交易大厅自动挂买单/卖单营造活跃度，并自动买入真实用户的出售单（仅结算真实用户一侧，不影响真实会员的机器人账户）。
+    </div>
+    <form method="post" action="/index.php/admin/bot/save" style="display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;">
+        <label><input type="checkbox" name="open" value="1" <if condition="$conf['open'] eq 1">checked</if> /> 启用机器人</label>
+        <label><input type="checkbox" name="auto_deal" value="1" <if condition="$conf['auto_deal'] eq 1">checked</if> /> 自动成交真实卖单</label>
+        <label>目标挂单总数 <input type="text" name="target" value="{$conf.target}" style="width:70px;" /></label>
+        <label>求购占比% <input type="text" name="buy_ratio" value="{$conf.buy_ratio}" style="width:60px;" /></label>
+        <label>数量区间 <input type="text" name="num_min" value="{$conf.num_min}" style="width:60px;" /> ~ <input type="text" name="num_max" value="{$conf.num_max}" style="width:60px;" /></label>
+        <label>单价区间 <input type="text" name="price_min" value="{$conf.price_min}" style="width:70px;" /> ~ <input type="text" name="price_max" value="{$conf.price_max}" style="width:70px;" /> <span style="color:#9aa4b2;">(0=沿用全局)</span></label>
+        <label>围绕现价浮动 <input type="text" name="price_float" value="{$conf.price_float}" style="width:60px;" /> <span style="color:#9aa4b2;">(0.05=±5%)</span></label>
+        <label>挂单存活(分钟) <input type="text" name="keep_minutes" value="{$conf.keep_minutes}" style="width:70px;" /></label>
+        <label>每次最多成交 <input type="text" name="deal_max_per_run" value="{$conf.deal_max_per_run}" style="width:60px;" /> 单</label>
+        <button type="submit" class="btn primary">保存配置</button>
+    </form>
+</div>
+
+<div class="filter-box" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+    <form method="post" action="/index.php/admin/bot/generate" onsubmit="return confirm('按当前配置生成一批机器人挂单？')">
+        <button type="submit" class="btn primary">一键生成一批</button>
+    </form>
+    <form method="post" action="/index.php/admin/bot/run" onsubmit="return confirm('立即执行一次：清理过期 + 补足挂单 + 自动成交？')">
+        <button type="submit" class="btn">立即执行一次</button>
+    </form>
+    <form method="post" action="/index.php/admin/bot/clear" onsubmit="return confirm('确认清理全部机器人挂单？（不影响真实用户订单）')">
+        <button type="submit" class="btn">清理全部机器人挂单</button>
+    </form>
+    <span style="color:#6b7684;">
+        当前机器人挂单：求购 <b>{$stats.bot_buy}</b> 条 / 出售 <b>{$stats.bot_sell}</b> 条；累计完成 <b>{$stats.bot_done}</b> 条。
+        真实待成交：求购 <b>{$stats.real_buy}</b> / 出售 <b>{$stats.real_sell}</b>。
+    </span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>方向</th>
+            <th>单价</th>
+            <th>数量</th>
+            <th>金额</th>
+            <th>机器人账号</th>
+            <th>等级</th>
+            <th>状态</th>
+            <th>挂单时间</th>
+            <th>成交时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <if condition="$v['datatype'] eq 'qglkb'"><span class="tag">求购</span><else /><span class="tag gray">出售</span></if>
+                </td>
+                <td>{$v.danjia}</td>
+                <td>{$v.lkb}</td>
+                <td>{$v.jb}</td>
+                <td>{$v.p_user}</td>
+                <td>{$v.p_level}</td>
+                <td>
+                    <if condition="$v['zt'] eq 0">待成交</if>
+                    <if condition="$v['zt'] eq 1">交易中</if>
+                    <if condition="$v['zt'] eq 2">已完成</if>
+                </td>
+                <td>{$v.date}</td>
+                <td>{$v.jydate}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="10" class="empty">暂无机器人挂单，可点击「一键生成一批」</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

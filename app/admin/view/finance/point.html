@@ -1,0 +1,44 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/point" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/point">重置</a>
+        <span style="color:#8d97a5;">会员之间的转账记录</span>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>会员编号</th>
+            <th>资金变动</th>
+            <th>余额</th>
+            <th>时间</th>
+            <th>描述</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.member}</td>
+                <td>
+                    <if condition="$v['adds'] gt 0"><span style="color:#1f8a4c;">+{$v.adds}</span></if>
+                    <if condition="$v['reduce'] gt 0"><span style="color:#c0392b;">-{$v.reduce}</span></if>
+                </td>
+                <td>{$v.balance}</td>
+                <td>{:date('Y-m-d H:i:s', $v['addtime'])}</td>
+                <td style="white-space:normal;max-width:380px;">{$v.desc}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="6" class="empty">暂无转账记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

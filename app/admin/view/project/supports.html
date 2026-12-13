@@ -1,0 +1,55 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/project/supports" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="pid">
+            <option value="0">全部项目</option>
+            <foreach name="projects" item="p">
+                <option value="{$p.id}" <if condition="$pid eq $p['id']">selected</if>>{$p.title}</option>
+            </foreach>
+        </select>
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/project/supports">重置</a>
+        <a class="btn" href="/index.php/admin/project/index">返回项目管理</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>项目</th>
+            <th>会员账号</th>
+            <th>份数</th>
+            <th>出资金额</th>
+            <th>预期收益</th>
+            <th>本金+收益</th>
+            <th>状态</th>
+            <th>参与时间</th>
+            <th>结算时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.project_title}</td>
+                <td><b>{$v.username}</b></td>
+                <td>{$v.shares}</td>
+                <td>{$v.amount}</td>
+                <td>{$v.expect_return}</td>
+                <td style="color:#c0392b;">{$v.total_return}</td>
+                <td><if condition="$v['status'] eq 1"><span class="tag blue">已结算</span><else /><span class="tag">已参与</span></if></td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+                <td><if condition="$v['settle_time'] gt 0">{:date('Y-m-d H:i', $v['settle_time'])}<else />-</if></td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="10" class="empty">暂无帮扶记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

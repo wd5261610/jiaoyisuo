@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>个人设置</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f4f5f9;padding-bottom:30px;}
+        .card{width:92%;margin:14px auto 0;background:#fff;border-radius:12px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+        .avatar-wrap{text-align:center;padding:10px 0 6px;}
+        .avatar{width:84px;height:84px;border-radius:50%;margin:0 auto;overflow:hidden;background:#f0edff;display:flex;align-items:center;justify-content:center;color:#7b6cf6;font-size:30px;font-weight:700;position:relative;border:2px solid #e8e4ff;}
+        .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+        .avatar-tip{font-size:12px;color:#999;margin-top:8px;}
+        .field{display:flex;align-items:center;padding:14px 0;border-bottom:1px solid #f4f4f8;}
+        .field:last-of-type{border-bottom:0;}
+        .field .k{width:80px;font-size:14px;color:#333;flex:none;}
+        .field input{flex:1;border:0;outline:none;font-size:15px;color:#333;background:transparent;text-align:right;}
+        .field input::placeholder{color:#c0c0cc;}
+        .save-btn{display:block;width:92%;margin:20px auto 0;height:46px;line-height:46px;text-align:center;border:0;border-radius:23px;font-size:16px;color:#fff;background:linear-gradient(135deg,#6a5cf5,#9b8cff);box-shadow:0 6px 16px rgba(106,92,245,.28);}
+        .hint{font-size:12px;color:#999;line-height:1.9;padding:0 4px;}
+    </style>
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">个人设置</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<form method="post" action="{:U('Index/PersonalSet/saveProfile')}" enctype="multipart/form-data" id="profileForm">
+    <div class="card">
+        <div class="avatar-wrap">
+            <label for="avatarFile">
+                <div class="avatar" id="avatarBox">
+                    <if condition="$member['avatar']">
+                    <img src="/Public/Avataruploads/{$member.avatar}" id="avatarImg" />
+                    <else />
+                    <span id="avatarText">{$member.uname|mb_substr=0,1,'utf-8'}</span>
+                    </if>
+                </div>
+            </label>
+            <input type="file" id="avatarFile" name="avatar" accept="image/*" style="display:none;" />
+            <div class="avatar-tip">点击头像更换（jpg/png，2MB 以内）</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="field">
+            <span class="k">昵称</span>
+            <input type="text" name="name" value="{$member.uname}" placeholder="请输入昵称" maxlength="20" />
+        </div>
+        <div class="field">
+            <span class="k">手机号</span>
+            <input type="tel" name="mobile" value="{$member.username}" placeholder="请输入手机号" maxlength="11" />
+        </div>
+    </div>
+
+    <button type="submit" class="save-btn">保存修改</button>
+</form>
+
+<div class="card" style="margin-top:14px;">
+    <div class="hint">
+        1. 手机号同时作为登录账号，修改后请使用新手机号登录。<br />
+        2. 头像更换后立即生效，昵称最多 20 个字。<br />
+        3. 如需修改登录密码，请前往「安全设置」。
+    </div>
+</div>
+
+<script>
+document.getElementById('avatarFile').onchange = function () {
+    var f = this.files && this.files[0];
+    if (!f) { return; }
+    if (f.size > 2 * 1024 * 1024) { alert('图片不能超过 2MB'); this.value = ''; return; }
+    var reader = new FileReader();
+    reader.onload = function (e) {
+        var box = document.getElementById('avatarBox');
+        box.innerHTML = '<img src="' + e.target.result + '" />';
+    };
+    reader.readAsDataURL(f);
+};
+</script>
+</body>
+</html>

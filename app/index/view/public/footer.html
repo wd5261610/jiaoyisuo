@@ -1,0 +1,157 @@
+<link href="/Public/kj/css/swiper.min.css" type="text/css" rel="stylesheet">
+<link href="/Public/kj/css/style.css" type="text/css" rel="stylesheet">
+<style>
+	/* 底部导航统一用 px 固定尺寸，避免不同页面缺少 rem.js 时尺寸错乱 */
+	.footer{
+		width:100%;
+		height:77px;
+		background:#fff;
+		border-top:1px solid #e0e0e0;
+		position:fixed;
+		bottom:0;
+		left:0;
+		z-index:100;
+		float:none;
+	}
+	.footer ul{
+		margin:0;
+		padding:0;
+		list-style:none;
+		overflow:hidden;
+	}
+	.footer ul li{
+		width:20%;
+		float:left;
+		text-align:center;
+		padding-top:5px;
+		list-style:none;
+	}
+	.footer ul li a{
+		display:block;
+		color:#999;
+		text-decoration:none;
+	}
+	.footer ul li span{
+		display:inline-block;
+		height:37px;
+	}
+	.footer ul li .icn1{
+		width:30px;
+		background:url("/Public/kj/img/fotricn1.png") no-repeat center bottom;
+		background-size:30px;
+	}
+	.footer ul li .icn2{
+		width:46px;
+		background:url("/Public/kj/img/fotricn2.png") no-repeat center bottom;
+		background-size:46px;
+	}
+	.footer ul li .icn3{
+		width:30px;
+		background:url("/Public/kj/img/fotricn3.png") no-repeat center bottom;
+		background-size:30px;
+	}
+	.footer ul li .icn4{
+		width:26px;
+		background:url("/Public/kj/img/fotricn4.png") no-repeat center bottom;
+		background-size:26px;
+	}
+	.footer ul li p{
+		font-size:15px;
+		line-height:16px;
+		margin:2px 0 0;
+		color:#999;
+	}
+	/* 中间商城按钮 */
+	.footer ul li.nav-shop{
+		padding-top:0;
+	}
+	.footer ul li.nav-shop a{
+		display:block;
+	}
+	.footer ul li.nav-shop .shop-ico{
+		width:50px;
+		height:50px;
+		margin:-13px auto 2px;
+		border-radius:50%;
+		background:linear-gradient(135deg, #a45ad0 0%, #c98ae0 100%);
+		box-shadow:0 5px 13px rgba(164,90,208,.38);
+		display:flex;
+		align-items:center;
+		justify-content:center;
+		border:2px solid #fff;
+		box-sizing:border-box;
+		position:relative;
+		z-index:3;
+	}
+	.footer ul li.nav-shop .shop-ico svg{
+		width:26px;
+		height:26px;
+		display:block;
+	}
+	.footer ul li.nav-shop p{
+		margin-top:0;
+	}
+		/* ===== 底部导航修复：flex 均分 + 当前页高亮 ===== */
+		.footer{height:auto!important;min-height:60px!important;width:100%!important;left:0!important;margin-left:0!important;right:0!important;}
+		.footer ul{display:flex!important;width:100%!important;overflow:visible!important;}
+		.footer ul li{display:block!important;width:auto!important;flex:1 1 20%!important;float:none!important;padding:6px 0 4px!important;box-sizing:border-box;}
+		.footer ul li a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;color:#8a93a8!important;}
+		.footer ul li span{height:28px!important;width:28px!important;background-position:center!important;background-size:26px!important;}
+		.footer ul li .icn1{width:28px!important;background-size:26px!important;}
+		.footer ul li .icn2{width:44px!important;background-size:42px!important;}
+		.footer ul li .icn3{width:28px!important;background-size:26px!important;}
+		.footer ul li .icn4{width:26px!important;background-size:24px!important;}
+		.footer ul li p{font-size:12px!important;line-height:18px!important;margin:2px 0 0!important;color:#8a93a8!important;}
+		.footer ul li.nav-shop{padding-top:0!important;}
+		.footer ul li.nav-shop a{justify-content:flex-start!important;}
+		.footer ul li.nav-shop .shop-ico{width:46px!important;height:46px!important;margin:-14px auto 2px!important;background-size:auto!important;}
+		.footer ul li.nav-shop .shop-ico svg{width:24px!important;height:24px!important;}
+		.footer ul li.active p{color:#5b6cff!important;font-weight:600!important;}
+		.footer ul li.active .icn1{background-image:url("/Public/kj/img/fotricn1-1.png")!important;}
+		.footer ul li.active .icn2{background-image:url("/Public/kj/img/fotricn2-2.png")!important;}
+		.footer ul li.active .icn3{background-image:url("/Public/kj/img/fotricn3-3.png")!important;}
+		.footer ul li.active .icn4{background-image:url("/Public/kj/img/fotricn4-4.png")!important;}
+</style>
+<div class="footer">
+    <ul>
+        <li><a href="/index.php/index/emoney/shouye"> <span class="icn1"></span>
+            <p>首页</p></a></li>
+        <li><a href="/index.php/index/shop/plist"> <span class="icn2"></span>
+            <p>矿机商场</p></a></li>
+        <li class="nav-shop"><a href="/index.php/index/shop/shopmarket"> <span class="shop-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"></path></svg></span>
+            <p>商城</p></a></li>
+        <li><a href="/index.php/index/emoney/index"> <span class="icn3"></span>
+            <p>交易中心</p></a></li>
+        <li><a href="/index.php/index/index/index"> <span class="icn4"></span>
+            <p>个人中心</p></a></li>
+    </ul>
+</div>
+<!--底部结束-->
+<script src="/Public/gec/reg/js/jquery-1.11.3.min.js"></script>
+<script src="/Public/gec/web/js/jquery-weui.min.js"></script>
+<script>
+(function(){
+	try{
+		var p=location.pathname;
+		var m=p.match(/\/index\.php\/([a-zA-Z_]+)\/([a-zA-Z_]+)/);
+		if(!m) return;
+		var want=(m[1]+'/'+m[2]).toLowerCase();
+		var map={
+			'emoney/shouye':'/emoney/shouye',
+			'shop/plist':'/shop/plist',
+			'shop/shopmarket':'/shop/shopmarket',
+			'emoney/index':'/emoney/index',
+			'index/index':'/index/index'
+		};
+		var href=map[want];
+		if(!href) return;
+		var lis=document.querySelectorAll('.footer ul li');
+		for(var i=0;i<lis.length;i++){
+			var a=lis[i].querySelector('a');
+			if(a && a.getAttribute('href') && a.getAttribute('href').indexOf(href)>-1){
+				lis[i].classList.add('active');
+			}
+		}
+	}catch(e){}
+})();
+</script>

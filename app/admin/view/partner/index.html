@@ -1,0 +1,63 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/partner/levelForm">新增等级</a>
+    <a class="btn" href="/index.php/admin/partner/members">合伙人成员</a>
+    <span style="color:#8d97a5;">等级参数决定升级门槛与各类返佣比例，修改后对新产生的业绩生效</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>等级名称</th>
+            <th>直推</th>
+            <th>团队人数</th>
+            <th>团队业绩</th>
+            <th>个人业绩</th>
+            <th>自购%</th>
+            <th>一级%</th>
+            <th>二级%</th>
+            <th>三级%</th>
+            <th>团队奖%</th>
+            <th>平级奖%</th>
+            <th>分红%</th>
+            <th>升级方式</th>
+            <th>状态</th>
+            <th>排序</th>
+            <th style="width:110px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="list" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.name}</b></td>
+                <td>{$v.min_direct} 人</td>
+                <td>{$v.min_team} 人</td>
+                <td>{$v.min_team_perf}</td>
+                <td>{$v.min_self_perf}</td>
+                <td style="color:#c0392b;">{$v.self_rate}</td>
+                <td style="color:#c0392b;">{$v.first_rate}</td>
+                <td style="color:#c0392b;">{$v.second_rate}</td>
+                <td style="color:#c0392b;">{$v.third_rate}</td>
+                <td style="color:#c0392b;">{$v.team_rate}</td>
+                <td style="color:#c0392b;">{$v.equal_rate}</td>
+                <td style="color:#c0392b;">{$v.dividend_rate}</td>
+                <td><if condition="$v['upgrade_type'] eq 1"><span class="tag gray">人工审核</span><else /><span class="tag blue">自动升级</span></if></td>
+                <td><if condition="$v['status'] eq 1"><span class="tag">启用</span><else /><span class="tag gray">停用</span></if></td>
+                <td>{$v.sort}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/partner/levelForm?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该等级？')" href="/index.php/admin/partner/delLevel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="list"><tr><td colspan="17" class="empty">暂无等级，点击「新增等级」创建</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

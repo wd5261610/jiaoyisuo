@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>平台回购</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f4f5f9;}
+        .price-card{
+            width:92%;margin:14px auto 0;border-radius:14px;padding:20px 16px;color:#fff;
+            background:linear-gradient(135deg,#f7971e,#ffb347);box-shadow:0 6px 18px rgba(247,151,30,.25);
+        }
+        .price-card .lbl{font-size:12px;opacity:.9;}
+        .price-card .price{font-size:32px;font-weight:700;line-height:1.3;margin-top:4px;}
+        .price-card .price span{font-size:14px;font-weight:400;margin-left:4px;opacity:.9;}
+        .price-card .state{font-size:12px;margin-top:6px;opacity:.95;}
+        .price-card .notice{font-size:12px;line-height:1.8;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.28);opacity:.95;}
+        .card{width:92%;margin:12px auto 0;background:#fff;border-radius:12px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+        .asset-row{display:flex;text-align:center;}
+        .asset-row .col{flex:1;}
+        .asset-row .num{font-size:17px;font-weight:700;color:#2b2b3c;}
+        .asset-row .lbl{font-size:11px;color:#9a9aab;margin-top:4px;}
+        .form-title{font-size:14px;font-weight:700;color:#333;margin-bottom:10px;}
+        .input-row{display:flex;align-items:center;background:#f7f7fa;border-radius:8px;padding:10px 12px;}
+        .input-row input{flex:1;border:0;background:transparent;outline:none;font-size:16px;color:#333;}
+        .input-row .unit{color:#999;font-size:13px;flex:none;}
+        .input-row .all{flex:none;margin-left:10px;color:#ff8a3d;font-size:13px;}
+        .calc{display:flex;justify-content:space-between;font-size:13px;color:#666;margin-top:12px;}
+        .calc b{color:#ff5b7f;font-size:16px;}
+        .submit-btn{display:block;width:100%;margin-top:14px;height:44px;line-height:44px;border:0;border-radius:22px;font-size:15px;color:#fff;background:linear-gradient(135deg,#f7971e,#ffb347);}
+        .submit-btn:disabled{opacity:.55;}
+        .rec-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid #f6f6fa;font-size:13px;color:#333;}
+        .rec-item:first-of-type{border-top:0;}
+        .rec-item .t{font-size:11px;color:#bbb;margin-top:3px;}
+        .rec-item .amt{color:#ff5b7f;font-weight:700;}
+        .empty{text-align:center;color:#bbb;font-size:13px;padding:16px 0;}
+    </style>
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">平台回购</span>
+    <a href="/" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div class="price-card">
+    <div class="lbl">今日回购价</div>
+    <div class="price">{$cfg.price}<span>元 / 枚 {:config('pco.site_name')}</span></div>
+    <div class="state">
+        <if condition="$cfg['status'] eq 1"><i class="fa fa-check-circle"></i> 回购通道已开放<else /><i class="fa fa-times-circle"></i> 回购通道已关闭</if>
+    </div>
+    <div class="notice">{$cfg.notice}</div>
+</div>
+
+<div class="card">
+    <div class="asset-row">
+        <div class="col">
+            <div class="num">{$member.jinbi}</div>
+            <div class="lbl">可用 {:config('pco.site_name')}</div>
+        </div>
+        <div class="col">
+            <div class="num">{$today_num}</div>
+            <div class="lbl">今日已回购</div>
+        </div>
+        <div class="col">
+            <div class="num"><if condition="$left lt 0">不限<else />{$left}</if></div>
+            <div class="lbl">今日剩余额度</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="form-title">发起回购</div>
+    <div class="input-row">
+        <input type="text" id="num" placeholder="请输入回购数量<if condition="$cfg['min_num'] gt 0">，最低 {$cfg.min_num} 枚</if>" />
+        <span class="unit">{:config('pco.site_name')}</span>
+        <span class="all" id="allBtn">全部</span>
+    </div>
+    <div class="calc">
+        <span>预计到账</span>
+        <span><b id="amount">0.00</b> 元</span>
+    </div>
+    <button class="submit-btn" id="submitBtn">确认回购</button>
+</div>
+
+<div class="card" style="margin-bottom:30px;">
+    <div class="form-title">我的回购记录</div>
+    <foreach name="records" item="r">
+    <div class="rec-item">
+        <div>
+            <div>{$r.num} {:config('pco.site_name')} × {$r.price} 元</div>
+            <div class="t">{:date('Y-m-d H:i', $r['addtime'])}</div>
+        </div>
+        <div class="amt">+{$r.amount} 元</div>
+    </div>
+    </foreach>
+    <empty name="records"><div class="empty">暂无回购记录</div></empty>
+</div>
+
+<script>
+(function () {
+    var price = parseFloat('{$cfg.price}') || 0;
+    var maxNum = parseFloat('{$member.jinbi}') || 0;
+    var numInput = document.getElementById('num');
+    var amountEl = document.getElementById('amount');
+
+    function calc() {
+        var n = parseFloat(numInput.value) || 0;
+        amountEl.innerHTML = (n * price).toFixed(2);
+    }
+    numInput.addEventListener('input', calc);
+
+    document.getElementById('allBtn').onclick = function () {
+        numInput.value = maxNum;
+        calc();
+    };
+
+    document.getElementById('submitBtn').onclick = function () {
+        var num = parseFloat(numInput.value);
+        if (!num || num <= 0) { alert('请输入回购数量'); return; }
+        if (num > maxNum) { alert('可回购余额不足'); return; }
+        var btn = this;
+        btn.disabled = true;
+        btn.innerHTML = '提交中...';
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/index.php/index/buyback/submit', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) { return; }
+            btn.disabled = false;
+            btn.innerHTML = '确认回购';
+            var res;
+            try { res = JSON.parse(xhr.responseText); } catch (e) { alert('网络错误，请稍后重试'); return; }
+            alert(res.info);
+            if (res.status === 1) { location.reload(); }
+        };
+        xhr.send('num=' + encodeURIComponent(num));
+    };
+})();
+</script>
+</body>
+</html>

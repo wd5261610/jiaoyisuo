@@ -1,0 +1,62 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/game/drawList" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="date" name="start_time" value="{$start}" />
+        <span style="color:#8d97a5;">至</span>
+        <input type="date" name="end_time" value="{$end}" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/game/drawList">重置</a>
+        <a class="btn" href="/index.php/admin/game/buyList">购买列表</a>
+        <a class="btn" href="/index.php/admin/game/announce">游戏公告</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>开始时间</th>
+            <th>结束时间</th>
+            <th>总金额</th>
+            <th>大金额</th>
+            <th>小金额</th>
+            <th>1金额</th>
+            <th>2金额</th>
+            <th>3金额</th>
+            <th>4金额</th>
+            <th>5金额</th>
+            <th>6金额</th>
+            <th>开奖结果</th>
+            <th>控制结果</th>
+            <th>状态</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{:date('Y-m-d H:i:s', $v['starttime'])}</td>
+                <td>{:date('Y-m-d H:i:s', $v['endtime'])}</td>
+                <td>{$v.allmoney}</td>
+                <td>{$v.da}</td>
+                <td>{$v.xiao}</td>
+                <td>{$v.kid1}</td>
+                <td>{$v.kid2}</td>
+                <td>{$v.kid3}</td>
+                <td>{$v.kid4}</td>
+                <td>{$v.kid5}</td>
+                <td>{$v.kid6}</td>
+                <td>{$v.isid|default='-'}</td>
+                <td>{$v.kongid|default='-'}</td>
+                <td><if condition="$v['status'] eq 2"><span class="tag gray">已结束</span><else /><span class="tag">进行中</span></if></td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="15" class="empty">暂无开奖记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

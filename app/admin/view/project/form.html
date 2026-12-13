@@ -1,0 +1,100 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/project/save" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>项目名称</label>
+        <div class="ctrl"><input type="text" name="title" value="{$vo.title|default=''}" style="min-width:420px;" placeholder="如：新能源产业扶持计划" /></div>
+    </div>
+    <div class="form-row">
+        <label>一句话简介</label>
+        <div class="ctrl"><input type="text" name="intro" value="{$vo.intro|default=''}" style="min-width:420px;" placeholder="展示在项目列表的简短说明" /></div>
+    </div>
+    <div class="form-row">
+        <label>项目封面</label>
+        <div class="ctrl">
+            <input type="file" name="cover" />
+            <if condition="!empty($vo['cover'])">
+                <img src="/Public/Projectuploads/{$vo.cover}" style="height:48px;border-radius:3px;margin-left:10px;" />
+            </if>
+            <span class="tip">建议 750x400，jpg/png，2MB 以内</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>项目分类</label>
+        <div class="ctrl">
+            <input type="text" name="cate" value="{$vo.cate|default=''}" placeholder="如：影视文旅 / 新能源 / 农业" />
+            <span class="tip">留空归入「其他」</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>项目详情</label>
+        <div class="ctrl">
+            <textarea name="content" rows="6" style="min-width:520px;height:auto;padding:8px 10px;">{$vo.content|default=''}</textarea>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>目标金额</label>
+        <div class="ctrl"><input type="text" name="target_amount" value="{$vo.target_amount|default=0}" style="width:120px;" /> 元<span class="tip">0 表示不限制募集总额</span></div>
+    </div>
+    <div class="form-row">
+        <label>每份金额</label>
+        <div class="ctrl"><input type="text" name="unit_amount" value="{$vo.unit_amount|default=0}" style="width:120px;" /> 元<span class="tip">会员按份数参与，必须大于 0</span></div>
+    </div>
+    <div class="form-row">
+        <label>预期收益率</label>
+        <div class="ctrl"><input type="text" name="return_rate" value="{$vo.return_rate|default=0}" style="width:100px;" /> %<span class="tip">结算按「本金 + 本金×收益率」发放</span></div>
+    </div>
+    <div class="form-row">
+        <label>项目周期</label>
+        <div class="ctrl"><input type="text" name="period_days" value="{$vo.period_days|default=0}" style="width:100px;" /> 天</div>
+    </div>
+    <div class="form-row">
+        <label>结算方式</label>
+        <div class="ctrl">
+            <select name="settle_type">
+                <option value="0" <if condition="empty($vo) or $vo['settle_type'] neq 1">selected</if>>到期一次性结算（本金+收益）</option>
+                <option value="1" <if condition="!empty($vo) and $vo['settle_type'] eq 1">selected</if>>按日发放收益（到期返还本金）</option>
+            </select>
+            <span class="tip">按日模式需填写周期，后台可一键发放收益</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>开始日期</label>
+        <div class="ctrl">
+            <input type="date" name="start_time" value="<if condition="!empty($vo['start_time'])">{$vo.start_time|date='Y-m-d'}</if>" />
+            <span class="tip">留空表示立即开始</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>结束日期</label>
+        <div class="ctrl">
+            <input type="date" name="end_time" value="<if condition="!empty($vo['end_time'])">{$vo.end_time|date='Y-m-d'}</if>" />
+            <span class="tip">留空表示长期有效</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>状态</label>
+        <div class="ctrl">
+            <select name="status">
+                <option value="1" <if condition="empty($vo) or $vo['status'] eq 1">selected</if>>进行中（上架）</option>
+                <option value="2" <if condition="!empty($vo) and $vo['status'] eq 2">selected</if>>已结束（停止募集）</option>
+                <option value="0" <if condition="!empty($vo) and $vo['status'] eq 0">selected</if>>已下架</option>
+            </select>
+            <span class="tip">已结算项目请勿改回，避免重复发放</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>排序</label>
+        <div class="ctrl"><input type="text" name="sort" value="{$vo.sort|default=0}" style="width:80px;" /><span class="tip">数字越小越靠前</span></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/project/index">返回列表</a>
+    </div>
+</form>
+</block>

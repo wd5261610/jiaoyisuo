@@ -1,0 +1,19 @@
+# 依赖与运行时
+/vendor/
+/runtime/
+*.log
+
+# 本地数据库配置（含密码，按环境单独配置）
+/config/database.php
+
+# 站点配置（含短信接口密钥，按环境单独配置，可参考 pco.example.php）
+/config/pco.php
+
+# 运行生成的文件
+/public/Public/erwei/
+/public/Public/uploads/
+
+# IDE / 系统
+/.idea/
+/.vscode/
+.DS_Store

@@ -1,0 +1,54 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/shop/typeForm">添加分类</a>
+    <span style="color:#8d97a5;">仅支持两级分类：一级为矿机大类，二级挂在具体矿机下；分类下存在子分类或矿机时不能删除</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:70px;">ID</th>
+            <th>分类树</th>
+            <th style="width:80px;">层级</th>
+            <th style="width:90px;">矿机数</th>
+            <th style="width:230px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="list" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <if condition="$v['level'] eq 1">
+                        <b>{$v.name}</b>
+                    <else />
+                        <span style="color:#b6bfc9;">└─</span> {$v.name}
+                    </if>
+                </td>
+                <td>
+                    <if condition="$v['level'] eq 1"><span class="tag blue">一级</span><else /><span class="tag gray">二级</span></if>
+                </td>
+                <td>{$v.used}</td>
+                <td>
+                    <if condition="$v['level'] eq 1">
+                        <a class="link-blue" href="/index.php/admin/shop/typeForm?pid={$v.id}">添加子分类</a>
+                        &nbsp;|&nbsp;
+                    </if>
+                    <a class="link-blue" href="/index.php/admin/shop/typeForm?id={$v.id}">修改</a>
+                    &nbsp;|&nbsp;
+                    <if condition="$v['has_son'] or $v['used']">
+                        <span style="color:#c3cad3;" title="存在子分类或矿机，不可删除">删除</span>
+                    <else />
+                        <a class="link-danger" onclick="return confirm('确认删除该分类？')" href="/index.php/admin/shop/typeDel?id={$v.id}">删除</a>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="list"><tr><td colspan="5" class="empty">暂无分类，点击「添加分类」创建</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

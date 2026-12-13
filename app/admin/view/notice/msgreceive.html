@@ -1,0 +1,140 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .msg-mask { display:none; position:fixed; inset:0; background:rgba(20,26,34,.45); z-index:900; }
+    .msg-dialog { position:fixed; z-index:901; top:50%; left:50%; transform:translate(-50%,-50%); width:640px; max-width:94vw;
+        background:#fff; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,.18); display:none; }
+    .msg-head { padding:14px 18px; border-bottom:1px solid #eef1f5; font-weight:700; display:flex; justify-content:space-between; }
+    .msg-body { padding:16px 18px; max-height:56vh; overflow:auto; line-height:1.8; }
+    .msg-foot { padding:12px 18px; border-top:1px solid #eef1f5; text-align:right; }
+    .msg-close { cursor:pointer; color:#98a2ae; font-weight:400; }
+    .msg-label { color:#8d97a5; font-size:12px; }
+    .msg-quote { background:#f7f9fb; border-radius:5px; padding:10px 12px; white-space:pre-wrap; word-break:break-word; }
+    .msg-reply { width:100%; height:110px; padding:10px; border:1px solid #dfe5ec; border-radius:5px; line-height:1.7; resize:vertical; }
+</style>
+
+<div class="filter-box">
+    <a class="btn" href="/index.php/admin/notice/msgSend">发件箱</a>
+    <a class="btn" href="/index.php/admin/notice/announce">公告管理</a>
+    <span style="color:#8d97a5;">会员提交给平台的留言，点击「查看」会自动标记为已读</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:60px;">ID</th>
+            <th style="width:150px;">会员</th>
+            <th>主题</th>
+            <th>内容</th>
+            <th style="width:150px;">提交时间</th>
+            <th style="width:90px;">状态</th>
+            <th style="width:170px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <b>{$v.from}</b>
+                    <if condition="$v['user_id']"><div class="msg-label">UID {$v.user_id}</div></if>
+                </td>
+                <td>{$v.subject}</td>
+                <td style="white-space:normal;max-width:380px;color:#5d6875;">{$v.content}</td>
+                <td>{:date('Y-m-d H:i:s', $v['sendtime'])}</td>
+                <td>
+                    <if condition="$v['status'] eq '已回復'"><span class="tag">已回复</span>
+                    <else /><if condition="$v['hasview'] eq 1"><span class="tag blue">已读</span><else /><span class="tag gray">未读</span></if></if>
+                </td>
+                <td>
+                    <a class="link-blue" href="javascript:void(0)" onclick="openMsg({$v.id})">查看</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="javascript:void(0)" onclick="openMsg({$v.id},1)">回复</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该留言？')" href="/index.php/admin/notice/msgDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="7" class="empty">暂无留言</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+
+<div class="msg-mask" id="msgMask" onclick="closeMsg()"></div>
+<div class="msg-dialog" id="msgDialog">
+    <div class="msg-head"><span id="msgTitle">留言详情</span><span class="msg-close" onclick="closeMsg()">关闭</span></div>
+    <div class="msg-body">
+        <div class="msg-label" id="msgMeta"></div>
+        <div class="msg-quote" id="msgContent" style="margin:8px 0 14px;"></div>
+        <div id="msgReplyBox" style="display:none;">
+            <div class="msg-label" style="margin-bottom:6px;">回复内容</div>
+            <textarea class="msg-reply" id="msgReplyText" placeholder="请输入回复内容"></textarea>
+        </div>
+        <div id="msgOldReply" style="display:none;">
+            <div class="msg-label" style="margin-bottom:6px;">平台已回复</div>
+            <div class="msg-quote" id="msgOldReplyText"></div>
+        </div>
+    </div>
+    <div class="msg-foot" id="msgFoot" style="display:none;">
+        <button type="button" class="btn primary" onclick="sendReply()">提交回复</button>
+    </div>
+</div>
+
+<script>
+var curMsgId = 0;
+
+function openMsg(id, replyMode) {
+    fetch('/index.php/admin/notice/msgView?id=' + id)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+            if (res.status !== 1) { alert(res.info || '读取失败'); return; }
+            var d = res.data;
+            curMsgId = d.id;
+            document.getElementById('msgTitle').innerText = d.subject || '留言详情';
+            document.getElementById('msgMeta').innerText = '会员：' + d.from + '　提交：' + d.sendtime;
+            document.getElementById('msgContent').innerText = d.content;
+            var old = document.getElementById('msgOldReply');
+            var foot = document.getElementById('msgFoot');
+            var box = document.getElementById('msgReplyBox');
+            if (d.reply) {
+                document.getElementById('msgOldReplyText').innerText = d.reply + (d.writetime ? '（' + d.writetime + '）' : '');
+                old.style.display = 'block';
+            } else {
+                old.style.display = 'none';
+            }
+            box.style.display = replyMode ? 'block' : 'none';
+            foot.style.display = replyMode ? 'block' : 'none';
+            if (replyMode) {
+                document.getElementById('msgReplyText').value = d.reply || '';
+                document.getElementById('msgReplyText').focus();
+            }
+            document.getElementById('msgMask').style.display = 'block';
+            document.getElementById('msgDialog').style.display = 'block';
+        })
+        .catch(function () { alert('网络异常，请重试'); });
+}
+
+function closeMsg() {
+    document.getElementById('msgMask').style.display = 'none';
+    document.getElementById('msgDialog').style.display = 'none';
+}
+
+function sendReply() {
+    var text = document.getElementById('msgReplyText').value.trim();
+    if (text === '') { alert('回复内容不能为空'); return; }
+    var body = new URLSearchParams();
+    body.append('id', curMsgId);
+    body.append('reply', text);
+    fetch('/index.php/admin/notice/msgReply', { method: 'POST', body: body })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+            if (res.status === 1) { location.reload(); }
+            else { alert(res.info || '回复失败'); }
+        })
+        .catch(function () { alert('网络异常，请重试'); });
+}
+</script>
+</block>

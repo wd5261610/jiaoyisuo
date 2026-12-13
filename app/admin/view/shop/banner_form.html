@@ -1,0 +1,41 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/shop/bannerSave" enctype="multipart/form-data">
+    <input type="hidden" name="old_path" value="{$vo.path|default=''}" />
+    <input type="hidden" name="is_new" value="<if condition='!empty($vo)'>0<else />1</if>" />
+
+    <div class="form-row">
+        <label>横幅编号</label>
+        <div class="ctrl">
+            <if condition="!empty($vo)">
+                <input type="text" name="id" value="{$vo.id}" readonly style="width:100px;background:#f7f9fb;" />
+                <span class="tip">编号不可修改</span>
+            <else />
+                <input type="text" name="id" value="" style="width:100px;" />
+                <span class="tip">正整数，不能与已有编号重复</span>
+            </if>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>排序</label>
+        <div class="ctrl"><input type="text" name="sort" value="{$vo.sort|default=0}" style="width:100px;" /><span class="tip">数字越小越靠前</span></div>
+    </div>
+    <div class="form-row">
+        <label>横幅图片</label>
+        <div class="ctrl" style="flex-direction:column;align-items:flex-start;gap:8px;">
+            <input type="file" name="path" />
+            <if condition="!empty($vo['path'])">
+                <img src="{$vo.path}" style="max-width:420px;border-radius:4px;border:1px solid #eef1f5;" />
+                <span class="tip">不选择新图片则保留当前图片</span>
+            </if>
+            <span class="tip">jpg / png / gif，1MB 以内</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/shop/banner">返回列表</a>
+    </div>
+</form>
+</block>

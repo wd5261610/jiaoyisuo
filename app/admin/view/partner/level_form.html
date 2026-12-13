@@ -1,0 +1,97 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/partner/saveLevel">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>等级名称</label>
+        <div class="ctrl">
+            <input type="text" name="name" value="{$vo.name|default=''}" placeholder="如：金牌合伙人" />
+            <span class="tip">显示给会员的等级名称</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>排序</label>
+        <div class="ctrl">
+            <input type="text" name="sort" value="{$vo.sort|default=0}" style="width:80px;" />
+            <span class="tip">数字越小越靠前</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>状态</label>
+        <div class="ctrl">
+            <select name="status">
+                <option value="1" <if condition="empty($vo) or $vo['status'] neq 0">selected</if>>启用</option>
+                <option value="0" <if condition="!empty($vo) and $vo['status'] eq 0">selected</if>>停用</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>直推人数</label>
+        <div class="ctrl"><input type="text" name="min_direct" value="{$vo.min_direct|default=0}" style="width:80px;" /> 人</div>
+    </div>
+    <div class="form-row">
+        <label>团队人数</label>
+        <div class="ctrl"><input type="text" name="min_team" value="{$vo.min_team|default=0}" style="width:80px;" /> 人</div>
+    </div>
+    <div class="form-row">
+        <label>团队业绩</label>
+        <div class="ctrl"><input type="text" name="min_team_perf" value="{$vo.min_team_perf|default=0}" style="width:110px;" /> 元</div>
+    </div>
+    <div class="form-row">
+        <label>个人业绩</label>
+        <div class="ctrl"><input type="text" name="min_self_perf" value="{$vo.min_self_perf|default=0}" style="width:110px;" /> 元</div>
+    </div>
+    <div class="form-row">
+        <label>升级方式</label>
+        <div class="ctrl">
+            <select name="upgrade_type">
+                <option value="0" <if condition="empty($vo) or $vo['upgrade_type'] neq 1">selected</if>>自动升级</option>
+                <option value="1" <if condition="!empty($vo) and $vo['upgrade_type'] eq 1">selected</if>>人工审核</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>自购返佣</label>
+        <div class="ctrl"><input type="text" name="self_rate" value="{$vo.self_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>一级返佣</label>
+        <div class="ctrl"><input type="text" name="first_rate" value="{$vo.first_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>二级返佣</label>
+        <div class="ctrl"><input type="text" name="second_rate" value="{$vo.second_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>三级返佣</label>
+        <div class="ctrl"><input type="text" name="third_rate" value="{$vo.third_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>团队奖</label>
+        <div class="ctrl"><input type="text" name="team_rate" value="{$vo.team_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>平级奖</label>
+        <div class="ctrl"><input type="text" name="equal_rate" value="{$vo.equal_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>全球分红</label>
+        <div class="ctrl"><input type="text" name="dividend_rate" value="{$vo.dividend_rate|default=0}" style="width:80px;" /> %</div>
+    </div>
+    <div class="form-row">
+        <label>说明</label>
+        <div class="ctrl">
+            <input type="text" name="remark" value="{$vo.remark|default=''}" style="min-width:420px;" />
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/partner/index">返回列表</a>
+    </div>
+</form>
+</block>

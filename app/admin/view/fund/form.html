@@ -1,0 +1,77 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/fund/save" enctype="multipart/form-data">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>基金名称</label>
+        <div class="ctrl"><input type="text" name="name" value="{$vo.name|default=''}" style="min-width:420px;" placeholder="如：众权稳健一号" /></div>
+    </div>
+    <div class="form-row">
+        <label>基金代码</label>
+        <div class="ctrl">
+            <input type="text" name="code" value="{$vo.code|default=''}" style="width:160px;" placeholder="如：ZQ001" />
+            <span class="tip">用于前台展示，建议唯一</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>基金封面</label>
+        <div class="ctrl">
+            <input type="file" name="cover" />
+            <if condition="!empty($vo['cover'])">
+                <img src="/Public/Funduploads/{$vo.cover}" style="height:48px;border-radius:3px;" />
+            </if>
+            <span class="tip">建议 16:9，jpg/png，2MB 以内</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>一句话简介</label>
+        <div class="ctrl"><input type="text" name="intro" value="{$vo.intro|default=''}" style="min-width:420px;" /></div>
+    </div>
+    <div class="form-row">
+        <label>基金详情</label>
+        <div class="ctrl">
+            <textarea name="content" rows="6" style="min-width:520px;height:auto;padding:8px 10px;">{$vo.content|default=''}</textarea>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label>起投金额</label>
+        <div class="ctrl"><input type="text" name="min_amount" value="{$vo.min_amount|default=0}" style="width:120px;" /> 元</div>
+    </div>
+    <div class="form-row">
+        <label>最新净值</label>
+        <div class="ctrl">
+            <input type="text" name="net_value" value="{$vo.net_value|default='1.0000'}" style="width:120px;" />
+            <span class="tip">保留 4 位小数；日常调整建议走「净值发布」，便于留痕</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>赎回费率</label>
+        <div class="ctrl"><input type="text" name="redeem_fee_rate" value="{$vo.redeem_fee_rate|default=0}" style="width:100px;" /> %<span class="tip">需在 0 ~ 100 之间</span></div>
+    </div>
+    <div class="form-row">
+        <label>最短持有期</label>
+        <div class="ctrl"><input type="text" name="hold_days" value="{$vo.hold_days|default=0}" style="width:100px;" /> 天<span class="tip">0 表示不限制</span></div>
+    </div>
+    <div class="form-row">
+        <label>状态</label>
+        <div class="ctrl">
+            <select name="status">
+                <option value="1" <if condition="empty($vo) or $vo['status'] neq 0">selected</if>>上架</option>
+                <option value="0" <if condition="!empty($vo) and $vo['status'] eq 0">selected</if>>下架</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>排序</label>
+        <div class="ctrl"><input type="text" name="sort" value="{$vo.sort|default=0}" style="width:80px;" /><span class="tip">数字越小越靠前</span></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/fund/index">返回列表</a>
+    </div>
+</form>
+</block>

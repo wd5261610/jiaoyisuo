@@ -1,0 +1,110 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/member/check" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="type">
+            <option value="1" <if condition="$type eq 1">selected</if>>用户ID</option>
+            <option value="2" <if condition="$type eq 2">selected</if>>真实姓名</option>
+            <option value="3" <if condition="$type eq 3">selected</if>>手机号</option>
+            <option value="4" <if condition="$type eq 4">selected</if>>会员账号</option>
+        </select>
+        <input type="text" name="typename" value="{$typename}" placeholder="请输入查询内容" />
+        <if condition="$pid"><input type="hidden" name="pid" value="{$pid}" /></if>
+        <button type="submit" class="btn primary">查询</button>
+        <a class="btn" href="/index.php/admin/member/check">重置</a>
+        <if condition="$pid">
+            <span style="color:#c0392b;">当前筛选：推荐人 ID = {$pid}</span>
+            <a class="btn" href="/index.php/admin/member/check">清除</a>
+        </if>
+    </form>
+</div>
+
+<form method="post" action="/index.php/admin/member/setuser">
+    <div class="filter-box">
+        <select name="set_type">
+            <option value="1">封停</option>
+            <option value="2">解封</option>
+        </select>
+        <button type="submit" class="btn" onclick="return confirm('确定对选中会员执行该操作吗？')">批量执行</button>
+        <span style="color:#8d97a5;">勾选左侧复选框后批量封停 / 解封</span>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+            <tr>
+                <th style="width:36px;"><input type="checkbox" onclick="var c=this.checked;document.querySelectorAll('input[name=\'userid[]\']').forEach(function(e){e.checked=c;});" /></th>
+                <th>会员编号</th>
+                <th>会员级别</th>
+                <th>姓名</th>
+                <th>手机号码</th>
+                <th>推荐会员</th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=parentcount&_sort=0">直推人数↑</a></th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=gamecount&_sort=0">团队人数↑</a></th>
+                <th>注册时间</th>
+                <th>审核时间</th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=mygonglv&_sort=0">个人算力↑</a></th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=teamgonglv&_sort=0">公会算力↑</a></th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=jinbi&_sort=0">钱包结余↑</a></th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=qjinbi&_sort=0">冻结钱包↑</a></th>
+                <th>状态</th>
+                <th>在线</th>
+                <th><a href="/index.php/admin/member/check?type={$type}&typename={$typename}&_order=shopstatus&_sort=0">商户状态↑</a></th>
+                <th style="width:230px;">操作</th>
+            </tr>
+            </thead>
+            <tbody>
+            <foreach name="rows" item="v">
+                <tr>
+                    <td><input type="checkbox" name="userid[]" value="{$v.id}" /></td>
+                    <td><a class="link-blue" target="_blank" href="/index.php/admin/member/inMember?u={$v.username}">{$v.id}</a></td>
+                    <td>{$v.level_name}</td>
+                    <td>{$v.truename}</td>
+                    <td>{$v.mobile}</td>
+                    <td><a class="link-blue" target="_blank" href="/index.php/admin/member/inMember?u={$v.parent}">{$v.parent_id}</a></td>
+                    <td><a class="link-blue" href="/index.php/admin/member/check?pid={$v.id}">{$v.parentcount}</a></td>
+                    <td>{$v.gamecount}</td>
+                    <td>{:date('Y-m-d H:i', $v['regdate'])}</td>
+                    <td>{:date('Y-m-d H:i', $v['checkdate'])}</td>
+                    <td>{$v.mygonglv}</td>
+                    <td>{$v.teamgonglv}</td>
+                    <td>{$v.jinbi}</td>
+                    <td>{$v.qjinbi}</td>
+                    <td>
+                        <if condition="$v['lock']"><span class="tag red">已封停</span><else /><span class="tag">正常</span></if>
+                    </td>
+                    <td>
+                        <if condition="(time() - $v['online_time']) lt 300"><span style="color:#e74c3c;">在线</span><else /><span style="color:#b6bfc9;">离线</span></if>
+                    </td>
+                    <td>
+                        <if condition="$v['shopstatus'] eq 0"><span class="tag gray">未开通</span></if>
+                        <if condition="$v['shopstatus'] eq 1"><span class="tag blue">已开通</span></if>
+                        <if condition="$v['shopstatus'] eq 2"><span class="tag red">已封停</span></if>
+                    </td>
+                    <td>
+                        <if condition="$v['lock']">
+                            <a class="link-blue" onclick="return confirm('确认解封此账户吗？')" href="/index.php/admin/member/setLock?id={$v.id}&lock=0">解封</a>
+                        <else />
+                            <a class="link-danger" onclick="return confirm('确认暂停此账户吗？')" href="/index.php/admin/member/setLock?id={$v.id}&lock=1">封号</a>
+                        </if>
+                        &nbsp;|&nbsp;
+                        <if condition="$v['shopstatus'] eq 1">
+                            <a class="link-danger" onclick="return confirm('确认查封此账户商户权限吗？')" href="/index.php/admin/member/editShop?id={$v.id}&shopstatus=2">查封商户</a>
+                        <else />
+                            <a class="link-blue" onclick="return confirm('确认给此账户开通商户权限吗？')" href="/index.php/admin/member/editShop?id={$v.id}&shopstatus=1">开通商户</a>
+                        </if>
+                        &nbsp;|&nbsp;
+                        <a class="link-blue" href="/index.php/admin/member/editMember?id={$v.id}">修改</a>
+                        &nbsp;|&nbsp;
+                        <a class="link-blue" href="/index.php/admin/member/addJinbi?id={$v.id}">充值</a>
+                    </td>
+                </tr>
+            </foreach>
+            <empty name="rows"><tr><td colspan="18" class="empty">暂无已审核会员</td></tr></empty>
+            </tbody>
+        </table>
+        <div class="pager">{$page|raw}</div>
+    </div>
+</form>
+</block>

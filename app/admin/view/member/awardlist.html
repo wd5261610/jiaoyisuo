@@ -1,0 +1,46 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/member/awardlist" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label>用户 ID</label>
+        <input type="text" name="user_id" value="{$userId}" placeholder="会员 ID" />
+        <button type="submit" class="btn primary">查询</button>
+        <a class="btn" href="/index.php/admin/member/awardlist">重置</a>
+        <a class="btn" href="/index.php/admin/member/award">去发放奖励</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:70px;">序号</th>
+            <th>用户 ID</th>
+            <th>会员编号</th>
+            <th>本次发放级别</th>
+            <th>发放种类</th>
+            <th>矿机 / 金币数量</th>
+            <th>发放时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><a class="link-blue" target="_blank" href="/index.php/admin/member/inMember?u={$v.username}">{$v.user_id}</a></td>
+                <td>{$v.username}</td>
+                <td>{$v.level_name}</td>
+                <td>
+                    <if condition="$v['send_style'] eq 1"><span class="tag red">赠送矿机</span><else /><span class="tag blue">赠送金币</span></if>
+                </td>
+                <td>{$v.as_name}</td>
+                <td>{:date('Y-m-d H:i:s', $v['add_time'])}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="7" class="empty">暂无发放记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

@@ -1,0 +1,58 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/fund/orders" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="fid">
+            <option value="0">全部基金</option>
+            <foreach name="funds" item="f">
+                <option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}</option>
+            </foreach>
+        </select>
+        <select name="type">
+            <option value="-1" <if condition="$type eq '-1'">selected</if>>全部类型</option>
+            <option value="1" <if condition="$type eq '1'">selected</if>>申购</option>
+            <option value="2" <if condition="$type eq '2'">selected</if>>赎回</option>
+        </select>
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/fund/orders">重置</a>
+        <a class="btn" href="/index.php/admin/fund/index">返回基金管理</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>基金</th>
+            <th>会员</th>
+            <th>类型</th>
+            <th>份额</th>
+            <th>成交净值</th>
+            <th>金额</th>
+            <th>手续费</th>
+            <th>时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.fund_name}</td>
+                <td><b>{$v.username}</b></td>
+                <td><if condition="$v['type'] eq 1"><span class="tag">申购</span><else /><span class="tag red">赎回</span></if></td>
+                <td>{$v.shares}</td>
+                <td>{$v.net_value}</td>
+                <td>{$v.amount}</td>
+                <td>{$v.fee}</td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="9" class="empty">暂无申赎记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

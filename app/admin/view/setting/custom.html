@@ -1,0 +1,215 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .cfg-card { background:#fff; border:1px solid #e9edf2; border-radius:6px; margin-bottom:16px; }
+    .cfg-head { padding:12px 16px; border-bottom:1px solid #eef1f5; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+    .cfg-body { padding:14px 16px; display:flex; flex-wrap:wrap; gap:12px 22px; }
+    .cfg-item { display:flex; align-items:center; gap:8px; min-width:270px; }
+    .cfg-item label { color:#5d6875; font-weight:400; min-width:110px; text-align:right; }
+    .cfg-item input[type=text] { width:130px; }
+    .cfg-item textarea { width:520px; height:84px; padding:8px 10px; line-height:1.6; }
+    .cfg-tip { color:#9aa5b1; font-size:12px; }
+</style>
+
+<div class="filter-box">
+    <span style="color:#8d97a5;">配置保存后同时写入新站 <b>config/pco.php</b> 与旧站 <b>APP/Conf/system.php</b>，旧前台立即生效</span>
+</div>
+
+<!-- 站点设置 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="site" />
+    <div class="cfg-head"><span>站点设置（首页 / 前台 / 后台）</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>站点名称</label><input type="text" name="site_name" value="{$config.site_name}" style="width:200px;" /><span class="cfg-tip">前台、后台品牌名与币种名统一使用</span></div>
+        <div class="cfg-item"><label>浏览器标题</label><input type="text" name="site_title" value="{$config.site_title}" style="width:320px;" /><span class="cfg-tip">前台 &lt;title&gt;</span></div>
+        <div class="cfg-item"><label>SEO 关键词</label><input type="text" name="site_keywords" value="{$config.site_keywords}" style="width:320px;" /></div>
+        <div class="cfg-item" style="width:100%;"><label>站点描述</label><textarea name="site_desc">{$config.site_desc}</textarea></div>
+    </div>
+</form>
+
+<!-- 奖金与交易参数 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="bonus" />
+    <div class="cfg-head"><span>奖金与交易参数</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>注册赠送金币</label><input type="text" name="zs_num" value="{$config.zs_num}" /><span class="cfg-tip">zs_num</span></div>
+        <div class="cfg-item"><label>注册赠送矿机币</label><input type="text" name="z_num" value="{$config.z_num}" /><span class="cfg-tip">z_num</span></div>
+        <div class="cfg-item"><label>签到赠送</label><input type="text" name="qdzs" value="{$config.qdzs}" /><span class="cfg-tip">qdzs</span></div>
+        <div class="cfg-item"><label>签到奖励</label><input type="text" name="qdjiangli" value="{$config.qdjiangli}" /><span class="cfg-tip">qdjiangli</span></div>
+        <div class="cfg-item"><label>最低挂单价</label><input type="text" name="min_danjia" value="{$config.min_danjia}" /><span class="cfg-tip">min_danjia</span></div>
+        <div class="cfg-item"><label>最高挂单价</label><input type="text" name="max_danjia" value="{$config.max_danjia}" /><span class="cfg-tip">max_danjia</span></div>
+        <div class="cfg-item"><label>交易手续费</label><input type="text" name="jiaoyi_shouxu" value="{$config.jiaoyi_shouxu}" /><span class="cfg-tip">jiaoyi_shouxu</span></div>
+        <div class="cfg-item"><label>强制比例倍数</label><input type="text" name="bsbei" value="{$config.bsbei}" /><span class="cfg-tip">bsbei</span></div>
+        <div class="cfg-item"><label>人民币汇率</label><input type="text" name="rmb_hl" value="{$config.rmb_hl}" /><span class="cfg-tip">rmb_hl</span></div>
+        <div class="cfg-item"><label>BTC 汇率</label><input type="text" name="btc_hl" value="{$config.btc_hl}" /><span class="cfg-tip">btc_hl</span></div>
+        <div class="cfg-item"><label>求购单上限</label><input type="text" name="max_qglkb" value="{$config.max_qglkb}" /><span class="cfg-tip">max_qglkb</span></div>
+        <div class="cfg-item"><label>出售单上限</label><input type="text" name="max_cslkb" value="{$config.max_cslkb}" /><span class="cfg-tip">max_cslkb</span></div>
+        <div class="cfg-item"><label>出售单下限</label><input type="text" name="min_cslkb" value="{$config.min_cslkb}" /><span class="cfg-tip">min_cslkb</span></div>
+        <div class="cfg-item"><label>最低直推人数</label><input type="text" name="min_zhitui" value="{$config.min_zhitui}" /><span class="cfg-tip">min_zhitui</span></div>
+        <div class="cfg-item"><label>预约矿机算力</label><input type="text" name="yykjsl" value="{$config.yykjsl}" /><span class="cfg-tip">yykjsl</span></div>
+        <div class="cfg-item"><label>最低买入</label><input type="text" name="min_buy" value="{$config.min_buy}" /><span class="cfg-tip">min_buy</span></div>
+        <div class="cfg-item"><label>最高卖出</label><input type="text" name="max_sell" value="{$config.max_sell}" /><span class="cfg-tip">max_sell</span></div>
+        <div class="cfg-item"><label>最低买入金额</label><input type="text" name="min_buyje" value="{$config.min_buyje}" /><span class="cfg-tip">min_buyje</span></div>
+        <div class="cfg-item"><label>投诉有效期(小时)</label><input type="text" name="tousu_time" value="{$config.tousu_time}" /><span class="cfg-tip">tousu_time</span></div>
+        <div class="cfg-item"><label>每日涨幅</label><input type="text" name="everyday_rose" value="{$config.everyday_rose}" /><span class="cfg-tip">everyday_rose</span></div>
+        <div class="cfg-item"><label>每日跌幅</label><input type="text" name="everyday_drop" value="{$config.everyday_drop}" /><span class="cfg-tip">everyday_drop</span></div>
+        <div class="cfg-item"><label>涨跌上次时间</label><input type="text" name="everyday_last_time" value="{$config.everyday_last_time}" /><span class="cfg-tip">时间戳</span></div>
+        <div class="cfg-item"><label>交易开关</label>
+            <select name="jy_open">
+                <option value="1" <if condition="$config['jy_open'] eq 1">selected</if>>开启</option>
+                <option value="0" <if condition="$config['jy_open'] neq 1">selected</if>>关闭</option>
+            </select><span class="cfg-tip">jy_open</span>
+        </div>
+        <div class="cfg-item"><label>交易时段</label><input type="text" name="jy_time" value="{$config.jy_time}" style="width:180px;" /><span class="cfg-tip">如 09:00-21:00</span></div>
+        <div class="cfg-item"><label>网站开关</label>
+            <select name="open_web">
+                <option value="1" <if condition="$config['open_web'] eq 1">selected</if>>开启</option>
+                <option value="0" <if condition="$config['open_web'] neq 1">selected</if>>关闭</option>
+            </select><span class="cfg-tip">open_web</span>
+        </div>
+        <div class="cfg-item"><label>全站公告</label><input type="text" name="open_web_notice" value="{$config.open_web_notice}" style="width:320px;" /></div>
+        <div class="cfg-item"><label>结算时间</label><input type="text" name="jiesuan_time" value="{$config.jiesuan_time}" /><span class="cfg-tip">jiesuan_time</span></div>
+        <div class="cfg-item"><label>推荐奖 L1</label><input type="text" name="tjj_1" value="{$config.tjj_1}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖 L2</label><input type="text" name="tjj_2" value="{$config.tjj_2}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖 L3</label><input type="text" name="tjj_3" value="{$config.tjj_3}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖 L4</label><input type="text" name="tjj_4" value="{$config.tjj_4}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖 L5</label><input type="text" name="tjj_5" value="{$config.tjj_5}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖 L6</label><input type="text" name="tjj_6" value="{$config.tjj_6}" style="width:80px;" /></div>
+        <div class="cfg-item"><label>推荐奖基数</label><input type="text" name="tjj" value="{$config.tjj}" style="width:80px;" /></div>
+        <div class="cfg-item" style="width:100%;"><label>宣传语</label><textarea name="adurl">{$config.adurl}</textarea></div>
+    </div>
+</form>
+
+<!-- 提现设置 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="withdraw" />
+    <div class="cfg-head"><span>提现设置</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>提现开关</label>
+            <select name="withdraw_status">
+                <option value="on" <if condition="$config['WITHDRAW_STATUS'] eq 'on'">selected</if>>开启</option>
+                <option value="off" <if condition="$config['WITHDRAW_STATUS'] neq 'on'">selected</if>>关闭</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>必须绑定银行卡</label>
+            <select name="withdraw_bank">
+                <option value="on" <if condition="$config['WITHDRAW_BANK'] eq 'on'">selected</if>>是</option>
+                <option value="off" <if condition="$config['WITHDRAW_BANK'] neq 'on'">selected</if>>否</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>需要二级密码</label>
+            <select name="withdraw_pass2">
+                <option value="on" <if condition="$config['WITHDRAW_PASS2'] eq 'on'">selected</if>>是</option>
+                <option value="off" <if condition="$config['WITHDRAW_PASS2'] neq 'on'">selected</if>>否</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>每日提现次数</label><input type="text" name="withdraw_in_day_num" value="{$config['WITHDRAW_IN_DAY_NUM']}" /><span class="cfg-tip">0 不限</span></div>
+        <div class="cfg-item"><label>手续费承担方</label><input type="text" name="withdraw_tax_in" value="{$config['WITHDRAW_TAX_IN']}" /></div>
+        <div class="cfg-item"><label>提现费率</label><input type="text" name="withdraw_tax" value="{$config['WITHDRAW_TAX']}" /><span class="cfg-tip">%</span></div>
+        <div class="cfg-item"><label>最低手续费</label><input type="text" name="withdraw_tax_min" value="{$config['WITHDRAW_TAX_MIN']}" /></div>
+        <div class="cfg-item"><label>最高手续费</label><input type="text" name="withdraw_tax_max" value="{$config['WITHDRAW_TAX_MAX']}" /></div>
+        <div class="cfg-item"><label>最低提现额</label><input type="text" name="withdraw_min" value="{$config['WITHDRAW_MIN']}" /></div>
+        <div class="cfg-item"><label>提现倍数</label><input type="text" name="withdraw_int" value="{$config['WITHDRAW_INT']}" /></div>
+    </div>
+</form>
+
+<!-- 转账设置 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="transfer" />
+    <div class="cfg-head"><span>转账设置</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>转账开关</label>
+            <select name="transfer_status">
+                <option value="on" <if condition="$config['TRANSFER_STATUS'] eq 'on'">selected</if>>开启</option>
+                <option value="off" <if condition="$config['TRANSFER_STATUS'] neq 'on'">selected</if>>关闭</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>需要二级密码</label>
+            <select name="transfer_pass2">
+                <option value="on" <if condition="$config['TRANSFER_PASS2'] eq 'on'">selected</if>>是</option>
+                <option value="off" <if condition="$config['TRANSFER_PASS2'] neq 'on'">selected</if>>否</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>最低转账</label><input type="text" name="transfer_min" value="{$config['TRANSFER_MIN']}" /></div>
+        <div class="cfg-item"><label>最高转账</label><input type="text" name="transfer_max" value="{$config['TRANSFER_MAX']}" /></div>
+        <div class="cfg-item"><label>转账费率</label><input type="text" name="transfer_tax" value="{$config['TRANSFER_TAX']}" /><span class="cfg-tip">%</span></div>
+        <div class="cfg-item"><label>最低手续费</label><input type="text" name="transfer_tax_min" value="{$config['TRANSFER_TAX_MIN']}" /></div>
+        <div class="cfg-item"><label>最高手续费</label><input type="text" name="transfer_tax_max" value="{$config['TRANSFER_TAX_MAX']}" /></div>
+        <div class="cfg-item"><label>转账比例</label><input type="text" name="transfer_proportion" value="{$config['TRANSFER_PROPORTION']}" /></div>
+        <div class="cfg-item"><label>限制等级</label><input type="text" name="transfer_group" value="{$config['TRANSFER_GROUP']}" /></div>
+    </div>
+</form>
+
+<!-- 充值设置 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="recharge" />
+    <div class="cfg-head"><span>充值设置</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>最低充值</label><input type="text" name="recharge_min" value="{$config['RECHARGE_MIN']}" /></div>
+        <div class="cfg-item"><label>最高充值</label><input type="text" name="recharge_max" value="{$config['RECHARGE_MAX']}" /></div>
+        <div class="cfg-item"><label>充值比例</label><input type="text" name="recharge_proportion" value="{$config['RECHARGE_PROPORTION']}" style="width:100px;" /></div>
+        <div class="cfg-item"><label>充值赠送</label><input type="text" name="recharge_gift" value="{$config['RECHARGE_GIFT']}" /></div>
+        <div class="cfg-item"><label>充值开关</label>
+            <select name="recharge_is">
+                <option value="1" <if condition="$config['recharge_is'] eq 1">selected</if>>开启</option>
+                <option value="0" <if condition="$config['recharge_is'] neq 1">selected</if>>关闭</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>充值方式</label><input type="text" name="recharge_type" value="{$config.recharge_type}" /></div>
+        <div class="cfg-item"><label>审核方式</label>
+            <select name="recharge_examine_type">
+                <option value="1" <if condition="$config['recharge_examine_type'] eq 1">selected</if>>入账金币</option>
+                <option value="2" <if condition="$config['recharge_examine_type'] eq 2">selected</if>>赠送矿机</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>赠送矿机 ID</label><input type="text" name="kuangji_id" value="{$config.kuangji_id}" /><span class="cfg-tip">审核方式选赠送矿机时生效</span></div>
+        <div class="cfg-item"><label>赠送矿机数量</label><input type="text" name="kuangji_num" value="{$config.kuangji_num}" /></div>
+        <div class="cfg-item" style="width:100%;"><label>充值说明</label><textarea name="recharge_note">{$config.recharge_note}</textarea></div>
+    </div>
+</form>
+
+<!-- 会员与短信 -->
+<form method="post" action="/index.php/admin/setting/settingSave" class="cfg-card">
+    <input type="hidden" name="group" value="member" />
+    <div class="cfg-head"><span>会员与短信设置</span><button type="submit" class="btn primary">保存本组</button></div>
+    <div class="cfg-body">
+        <div class="cfg-item"><label>允许登录</label>
+            <select name="memberlogin">
+                <option value="on" <if condition="$config['MEMBER_LOGIN'] eq 'on'">selected</if>>允许</option>
+                <option value="off" <if condition="$config['MEMBER_LOGIN'] neq 'on'">selected</if>>禁止</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>允许注册</label>
+            <select name="memberreg">
+                <option value="on" <if condition="$config['MEMBER_REG'] eq 'on'">selected</if>>允许</option>
+                <option value="off" <if condition="$config['MEMBER_REG'] neq 'on'">selected</if>>禁止</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>禁止登录提示</label><input type="text" name="nologinmsg" value="{$config['NO_LOGIN_MSG']}" style="width:280px;" /></div>
+        <div class="cfg-item"><label>禁止注册提示</label><input type="text" name="noregmsg" value="{$config['NO_REG_MSG']}" style="width:280px;" /></div>
+        <div class="cfg-item"><label>自动生成账号</label>
+            <select name="autoaccount">
+                <option value="on" <if condition="$config['AUTO_ACCOUNT'] eq 'on'">selected</if>>开启</option>
+                <option value="off" <if condition="$config['AUTO_ACCOUNT'] neq 'on'">selected</if>>关闭</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>随机账号</label>
+            <select name="autoaccountrnd">
+                <option value="on" <if condition="$config['ATUO_ACCOUNT_RND'] eq 'on'">selected</if>>开启</option>
+                <option value="off" <if condition="$config['ATUO_ACCOUNT_RND'] neq 'on'">selected</if>>关闭</option>
+            </select>
+        </div>
+        <div class="cfg-item"><label>账号前缀</label><input type="text" name="accountprefix" value="{$config['ACCOUNT_PREFIX']}" /></div>
+        <div class="cfg-item"><label>账号长度</label><input type="text" name="accountlength" value="{$config['ACCOUNT_LENGTH']}" /></div>
+        <div class="cfg-item"><label>短信 APIKEY</label><input type="text" name="code_apikey" value="{$config['CODE_APIKEY']}" style="width:220px;" /></div>
+        <div class="cfg-item"><label>验证码有效期(秒)</label><input type="text" name="code_cf" value="{$config['CODE_CF']}" /></div>
+        <div class="cfg-item"><label>验证码间隔(秒)</label><input type="text" name="code_gq" value="{$config['CODE_GQ']}" /></div>
+        <div class="cfg-item"><label>短信 sid</label><input type="text" name="sid" value="{$config.sid}" /></div>
+        <div class="cfg-item"><label>短信 token</label><input type="text" name="token" value="{$config.token}" style="width:200px;" /></div>
+        <div class="cfg-item"><label>短信 appid</label><input type="text" name="appid" value="{$config.appid}" /></div>
+        <div class="cfg-item"><label>短信模板 ID</label><input type="text" name="templateId" value="{$config.templateId}" /></div>
+        <div class="cfg-item"><label>短信类型</label><input type="text" name="sms_type" value="{$config.sms_type}" /></div>
+    </div>
+</form>
+</block>

@@ -1,0 +1,61 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/member/addJinbiHandle" style="margin-bottom:16px;">
+    <input type="hidden" name="id" value="{$member.id}" />
+
+    <div class="form-row">
+        <label>会员编号</label>
+        <div class="ctrl"><span>{$member.username}</span></div>
+    </div>
+    <div class="form-row">
+        <label>昵称</label>
+        <div class="ctrl"><span>{$member.uname}</span></div>
+    </div>
+    <div class="form-row">
+        <label>账户余额</label>
+        <div class="ctrl"><span>{$member.jinbi}</span></div>
+    </div>
+    <div class="form-row">
+        <label>充值金额</label>
+        <div class="ctrl">
+            <input type="text" name="jinbi" value="" placeholder="正数充值，负数扣除" />
+            <span class="tip">填写负数表示从该会员钱包扣除</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">立即充值</button>
+        <a class="btn" href="/index.php/admin/member/check">返回列表</a>
+    </div>
+</form>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>会员编号</th>
+            <th>资金变动</th>
+            <th>余额</th>
+            <th>时间</th>
+            <th>描述</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.member}</td>
+                <td>
+                    <if condition="$v['adds'] gt 0"><span style="color:#1f8a4c;">+{$v.adds}</span><else /><span style="color:#c0392b;">-{$v.reduce}</span></if>
+                </td>
+                <td>{$v.balance}</td>
+                <td>{:date('Y-m-d H:i:s', $v['addtime'])}</td>
+                <td>{$v.desc}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="5" class="empty">暂无充值记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

@@ -1,0 +1,47 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/rbac/roleForm">添加角色</a>
+    <a class="btn" href="/index.php/admin/rbac/index">管理员列表</a>
+    <a class="btn" href="/index.php/admin/rbac/node">节点列表</a>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:60px;">ID</th>
+            <th>角色名称</th>
+            <th>备注</th>
+            <th style="width:90px;">状态</th>
+            <th style="width:100px;">管理员数</th>
+            <th style="width:220px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.name}</b></td>
+                <td>{$v.remark|default='-'}</td>
+                <td><if condition="$v['status'] eq 1"><span class="tag">启用</span><else /><span class="tag gray">停用</span></if></td>
+                <td>{$v.user_count}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/rbac/access?rid={$v.id}">配置权限</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="/index.php/admin/rbac/roleForm?rid={$v.id}">修改</a>
+                    &nbsp;|&nbsp;
+                    <if condition="$v['user_count'] gt 0">
+                        <span style="color:#c3cad3;" title="该角色下还有管理员，不可删除">删除</span>
+                    <else />
+                        <a class="link-danger" onclick="return confirm('删除角色会同时清除其权限配置，确认？')" href="/index.php/admin/rbac/roleDel?rid={$v.id}">删除</a>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="6" class="empty">暂无角色，点击「添加角色」创建</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

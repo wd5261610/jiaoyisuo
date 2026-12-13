@@ -1,0 +1,33 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/mall/shopGroupSave">
+    <input type="hidden" name="groupid" value="{$vo.groupid}" />
+
+    <div class="form-row">
+        <label>等级</label>
+        <div class="ctrl"><input type="text" name="level" value="{$vo.level}" style="width:100px;" /><span class="tip">数值越大等级越高</span></div>
+    </div>
+    <div class="form-row">
+        <label>等级名称</label>
+        <div class="ctrl"><input type="text" name="name" value="{$vo.name}" style="width:220px;" /></div>
+    </div>
+    <div class="form-row">
+        <label>可发布商品数</label>
+        <div class="ctrl"><input type="text" name="goosnum" value="{$vo.goosnum}" style="width:120px;" /> 件</div>
+    </div>
+    <div class="form-row">
+        <label>入驻费用</label>
+        <div class="ctrl"><input type="text" name="price" value="{$vo.price}" style="width:120px;" /> 元</div>
+    </div>
+    <div class="form-row">
+        <label>手续费比例</label>
+        <div class="ctrl"><input type="text" name="shouxu" value="{$vo.shouxu}" style="width:100px;" /> %</div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/mall/shopGroup">返回列表</a>
+    </div>
+</form>
+</block>

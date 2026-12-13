@@ -1,0 +1,73 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/mall/goods" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="商品名称" />
+        <select name="st">
+            <option value="-1" <if condition="$st eq '-1'">selected</if>>全部商品</option>
+            <option value="1" <if condition="$st eq '1'">selected</if>>在售</option>
+            <option value="0" <if condition="$st eq '0'">selected</if>>仓库</option>
+        </select>
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/mall/goods">重置</a>
+        <a class="btn primary" href="/index.php/admin/mall/goodsForm">发布商品</a>
+        <a class="btn" href="/index.php/admin/mall/shopbanner">商城横幅</a>
+        <a class="btn" href="/index.php/admin/mall/shopGroup">商户等级</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>商品编号</th>
+            <th>图片</th>
+            <th>商品名称</th>
+            <th>兑换价（金币）</th>
+            <th>市场价（元）</th>
+            <th>库存</th>
+            <th>已售</th>
+            <th>状态</th>
+            <th>上架时间</th>
+            <th style="width:170px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.gnum}</td>
+                <td>
+                    <if condition="$v['gpic']">
+                        <img src="/Public/Goodsuploads/{$v.gpic}" style="width:52px;height:52px;object-fit:cover;border-radius:4px;" />
+                    <else />
+                        <span class="tag gray">无</span>
+                    </if>
+                </td>
+                <td style="white-space:normal;max-width:260px;">
+                    <b>{$v.gname}</b>
+                    <if condition="$v['gintroduce']">
+                        <div style="color:#a0a9b5;font-size:12px;">{$v.gintroduce}</div>
+                    </if>
+                </td>
+                <td>{$v.goldprice}</td>
+                <td>{$v.gprice}</td>
+                <td>{$v.goodnums}</td>
+                <td>{$v.gsellnums}</td>
+                <td><if condition="$v['issale'] eq 1"><span class="tag">在售</span><else /><span class="tag gray">仓库</span></if></td>
+                <td>{:date('Y-m-d H:i', $v['guptime'])}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/mall/goodsForm?gid={$v.gid}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" onclick="return confirm('确认上架/下架该商品？')" href="/index.php/admin/mall/goodsToggle?gid={$v.gid}">上下架</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该商品？')" href="/index.php/admin/mall/goodsDel?gid={$v.gid}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="10" class="empty">暂无商品，点击「发布商品」创建</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

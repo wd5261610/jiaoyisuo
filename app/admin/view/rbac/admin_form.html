@@ -1,0 +1,54 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/rbac/adminSave">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>用户名</label>
+        <div class="ctrl">
+            <input type="text" name="username" value="{$vo.username|default=''}" style="width:240px;" />
+            <span class="tip">不超过 20 个字符，不可重复</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>登录密码</label>
+        <div class="ctrl">
+            <input type="password" name="password" value="" style="width:240px;" autocomplete="new-password" />
+            <span class="tip"><if condition="!empty($vo)">留空表示不修改密码</if><if condition="empty($vo)">新增必填，至少 6 位</if></span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>确认密码</label>
+        <div class="ctrl"><input type="password" name="password2" value="" style="width:240px;" autocomplete="new-password" /></div>
+    </div>
+    <div class="form-row">
+        <label>分配角色</label>
+        <div class="ctrl" style="flex-wrap:wrap;gap:10px;">
+            <if condition="empty($roles)">
+                <span class="tag gray">暂无角色，请先创建角色</span>
+            <else />
+                <foreach name="roles" item="r">
+                    <label style="font-weight:400;">
+                        <input type="checkbox" name="role_id[]" value="{$r.id}" <if condition="in_array($r['id'], $selectedRole)">checked</if> /> {$r.name}
+                    </label>
+                </foreach>
+            </if>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>账号状态</label>
+        <div class="ctrl">
+            <select name="lock">
+                <option value="0" <if condition="empty($vo) or $vo['lock'] eq 0">selected</if>>正常</option>
+                <option value="1" <if condition="!empty($vo) and $vo['lock'] eq 1">selected</if>>锁定（禁止登录）</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/rbac/index">返回列表</a>
+    </div>
+</form>
+</block>

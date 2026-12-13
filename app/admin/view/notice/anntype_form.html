@@ -1,0 +1,20 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/notice/annTypeSave">
+    <input type="hidden" name="id" value="{$vo.id|default=''}" />
+
+    <div class="form-row">
+        <label>类别名称</label>
+        <div class="ctrl">
+            <input type="text" name="name" value="{$vo.name|default=''}" style="min-width:320px;" />
+            <span class="tip">名称不可重复</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/notice/annType">返回列表</a>
+    </div>
+</form>
+</block>

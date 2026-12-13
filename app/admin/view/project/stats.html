@@ -1,0 +1,72 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn" href="/index.php/admin/project/index">返回项目管理</a>
+    <a class="btn primary" href="/index.php/admin/project/export">导出帮扶明细 CSV</a>
+</div>
+
+<div class="stat-row">
+    <div class="stat-card"><div class="lbl">项目总数</div><div class="num">{$projectCount}</div></div>
+    <div class="stat-card"><div class="lbl">累计募集（元）</div><div class="num">{$raised}</div></div>
+    <div class="stat-card"><div class="lbl">参与人次</div><div class="num">{$supportCount}</div></div>
+    <div class="stat-card"><div class="lbl">待结算本金（元）</div><div class="num">{$pendingPrincipal}</div></div>
+    <div class="stat-card"><div class="lbl">已发放收益（元）</div><div class="num">{$paidReturn}</div></div>
+</div>
+
+<div class="table-box" style="margin-bottom:16px;">
+    <div style="padding:10px 0 6px;font-weight:700;">项目汇总</div>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>项目</th>
+            <th>目标</th>
+            <th>已募集</th>
+            <th>参与人次</th>
+            <th>待结算本金</th>
+            <th>已发收益</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="projects" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.title}</td>
+                <td>{$v.target_amount}</td>
+                <td>{$v.raised_amount}</td>
+                <td>{$v.support_count}</td>
+                <td>{$v.pending_amount}</td>
+                <td>{$v.paid_total}</td>
+            </tr>
+        </foreach>
+        <empty name="projects"><tr><td colspan="7" class="empty">暂无项目</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+
+<div class="table-box">
+    <div style="padding:10px 0 6px;font-weight:700;">参与排行（累计出资 Top 10）</div>
+    <table>
+        <thead>
+        <tr>
+            <th style="width:70px;">排名</th>
+            <th>会员</th>
+            <th>笔数</th>
+            <th>累计出资（元）</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="top" item="v" key="k">
+            <tr>
+                <td>{$k+1}</td>
+                <td>{$v.username}</td>
+                <td>{$v.cnt}</td>
+                <td>{$v.total}</td>
+            </tr>
+        </foreach>
+        <empty name="top"><tr><td colspan="4" class="empty">暂无参与记录</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

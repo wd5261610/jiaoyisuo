@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>注册</title>
+<link href="/Public/kj/css/layer.css" type="text/css" rel="stylesheet">
+<link href="/Public/kj/css/style.css" rel="stylesheet" type="text/css">
+<script src="/Public/kj/js/jquery.min.js"></script>
+<script src="/Public/kj/js/rem.js"></script>
+<script src="/Public/kj/js/safari.js"></script>
+<script src="/Public/kj/js/layer.js"></script>
+<style>
+    .code-row { display:flex; align-items:center; gap:8px; }
+    .code-row input { flex:1; }
+    .btn-code { flex:0 0 96px; height:100%; border:none; border-radius:4px; background:#ff8a00; color:#fff; font-size:13px; }
+    .btn-code:disabled { background:#c9cfd6; }
+</style>
+</head>
+<body>
+<div class="loginbg">
+    <div class="title"><span><img src="/Public/kj/img/icon1.png"></span></div>
+</div>
+<div class="loginbord">
+    <div class="loginbox">
+        <form class="formpot" method="post" id="form">
+            <div class="login-inpt">
+                <ul>
+                    <li><label>推荐人账号</label><div class="inpt-lit"><input type="text" name="username" id="username" placeholder="请输入推荐人账号" value="{$uid}"></div></li>
+                    <li><label>手机号码</label><div class="inpt-lit"><input type="text" name="mobile" id="mobile" placeholder="请输入手机号码"></div></li>
+                    <li><label>图形验证码</label>
+                        <div class="inpt-lit Veroficationcode">
+                            <input type="text" name="verify" id="verify" placeholder="图形验证码">
+                            <i><img src="/index.php/index/auth/verify" onclick="this.src='/index.php/index/auth/verify?'+Math.random();" width="100%" height="100%"></i>
+                        </div></li>
+                    <li><label>短信验证码</label>
+                        <div class="inpt-lit code-row">
+                            <input type="text" name="code" id="code" placeholder="输入短信验证码">
+                            <button type="button" class="btn-code" id="sendCode">获取验证码</button>
+                        </div></li>
+                    <li><label>支付宝账号</label><div class="inpt-lit"><input type="text" name="zhifubao" id="zhifubao" placeholder="须与手机号一致"></div></li>
+                    <li><label>微信号</label><div class="inpt-lit"><input type="text" name="weixin" id="weixin" placeholder="请输入微信号"></div></li>
+                    <li><label>登录密码</label><div class="inpt-lit"><input type="password" name="password" id="password" placeholder="6 位以上字母或数字"></div></li>
+                    <li><label>确认登录密码</label><div class="inpt-lit"><input type="password" name="password1" id="password1" placeholder="请再次输入登录密码"></div></li>
+                    <li><label>交易密码</label><div class="inpt-lit"><input type="password" name="password2" id="password2" placeholder="6 位以上字母或数字"></div></li>
+                    <li><label>确认交易密码</label><div class="inpt-lit"><input type="password" name="password21" id="password21" placeholder="请再次输入交易密码"></div></li>
+                </ul>
+            </div>
+        </form>
+        <div class="loginbtn"><button id="goreg">注册</button></div>
+    </div>
+    <div class="login-btom">
+        <a href="/index.php/index/auth/index" class="frr">已有账号，去登录</a>
+    </div>
+</div>
+<script>
+function tip(msg) {
+    layer.open({content: msg, skin: 'msg', time: 2});
+}
+$(function () {
+    $('#sendCode').on('click', function () {
+        var mobile = $.trim($('#mobile').val());
+        var verify = $.trim($('#verify').val());
+        if (!/^1[34578]\d{9}$/.test(mobile)) { tip('请输入正确的手机号码'); return; }
+        if (!verify) { tip('请先输入图形验证码'); return; }
+        var btn = $(this);
+        btn.prop('disabled', true);
+        $.ajax({
+            url: '/index.php/index/sem/send_sms_reg_code',
+            type: 'POST',
+            data: {mobile: mobile, verify: verify},
+            dataType: 'json',
+            success: function (res) {
+                tip(res.info || '验证码已发送');
+                if (res.status == 1 || res.result == 1) {
+                    var n = 60;
+                    var t = setInterval(function () {
+                        if (n <= 0) { clearInterval(t); btn.prop('disabled', false).text('获取验证码'); return; }
+                        btn.text(n + 's');
+                        n--;
+                    }, 1000);
+                } else {
+                    btn.prop('disabled', false);
+                }
+            },
+            error: function () {
+                tip('短信发送失败，请稍后重试');
+                btn.prop('disabled', false);
+            }
+        });
+    });
+
+    $('#goreg').on('click', function () {
+        $.ajax({
+            url: '/index.php/index/auth/registerPost',
+            type: 'POST',
+            data: $('#form').serialize(),
+            dataType: 'json',
+            success: function (res) {
+                tip(res.info);
+                if (res.result == 1) {
+                    setTimeout(function () { location.href = '/index.php/index/auth/index'; }, 1200);
+                }
+            },
+            error: function () { tip('网络故障!'); }
+        });
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/jywc" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="买家账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/jywc">重置</a>
+        <a class="btn" href="/index.php/admin/finance/cswc">出售完成订单</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>编号</th>
+            <th>买家</th>
+            <th>买家编号</th>
+            <th>买家等级</th>
+            <th>数量</th>
+            <th>报价</th>
+            <th>卖家</th>
+            <th>卖家编号</th>
+            <th>卖家等级</th>
+            <th>交易时间</th>
+            <th>付款凭证</th>
+            <th style="width:100px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.g_user}</b></td>
+                <td>{$v.g_id}</td>
+                <td>{$v.g_level}</td>
+                <td>{$v.jb}</td>
+                <td>{$v.lkb}</td>
+                <td>{$v.p_user}</td>
+                <td>{$v.p_id}</td>
+                <td>{$v.p_level}</td>
+                <td>{$v.jydate}</td>
+                <td>
+                    <if condition="$v['pic']">
+                        <a href="{$v.pic}" target="_blank"><img src="{$v.pic}" style="width:48px;height:48px;object-fit:cover;border-radius:3px;" /></a>
+                    <else />-</if>
+                </td>
+                <td>
+                    <a class="link-danger" onclick="return confirm('确认删除该已完成订单记录？')" href="/index.php/admin/finance/jywcDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="12" class="empty">暂无求购完成订单</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

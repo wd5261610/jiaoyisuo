@@ -1,0 +1,56 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="filter-box" method="post" action="/index.php/admin/fund/publishNav" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+    <label>发布净值</label>
+    <select name="fund_id">
+        <foreach name="funds" item="f">
+            <option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}（当前净值 {$f.net_value}）</option>
+        </foreach>
+    </select>
+    <input type="date" name="nav_date" value="{$navToday}" />
+    <input type="text" name="net_value" value="" placeholder="最新净值，如 1.0235" style="width:160px;" />
+    <button type="submit" class="btn primary">发布</button>
+    <span style="color:#8d97a5;">同一基金同一天重复发布会覆盖当日净值</span>
+</form>
+
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/fund/nav" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="fid">
+            <option value="0">全部基金</option>
+            <foreach name="funds" item="f">
+                <option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}</option>
+            </foreach>
+        </select>
+        <button type="submit" class="btn">筛选</button>
+        <a class="btn" href="/index.php/admin/fund/index">返回基金管理</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>基金</th>
+            <th>净值</th>
+            <th>净值日期</th>
+            <th>发布时间</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.fund_name}</td>
+                <td style="color:#c0392b;font-weight:700;">{$v.net_value}</td>
+                <td>{:date('Y-m-d', $v['nav_date'])}</td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="5" class="empty">暂无净值记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

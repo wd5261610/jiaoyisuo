@@ -1,0 +1,71 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/shop/lists" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="title" value="{$kw}" placeholder="矿机名称" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/shop/lists">重置</a>
+        <a class="btn primary" href="/index.php/admin/shop/productForm">添加矿机</a>
+        <a class="btn" href="/index.php/admin/shop/orderlist">已购矿机</a>
+        <a class="btn" href="/index.php/admin/shop/type_list">分类列表</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>子类ID</th>
+            <th>父类ID</th>
+            <th>名称</th>
+            <th>缩略图</th>
+            <th>单价</th>
+            <th>算力</th>
+            <th>收益/小时</th>
+            <th>已售</th>
+            <th>库存</th>
+            <th>限购</th>
+            <th>限售</th>
+            <th>周期</th>
+            <th>状态</th>
+            <th style="width:130px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.tid}</td>
+                <td>{$v.pid}</td>
+                <td><b>{$v.title}</b></td>
+                <td>
+                    <if condition="$v['thumb']">
+                        <img src="{$v.thumb}" style="width:44px;height:44px;object-fit:cover;border-radius:3px;" />
+                    <else />
+                        <span class="tag gray">无</span>
+                    </if>
+                </td>
+                <td>{$v.price}</td>
+                <td>{$v.gonglv}</td>
+                <td>{$v.shouyi}</td>
+                <td>{$v.sell}</td>
+                <td>{$v.stock}</td>
+                <td>{$v.xiangou}</td>
+                <td>{$v.xianshou}</td>
+                <td>{$v.yszq} 天</td>
+                <td><if condition="$v['is_on'] eq 0"><span class="tag">已上架</span><else /><span class="tag gray">已下架</span></if></td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/shop/productForm?id={$v.id}">修改</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该矿机？已售订单不受影响。')" href="/index.php/admin/shop/productDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="15" class="empty">暂无矿机，点击「添加矿机」创建</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

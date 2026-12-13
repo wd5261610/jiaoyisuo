@@ -1,0 +1,65 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/emoneyWithdraw" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="account" value="{$account}" placeholder="会员账号" />
+        <input type="date" name="start_time" value="{$start}" />
+        <span style="color:#8d97a5;">至</span>
+        <input type="date" name="end_time" value="{$end}" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/emoneyWithdraw">重置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>会员编号</th>
+            <th>提现额度</th>
+            <th>手续费</th>
+            <th>以币抵扣（实发）</th>
+            <th>模式</th>
+            <th>收款码</th>
+            <th>申请时间</th>
+            <th>处理状态</th>
+            <th style="width:120px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.member}</b></td>
+                <td>{:abs($v['amount'])}</td>
+                <td>{$v.charge}</td>
+                <td>{$v.koujinbi}</td>
+                <td>{$v.mode}</td>
+                <td>
+                    <if condition="$v['images']">
+                        <a href="{$v.images}" target="_blank"><img src="{$v.images}" style="width:44px;height:44px;object-fit:cover;border-radius:3px;" /></a>
+                    <else />-</if>
+                </td>
+                <td>{:date('Y-m-d H:i:s', $v['addtime'])}</td>
+                <td>
+                    <if condition="$v['type'] eq '0'"><span class="tag gray">待处理</span></if>
+                    <if condition="$v['type'] eq '2'"><span class="tag">已打款</span></if>
+                    <if condition="$v['type'] eq '3'"><span class="tag red">已拒绝</span></if>
+                </td>
+                <td>
+                    <if condition="$v['type'] eq '0'">
+                        <a class="link-blue" href="/index.php/admin/finance/emoneyForm?id={$v.id}">审核</a>
+                    <else />
+                        <a class="link-blue" href="/index.php/admin/finance/emoneyForm?id={$v.id}">查看</a>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="10" class="empty">暂无提现申请</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

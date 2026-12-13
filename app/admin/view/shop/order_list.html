@@ -1,0 +1,59 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/shop/orderlist" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号 / 手机号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/shop/orderlist">重置</a>
+        <a class="btn" href="/index.php/admin/shop/lists">返回矿机列表</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>矿机编号</th>
+            <th>会员</th>
+            <th>矿机名称</th>
+            <th>运行时长</th>
+            <th>已发放收益</th>
+            <th>购买价格</th>
+            <th>购买时间</th>
+            <th>开始运行</th>
+            <th>状态</th>
+            <th style="width:120px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.kjbh}</td>
+                <td><b>{$v.user}</b></td>
+                <td>{$v.project}</td>
+                <td>{$v.yxzq} 天</td>
+                <td>{$v.already_profit}</td>
+                <td>{$v.sumprice}</td>
+                <td>{$v.addtime}</td>
+                <td><if condition="$v['UG_getTime'] gt 0">{:date('Y-m-d H:i:s', $v['UG_getTime'])}<else />-</if></td>
+                <td>
+                    <if condition="$v['zt'] eq 0"><span class="tag gray">未运行</span></if>
+                    <if condition="$v['zt'] eq 1"><span class="tag">运行中</span></if>
+                    <if condition="$v['zt'] eq 2"><span class="tag red">已到期</span></if>
+                </td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/shop/orderDetail?id={$v.id}">详情</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('删除后不可恢复，确认删除该订单？')" href="/index.php/admin/shop/orderDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="11" class="empty">暂无已购矿机订单</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

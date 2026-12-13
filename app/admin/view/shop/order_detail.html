@@ -1,0 +1,36 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="table-box">
+    <div style="padding:12px 0 10px;font-weight:700;">订单 #{$order.id}</div>
+    <table>
+        <tbody>
+        <tr><th style="width:160px;">矿机编号</th><td>{$order.kjbh}</td></tr>
+        <tr><th>会员账号</th><td>{$order.user}</td></tr>
+        <tr><th>会员 UID</th><td>{$order.user_id}</td></tr>
+        <tr><th>矿机名称</th><td>{$order.project}</td></tr>
+        <tr><th>矿机 ID</th><td>{$order.sid}</td></tr>
+        <tr><th>购买价格</th><td>{$order.sumprice}</td></tr>
+        <tr><th>运行周期</th><td>{$order.yxzq} 天</td></tr>
+        <tr><th>每小时收益</th><td>{$order.kjsl}</td></tr>
+        <tr><th>算力</th><td>{$order.lixi}</td></tr>
+        <tr><th>已发放收益</th><td>{$order.already_profit}</td></tr>
+        <tr><th>购买时间</th><td>{$order.addtime}</td></tr>
+        <tr><th>开始运行时间</th><td><if condition="$order['UG_getTime'] gt 0">{:date('Y-m-d H:i:s', $order['UG_getTime'])}<else />-</if></td></tr>
+        <tr><th>状态</th><td>
+            <if condition="$order['zt'] eq 0"><span class="tag gray">未运行</span></if>
+            <if condition="$order['zt'] eq 1"><span class="tag">运行中</span></if>
+            <if condition="$order['zt'] eq 2"><span class="tag red">已到期</span></if>
+        </td></tr>
+        <tr><th>缩略图</th><td>
+            <if condition="$order['imagepath']">
+                <img src="{$order.imagepath}" style="height:60px;border-radius:3px;" />
+            <else />-</if>
+        </td></tr>
+        </tbody>
+    </table>
+    <div style="padding:14px 0 4px;">
+        <a class="btn" href="/index.php/admin/shop/orderlist">返回已购矿机</a>
+    </div>
+</div>
+</block>

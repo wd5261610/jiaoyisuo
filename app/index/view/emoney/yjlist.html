@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1, minimum-scale=1.0"/>
+    <meta content="telephone=no" name="format-detection">
+    <title>佣金明细</title>
+    <script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/jquery-weui.min.css">
+    <link href="/Public/gec/web/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/Public/gec/web/fonts/iconfont.css" rel="stylesheet">
+    <script src="/Public/gec/web/js/layer.js"></script>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+</head>
+<body>
+<div class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">佣金明细</span>
+</div>
+<div class="height40"></div>
+<div class="zhul" style="padding-bottom:5px;margin-bottom:80px">
+    <table style="width: 90%;margin-left: 5%;color: #fff;border-collapse:collapse;">
+        <thead style="font-size: 12px; ">
+            <tr style="height: 35px;line-height: 35px;">
+                <th style="border-bottom:2px solid #ddd ">直推会员</th>
+                <th style="border-bottom:2px solid #ddd ">真实姓名</th>
+                <th style="border-bottom:2px solid #ddd ">奖励金额</th>
+                <th style="border-bottom:2px solid #ddd ">当前佣金</th>
+                <th style="border-bottom:2px solid #ddd ">时间</th>
+            </tr>
+        </thead>
+        <tbody style="font-size: 10px;text-align: center">
+            <foreach name="rows" item="vo">
+            <tr style="text-align:center">
+                <td>{$vo.member}</td>
+                <td>{$vo.name}</td>
+                <td>{$vo.yongjin}</td>
+                <td>{$vo.balance}</td>
+                <td>{$vo.date_text}</td>
+            </tr>
+            </foreach>
+            <if condition="empty($rows)">
+            <tr><td colspan="5" style="padding:20px 0;">暂无佣金记录</td></tr>
+            </if>
+        </tbody>
+    </table>
+    <div id="pages" style="padding:10px 5%;">{$page|raw}</div>
+</div>
+<div class="height55"></div>
+<include file="public/footer" />
+</body>
+</html>

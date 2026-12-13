@@ -1,0 +1,74 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/finance/emoneyHandle">
+    <input type="hidden" name="id" value="{$vo.id}" />
+
+    <div class="form-row">
+        <label>会员账号</label>
+        <div class="ctrl"><b>{$vo.member}</b></div>
+    </div>
+    <div class="form-row">
+        <label>提现额度</label>
+        <div class="ctrl">{:abs($vo['amount'])} 元</div>
+    </div>
+    <div class="form-row">
+        <label>手续费</label>
+        <div class="ctrl">{$vo.shouxufei} 元</div>
+    </div>
+    <div class="form-row">
+        <label>以币抵扣</label>
+        <div class="ctrl">{$vo.koujinbi} 元</div>
+    </div>
+    <div class="form-row">
+        <label>当前余额</label>
+        <div class="ctrl">{$vo.balance}</div>
+    </div>
+    <div class="form-row">
+        <label>提现方式</label>
+        <div class="ctrl">{$vo.mode}</div>
+    </div>
+    <div class="form-row">
+        <label>收款信息</label>
+        <div class="ctrl">{$vo.name}</div>
+    </div>
+    <div class="form-row">
+        <label>收款码</label>
+        <div class="ctrl">
+            <if condition="$vo['images']">
+                <a href="{$vo.images}" target="_blank"><img src="{$vo.images}" style="max-width:220px;border-radius:4px;border:1px solid #eef1f5;" /></a>
+            <else />-</if>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>申请时间</label>
+        <div class="ctrl">{:date('Y-m-d H:i:s', $vo['addtime'])}</div>
+    </div>
+    <div class="form-row">
+        <label>当前状态</label>
+        <div class="ctrl">
+            <if condition="$vo['type'] eq '0'"><span class="tag gray">待处理</span></if>
+            <if condition="$vo['type'] eq '2'"><span class="tag">已打款</span></if>
+            <if condition="$vo['type'] eq '3'"><span class="tag red">已拒绝</span></if>
+        </div>
+    </div>
+
+    <if condition="$vo['type'] eq '0'">
+        <div class="form-row">
+            <label>处理结果</label>
+            <div class="ctrl">
+                <label style="font-weight:400;"><input type="radio" name="status" value="2" checked /> 已打款（通过）</label>
+                <label style="font-weight:400;margin-left:18px;"><input type="radio" name="status" value="3" /> 拒绝并退回冻结佣金</label>
+            </div>
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn primary" onclick="return confirm('确认提交处理结果？提交后不可撤销。')">提交</button>
+            <a class="btn" href="/index.php/admin/finance/emoneyWithdraw">返回列表</a>
+        </div>
+    <else />
+        <div class="form-actions">
+            <a class="btn" href="/index.php/admin/finance/emoneyWithdraw">返回列表</a>
+        </div>
+    </if>
+</form>
+</block>

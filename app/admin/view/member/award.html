@@ -1,0 +1,83 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/member/awardPost">
+    <div class="form-row">
+        <label>会员级别</label>
+        <div class="ctrl">
+            <select name="userortype_id" id="userortype_id" onchange="getpnum()">
+                <option value="0">==请选择==</option>
+                <foreach name="groups" item="g">
+                    <option value="{$g.level}">{$g.name}</option>
+                </foreach>
+            </select>
+            <span id="pnums" style="display:none;color:#c0392b;font-weight:700;"></span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>是否包括已赠送</label>
+        <div class="ctrl">
+            <select name="is_include" id="is_include" onchange="getpnum()">
+                <option value="0" selected>不包括</option>
+                <option value="1">包括</option>
+            </select>
+            <span class="tip">不包括时跳过已发放过同类奖励的会员</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>发放种类</label>
+        <div class="ctrl">
+            <select name="send_style" id="send_style" onchange="toggleStyle();getpnum()">
+                <option value="0">==请选择==</option>
+                <option value="1">赠送矿机</option>
+                <option value="2">赠送金币</option>
+            </select>
+        </div>
+    </div>
+    <div class="form-row" id="box-product" style="display:none;">
+        <label>选择矿机</label>
+        <div class="ctrl">
+            <select name="num" id="num" onchange="getpnum()">
+                <foreach name="products" item="p">
+                    <option value="{$p.id}">{$p.title}（算力 {$p.gonglv}）</option>
+                </foreach>
+            </select>
+        </div>
+    </div>
+    <div class="form-row" id="box-jinbi" style="display:none;">
+        <label>金币数量</label>
+        <div class="ctrl"><input type="text" name="num2" id="num2" value="" /></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary" onclick="return confirm('确定按当前条件发放奖励吗？')">确认提交</button>
+        <a class="btn" href="/index.php/admin/member/awardlist">查看发放记录</a>
+    </div>
+</form>
+
+<script>
+function toggleStyle() {
+    var v = document.getElementById('send_style').value;
+    document.getElementById('box-product').style.display = (v === '1') ? 'flex' : 'none';
+    document.getElementById('box-jinbi').style.display = (v === '2') ? 'flex' : 'none';
+}
+function getpnum() {
+    var style = document.getElementById('send_style').value;
+    var level = document.getElementById('userortype_id').value;
+    var tip = document.getElementById('pnums');
+    if (!level || (style !== '1' && style !== '2')) { tip.style.display = 'none'; return; }
+    var body = new URLSearchParams();
+    body.append('userortype_id', level);
+    body.append('is_include', document.getElementById('is_include').value);
+    body.append('send_style', style);
+    body.append('num', document.getElementById('num').value);
+    fetch('/index.php/admin/member/getpnum', {method: 'POST', body: body})
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+            tip.style.display = 'inline';
+            tip.textContent = '本次可发放 ' + d.memberid_count + ' 人';
+        })
+        .catch(function () { tip.style.display = 'none'; });
+}
+</script>
+</block>

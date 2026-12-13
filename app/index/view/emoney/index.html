@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+	<link rel="stylesheet" href="/Public/gec/web/js/morris.css">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0" />
+	<meta content="telephone=no" name="format-detection">
+	<title>交易中心</title>
+	<script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+	<link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+	<link rel="stylesheet" href="/Public/gec/web/css/jquery-weui.min.css">
+	<link href="/Public/gec/web/css/font-awesome.min.css" rel="stylesheet">
+	<link href="/Public/gec/web/fonts/iconfont.css" rel="stylesheet">
+	<script src="/Public/js/layer/layer.js"></script>
+	<link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+	<style>
+        #chartNav{
+		display:none;
+            width: 100%;
+            height: 30px;
+            background: #ff7387;
+        }
+        #chartNav a{
+            float: left;
+            width: 100%;
+            line-height: 30px;
+            -ms-text-align-last: center;
+            text-align-last: center;
+			text-align:center;
+            color: #666666;
+        }
+        #chartNav a:hover,#chartNav a.active{
+            background:#ff7387;
+            color: #fff;
+            -webkit-transform: all 0.3s;
+            -moz-transform: all 0.3s;
+            -ms-transform: all 0.3s;
+            -o-transform: all 0.3s;
+            transform: all 0.3s;
+        }
+		 #myhend{
+            width: 100%;
+            height: 40px;
+            overflow: hidden;
+            border-bottom:1px solid #ddd;
+            color: #767676;
+        }
+        #myhend>div{
+            float: left;
+            width:calc( 50% - 20px );
+            text-align: left;
+            height:100%;
+            line-height: 40px;
+            font-size: 16px;
+            font-weight: 600;
+			padding-left:0;
+			padding-left:18px;
+        }
+		 #myhend>div:last-child{
+		 text-align:center;
+		 color:#ff7387;
+		 font-size:24px;
+		 }
+        #myhend>div>p{
+		   float:left;
+            width: 50%;
+            height: 20px;
+            line-height: 20px;
+            font-size: 12px;
+            font-weight: 500;
+			text-align:left;
+        }
+		#mynav{
+			width:100%;
+			height:30px;
+			line-height:30px;
+			border-bottom:1px solid #ddd;
+		}
+		#mynav a{
+			float:left;
+			width:50%;
+			text-align:center;
+			line-height:30px;
+			color:#ff7387;
+		}
+		#mynav a:hover{
+			transition:all 0.5s;
+			background:#ff7387;
+			color:#fff;
+		}
+		#mynav a.active{
+			transition:all 0.5s;
+			background:#ff7387;
+			color:#fff;
+		}
+		/* 交易下单表单 */
+		.mmform,.nnform{
+			margin:18px 5% 0;
+			padding:16px 14px 14px;
+			background:#fff;
+			border-radius:12px;
+			box-shadow:0 4px 14px rgba(0,0,0,.06);
+		}
+		.mmform input,.nnform input{
+			display:block;
+			width:100%;
+			height:44px;
+			line-height:44px;
+			box-sizing:border-box;
+			margin:0 0 12px;
+			padding:0 14px;
+			font-size:14px;
+			color:#333;
+			background:#f6f7f9;
+			border:1px solid #eceef2;
+			border-radius:8px;
+			outline:none;
+			float:none;
+			-webkit-appearance:none;
+		}
+		.mmform input::placeholder,.nnform input::placeholder{
+			color:#a8b0bd;
+		}
+		.mmform input:focus,.nnform input:focus{
+			border-color:#ff9aa7;
+			background:#fff;
+		}
+		.mmform button,.nnform button{
+			display:block;
+			width:100%;
+			height:44px;
+			line-height:44px;
+			margin:2px 0 0;
+			padding:0;
+			font-size:15px;
+			font-weight:600;
+			color:#fff;
+			background:linear-gradient(135deg,#ff8fa0,#ff7387);
+			border:0;
+			border-radius:8px;
+			float:none;
+			cursor:pointer;
+		}
+		.mmform button:active,.nnform button:active{
+			opacity:.88;
+		}
+    </style>
+
+</head>
+<body>
+	<header class="header">
+		<span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+		<span class="header_c">交易中心</span>
+	</header>
+	<div class="height40"></div>
+	<section class="content">
+    <div class="row">
+        <div class="col-md-13">
+            <div class="box box-info">
+                <div class="box-header with-border"></div>
+				    <div id="myhend">
+                    <div>
+                        <p>幅:&nbsp;<font color="red">{$fu}%</font></p>
+                        <p>量:&nbsp;<font color="red">{$liang}</font></p>
+						 <p>最高:&nbsp;<font color="red">{$gao}</font></p>
+                        <p>最低:&nbsp;<font color="red">{$di}</font></p>
+                    </div>
+					  <div><font color="red">$:{$zuihou}</font></div>
+                </div>
+                <div id="chartNav"></div>
+				<div id="mynav">
+				 <a class="active">分时线</a>
+				 <a>日线</a>
+				</div>
+                    <div id="chart" style="width:100%;height:200px;"></div>
+            </div>
+        </div>
+    </div>
+</section>
+	<!--矿车列表-->
+	<div class="tc-tabs">
+		<p id="qiugou_list" class="tc-tab active" onclick='showhidediv("qiugou")'>买入{:config('pco.site_name')}</p>
+		<p id="chushou_list" class="tc-tab" onclick='showhidediv("chushou")'>卖出{:config('pco.site_name')}</p>
+	</div>
+	<div id="qiugou" style="padding-bottom:50px;margin-top:0px;width:100%;margin-left:0%">
+	<form id="qiugouform" class="mmform" action="/index.php/index/emoney/myjiaoyis" method="POST" onsubmit="return false">
+		<input type="text" name="lkb" id="gmsl" placeholder="请输入要购买数量" onpaste="this.value=this.value.replace(/[^\d]/g,'')" onkeyup="this.value=this.value.replace(/[^\d]/g,'')" />
+		<input type="text" name="price" id="mmp" placeholder="请输入购买单价" />
+		<button type="submit" id="mmm">买入</button>
+	</form>
+
+	<table class="jyzx_list">
+		<thead>
+			<tr style="width:100%;">
+				<th style="padding:10px 0;width:30%">会员</th>
+				<th style="padding:10px 0;width:15%">级别</th>
+				<th style="padding:10px 0;width:15%">数量</th>
+				<th style="padding:10px 0;width:15%">总价($)</th>
+				<th style="padding:10px 0;width:25%">状态</th>
+			</tr>
+		</thead>
+		<tbody>
+		<foreach name="list" item="v">
+			<tr style="margin-bottom:100px">
+				<td class="name" style="padding:10px 0;text-align:center;overflow:hidden;white-space: nowrap;">{$v.p_user_text}</td>
+				<td class="range iconfont" style="padding:10px 0;text-align:center;font-size:12px;">{$v.group_text}</td>
+				<td class="lkMoney" style="padding:10px 0;text-align:center;"><font color="red">{$v.lkb}</font></td>
+				<td style="padding:10px 0;text-align:center;"><span class="money"><font color="red">{$v.jb}</font></span></td>
+				<if condition="$v['zt'] eq 0">
+				<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+					<button style="background-color:#ff7387;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;" class="btnchushou">卖出</button>
+				</td>
+				</if>
+				<if condition="$v['zt'] eq 1">
+				<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+					<button style="background-color:#666;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;">交易中</button>
+				</td>
+				</if>
+				<if condition="$v['zt'] eq 2">
+				<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+					<button style="background-color:#ff7387;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;" class="wancheng">交易完成</button>
+				</td>
+				</if>
+			</tr>
+		</foreach>
+		</tbody>
+	</table>
+	</div>
+	<div id="chushou" style="display: none; padding-bottom:50px;position:relative;">
+	<form id="chushouform" class="nnform" action="/index.php/index/emoney/cslkb" method="POST" onsubmit="return false">
+		<input type="text" name="lkb" id="mcsl" placeholder="请输入要卖出数量" onpaste="this.value=this.value.replace(/[^\d]/g,'')" onkeyup="this.value=this.value.replace(/[^\d]/g,'')" />
+		<input type="text" name="price" id="mcpic" placeholder="卖出单价为当前最低价" />
+		<button type="submit" id="nnn">卖出</button>
+	</form>
+
+	<table class="jyzx_list">
+		<thead>
+		<tr style="width:100%;">
+			<th style="padding:10px 0;width:30%">会员</th>
+			<th style="padding:10px 0;width:15%">级别</th>
+			<th style="padding:10px 0;width:15%">数量</th>
+			<th style="padding:10px 0;width:15%">总价($)</th>
+			<th style="padding:10px 0;width:25%">状态</th>
+		</tr>
+		</thead>
+		<tbody>
+		<foreach name="lists" item="v">
+			<tr style="margin-bottom:100px">
+				<td class="name" style="padding:10px 0;text-align:center;overflow:hidden;white-space: nowrap;">{$v.p_user_text}</td>
+				<td class="range iconfont" style="padding:10px 0;text-align:center;font-size:12px">{$v.group_text}</td>
+				<td class="lkMoney" style="padding:10px 0;text-align:center;"><font color="red">{$v.lkb}</font></td>
+				<td class="money" style="padding:10px 0;text-align:center;"><font color="red">{$v.jb}</font></td>
+				<if condition="$v['zt'] eq 0">
+					<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+						<button style="background-color:#ff7387;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;" class="btnsc">买入</button>
+					</td>
+				</if>
+				<if condition="$v['zt'] eq 1">
+					<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+						<button style="background-color:#666;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;">交易中</button>
+					</td>
+				</if>
+				<if condition="$v['zt'] eq 2">
+					<td style="padding:5px 0;text-align:center;"><input class="ppid" type="hidden" value="{$v.id}">
+						<button style="background-color:#ff7387;width: 100%;height: 90%;border: 0px;border-radius: 5px;color: #FFFFFF;cursor: pointer;" class="wancheng">交易完成</button>
+					</td>
+				</if>
+			</tr>
+		</foreach>
+		</tbody>
+	</table>
+	</div>
+<include file="public/footer" />
+<script src="/Public/gec/reg/js/jquery-1.11.3.min.js"></script>
+<script src="/Public/gec/web/js/jquery-weui.min.js"></script>
+<script src="/Public/gec/user2/js/jquery.dataTables.min.js"></script>
+<script src="/Public/gec/user2/js/dataTables.bootstrap.min.js"></script>
+<script src="/Public/gec/web/js/echarts.min.js"></script>
+<script src="/Public/gec/chart/mychart.js"></script>
+<script src="/Public/gec/user2/js/bootstrap.min.js"></script>
+<script src="/Public/gec/user2/js/morris.min.js"></script>
+<script src="/Public/gec/user2/js/raphael-min.js"></script>
+<script>
+	function showhidediv(id) {
+		var qiugou = document.getElementById("qiugou");
+		var chushou = document.getElementById("chushou");
+		var qb = document.getElementById("qiugou_list");
+		var cb = document.getElementById("chushou_list");
+		if (id == "qiugou") {
+			qiugou.style.display = 'block';
+			chushou.style.display = 'none';
+			qb.classList.add('active');
+			cb.classList.remove('active');
+		} else if (id == 'chushou') {
+			qiugou.style.display = 'none';
+			chushou.style.display = 'block';
+			qb.classList.remove('active');
+			cb.classList.add('active');
+		}
+	}
+</script>
+<script>
+$(".btnchushou").click(function(){
+    	var huilv=$(this).parent().parent().find(".money").html();
+        $("#popUpBox").find(".opid").val($(this).parent().find(".ppid").val());
+        $.ajax({
+            url:"/index.php/index/emoney/huilv",
+            type:"get",
+            data:{id:$("#popUpBox").find(".opid").val(),huilv:huilv},
+            dataType:"json",
+            success:function(data){
+				var html='';
+					html+='USD：'+huilv+'<br>'+'RMB：'+data.rmb+'<br>';
+                $.confirm(html,"确定提交？",function(){
+                    $.ajax({
+                        url:"/index.php/index/emoney/chushou",
+                        type:"get",
+                        data:{id:$("#popUpBox").find(".opid").val()},
+                        dataType:"json",
+                        success:function(data){
+                            if(data.status==1){
+                                $.alert(data.msg,function(){
+                                    location.href="/index.php/index/emoney/myjiaoyi";
+                                });
+                            }else{
+                                $.alert(data.msg);
+                            }
+                        },
+                        error:function(){
+                            $.alert("网络错误请重试");
+                        }
+                    })
+                })
+            },
+            error:function(){
+                $.alert("网络错误请重试");
+            }
+        })
+});
+</script>
+<script type="text/javascript">
+$(function(){
+ 	 $("#mmm").bind("click",function(){
+			var price=$("#mmp").val();
+            var sum=/^[1-9]*[1-9][0-9]*$/;
+            if($("#gmsl").val()==''){
+				$.alert("请输入数量");
+				return false;
+			}
+			if(!sum.test($("#gmsl").val())){
+				$.alert("第一个数字不能为0");
+				return false;
+			}
+            if(price==""){
+                $.alert("请输入价格");
+                return false;
+            }
+            if(isNaN(price)){
+                $.alert("请输入数字");
+                return false;
+            }
+            $.showLoading("正在提交");
+            $.ajax({
+                url:"/index.php/index/emoney/myjiaoyis",
+                type:"post",
+                data:$(".mmform").serialize(),
+                dataType:"json",
+                success:function(data){
+                    if(data.status==1){
+                        $.alert(data.info,function(){
+                            location.href="/index.php/index/emoney/index";
+                        })
+                    }else{
+                        $.alert(data.info);
+                    }
+                },
+                error:function(){
+                    $.alert("网络错误");
+                },
+                complete:function(){
+                    $.hideLoading();
+                }
+            })
+	})
+})
+</script>
+<script type="text/javascript">
+$(function(){
+        $("#nnn").bind("click",function(){
+            var price=$("#mcpic").val();
+            var sum=/^[1-9]*[1-9][0-9]*$/;
+            if($("#mcsl").val()==''){
+				$.alert("请输卖出数量");
+				return false;
+			}
+			if(!sum.test($("#mcsl").val())){
+				$.alert("第一个数字不能为0");
+				return false;
+			}
+            if(price==""){
+                $.alert("请输入价格");
+                return false;
+            }
+            if(isNaN(price)){
+                $.alert("请输入数字");
+                return false;
+            }
+			$.ajax({
+					url:"/index.php/index/emoney/cslkb",
+					type:"post",
+					data:$(".nnform").serialize(),
+					dataType:"json",
+					success:function(data){
+						if(data.status==1){
+							$.alert(data.info,function(){
+								location.href="/index.php/index/emoney/index";
+							})
+						}else{
+							$.alert(data.info);
+						}
+					},error:function(){
+						$.alert("单价错误");
+					},complete:function(){
+						$.hideLoading();
+					}
+				})
+        })
+    })
+</script>
+<script type="text/javascript">
+$.ajax({
+        url:"/index.php/index/emoney/getgp",
+        type:"post",
+        data:null,
+        dataType:"json",
+        success:function(data){
+            chart.oldData=data;
+            start(chart);
+        },error:function(){
+            console.log('没有获取到数据');
+        }
+    })
+    function start(chart){
+        chart.deploy={
+            nav:{
+                navId:"chartNav",
+                data:[
+                    {
+                        title:"分时线",
+                        interval:"60",
+                        icon:"",
+                        class:"active",
+                        type:0,
+                        num:1440
+                    }
+                ]
+            }
+        };
+        chart.start();
+        setTimeout(function(){try{chart.mychart.resize();}catch(e){}},80);
+    }
+    $("#mynav a").bind("click",function(){
+        $("#mynav a").removeClass("active");
+        $(this).addClass("active");
+    })
+    $("#mynav a").eq(0).bind("click",function(){
+        $.ajax({
+            url:"/index.php/index/emoney/getgp",
+            type:"post",
+            data:null,
+            dataType:"json",
+            success:function(data){
+                chart.oldData=data;
+                start(chart);
+            },error:function(){
+                console.log('没有获取到数据');
+            }
+        })
+    })
+    var cht = chart.mychart;
+    var option = chart.option;
+    $(window).on('resize', function(){ try{ chart.mychart.resize(); }catch(e){} });
+    $(window).on('load', function(){ try{ chart.mychart.resize(); }catch(e){} });
+    $("#mynav a").eq(1).bind("click",function(){
+        $.ajax({
+            url:"/index.php/index/emoney/getgps",
+            type:"post",
+            data:null,
+            dataType:"json",
+            success:function(data){
+                option.series.type='candlestick';
+                option.tooltip.formatter=function(data){
+                    return "时间:"+data[0].name+"<br>"+
+                        "开盘"+data[0].data[0]+"<br>"+
+                        "收盘"+data[0].data[1]+"<br>"+
+                        "最低"+data[0].data[2]+"<br>"+
+                        "最高"+data[0].data[3]+"<br>";
+                }
+                var time=[];
+                var dt=[];
+                for(var key in data){
+                    var tt=new Date(data[key].date*1000);
+                    var mm=tt.getMonth()+1;
+                    var dd=tt.getDate();
+                    time.push(mm+"月"+dd+"日");
+                    dt[key]=[];
+                    dt[key].push(data[key].jinkai);
+                    dt[key].push(data[key].zuoshou);
+                    dt[key].push(data[key].jrzd);
+                    dt[key].push(data[key].jrzg);
+                }
+                option.xAxis.data=time;
+                option.series.data=dt;
+                cht.setOption(option);
+            },error:function(){
+                console.log('没有获取到数据');
+            }
+        })
+    })
+</script>
+<script>
+    $(function(){
+        var s='<div id="popUpBox" style="position:absolute;top:30%;width:100%;height:100%;display:none;background-color:#DDD">'+
+            '<div style="margin:0 auto;width: 90%;height:150px;background-color: #fff;padding:15px 0 10px;border-radius: 10px">'+
+            '<div style="text-align:center;font-size:1.2em;margin-top:15px;">是否确认提交？</div><input class="opid" type="hidden" value="" />'+
+            '<div style="text-align:center;margin-top:35px;"><button style="font-size:1.2em;padding:5px 10px;background-color:#fff;border-radius: 5px;border: 0px;color:green" id="confirmBtn">确认</button>&nbsp;&nbsp;<button style="padding:5px 10px;font-size:1.2em;border: 0px;background-color:#fff;border-radius: 5px" id="confirmBtnFalse">取消</button></div>'+
+            '</div>'+
+            '</div>';
+        $("body").append(s);
+    })
+    $(function(){
+        $(".btnsc").bind("click",function(){
+            var huilv=$(this).parent().parent().find(".money").html();
+            $("#popUpBox").find(".opid").val($(this).parent().find(".ppid").val());
+            $.ajax({
+                url:"/index.php/index/emoney/huilv",
+                type:"get",
+                data:{id:$("#popUpBox").find(".opid").val(),huilv:huilv},
+                dataType:"json",
+                success:function(data){
+                    $.confirm("USD："+huilv+"<br>"+"RMB："+data.rmb,"确定提交？",function(){
+                        $.ajax({
+                            url:"/index.php/index/emoney/lksc",
+                            type:"get",
+                            data:{id:$("#popUpBox").find(".opid").val()},
+                            dataType:"json",
+                            success:function(data){
+                                if(data.status==1){
+                                    $.alert(data.msg,function(){
+                                        location.href="/index.php/index/emoney/myjiaoyi";
+                                    });
+                                }else{
+                                    $.alert(data.msg);
+                                }
+                            },
+                            error:function(){
+                                $.alert("网络错误请重试");
+                            }
+                        })
+                    })
+                },
+                error:function(){
+                    $.alert("网络错误请重试");
+                }
+            })
+        })
+    })
+</script>
+	<style>
+	/* ===== 交易中心 全新主题（覆盖旧站样式）===== */
+	body{background:#f3f5fb;color:#333;}
+	.content{background:#f3f5fb;padding-bottom:96px;}
+	.height40{height:44px;}
+	.header{background:linear-gradient(135deg,#4f5bd5,#3b3f9e);height:44px;line-height:44px;box-shadow:0 2px 10px rgba(59,63,158,.28);}
+	.header i{line-height:44px;}
+	.content .box{background:#fff;margin:12px 4% 0;padding:12px 12px 8px;border-radius:14px;box-shadow:0 6px 18px rgba(43,53,80,.07);border:0;overflow:hidden;}
+	#chart{width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+	#myhend{display:flex;justify-content:space-between;align-items:center;width:100%;height:auto;border:0;color:#8a93a8;overflow:visible;}
+	#myhend>div{float:none;width:auto;height:auto;line-height:1.6;text-align:left;padding:0;font-size:12px;font-weight:400;color:#8a93a8;}
+	#myhend>div:first-child{width:64%;}
+	#myhend>div>p{float:left;width:50%;height:auto;line-height:22px;font-size:12px;text-align:left;color:#8a93a8;}
+	#myhend>div:last-child{text-align:right;font-size:26px;font-weight:700;margin-left:12px;white-space:nowrap;}
+	#myhend>div:last-child font{color:#e8425f!important;}
+	#mynav{display:flex;width:100%;height:36px;line-height:36px;border:0;margin-top:10px;}
+	#mynav a{float:none;flex:1;text-align:center;line-height:32px;height:32px;margin:2px;border-radius:8px;color:#7a839a;background:#f2f4fb;font-size:13px;}
+	#mynav a:hover{background:#e8ecfb;color:#4f5bd5;}
+	#mynav a.active{background:linear-gradient(135deg,#5b6cff,#4148d6);color:#fff;font-weight:600;}
+	.tc-tabs{display:flex;width:92%;margin:14px 4% 0;background:#fff;border-radius:12px;padding:4px;box-shadow:0 6px 18px rgba(43,53,80,.07);}
+	.tc-tab{flex:1;float:none;width:auto;margin:0;text-align:center;height:36px;line-height:36px;border-radius:9px;font-size:14px;color:#7a839a;cursor:pointer;transition:.2s;}
+	.tc-tab.active{background:linear-gradient(135deg,#5b6cff,#4148d6);color:#fff;font-weight:600;box-shadow:0 4px 10px rgba(79,91,213,.3);}
+	.mmform,.nnform{margin:12px 4% 0;padding:14px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(43,53,80,.07);}
+	.mmform input,.nnform input{display:block;width:100%;height:44px;line-height:44px;box-sizing:border-box;margin:0 0 12px;padding:0 14px;font-size:14px;color:#333;background:#f5f7fc;border:1px solid #e8ecf6;border-radius:9px;outline:none;float:none;-webkit-appearance:none;}
+	.mmform input::placeholder,.nnform input::placeholder{color:#a8b0bd;}
+	.mmform input:focus,.nnform input:focus{border-color:#8f9bff;background:#fff;}
+	.mmform button,.nnform button{display:block;width:100%;height:44px;line-height:44px;margin:2px 0 0;padding:0;font-size:15px;font-weight:600;color:#fff;background:linear-gradient(135deg,#5b6cff,#4148d6);border:0;border-radius:9px;float:none;cursor:pointer;box-shadow:0 6px 14px rgba(79,91,213,.28);}
+	.mmform button:active,.nnform button:active{opacity:.88;}
+	table.jyzx_list{width:92%;margin:12px 4% 96px;border-collapse:separate;border-spacing:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px rgba(43,53,80,.07);table-layout:fixed;}
+	table.jyzx_list thead th{background:#f4f6fc;color:#8a93a8;font-size:12px;font-weight:600;border:0;white-space:nowrap;}
+	table.jyzx_list tbody td{color:#3a4256;font-size:13px;border:0;border-bottom:1px solid #f0f2f8;}
+	table.jyzx_list tbody tr:last-child td{border-bottom:0;}
+	table.jyzx_list tbody tr:nth-child(even){background:#fafbff;}
+	table.jyzx_list tbody td button{height:30px!important;line-height:30px!important;padding:0!important;font-size:12px!important;border:0!important;border-radius:8px!important;color:#fff!important;}
+	table.jyzx_list tbody td button.btnchushou,table.jyzx_list tbody td button.btnsc{background:linear-gradient(135deg,#5b6cff,#4148d6)!important;box-shadow:0 4px 10px rgba(79,91,213,.25)!important;cursor:pointer;}
+	table.jyzx_list tbody td button.btnchushou:active,table.jyzx_list tbody td button.btnsc:active{opacity:.85;}
+	/* 买入/卖出输入框强制统一（防止旧规则覆盖） */
+	#qiugouform input,#chushouform input{display:block!important;width:100%!important;height:44px!important;line-height:44px!important;box-sizing:border-box!important;margin:0 0 12px!important;padding:0 14px!important;font-size:14px!important;color:#333!important;text-align:left!important;background:#f5f7fc!important;border:1px solid #e8ecf6!important;border-radius:9px!important;outline:none!important;float:none!important;-webkit-appearance:none!important;}
+	#qiugouform input::placeholder,#chushouform input::placeholder{color:#a8b0bd!important;text-align:left!important;}
+	#qiugouform input:focus,#chushouform input:focus{border-color:#8f9bff!important;background:#fff!important;}
+	</style>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"/>
+    <meta content="telephone=no" name="format-detection">
+    <title>我的财务</title>
+    <script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/jquery-weui.min.css">
+    <link href="/Public/gec/web/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/Public/gec/web/fonts/iconfont.css" rel="stylesheet">
+    <script src="/Public/gec/web/js/layer.js"></script>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+</head>
+<body>
+<div class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">我的财务</span>
+</div>
+<div class="height40"></div>
+<style>
+.aall{ border-radius:4px; color:#666666; padding:3px 15px; width:37%; display:inline-block; text-align:center;}
+.foncus{ background:#ff7387; color:#ffffff;}
+</style>
+<div style="width:100%; margin:10px auto; text-align:center;">
+    <a href="/index.php/index/financial/kgList" class='aall foncus' style="margin-right:10px;">财务明细</a>
+    <a href="/index.php/index/financial/kgxList" class='aall'>系统赠送</a>
+</div>
+<div class="zhul" style="padding-bottom:5px;margin-bottom:80px">
+    <table style="width: 90%;margin-left: 5%;color: #fff;margin-top: 20px;border-collapse:collapse;">
+        <thead style="font-size: 12px;">
+        <tr style="height: 35px;line-height: 35px;">
+            <th style="border-bottom:2px solid #ddd ">收支日期</th>
+            <th style="border-bottom:2px solid #ddd ">增减</th>
+            <th style="border-bottom:2px solid #ddd ">说明</th>
+            <th style="border-bottom:2px solid #ddd ">结余</th>
+        </tr>
+        </thead>
+        <tbody style="font-size: 10px;text-align: center">
+        <foreach name="rows" item="vo">
+            <tr>
+                <td>{$vo.date_text}</td>
+                <td>{$vo.amount_text}</td>
+                <td>{$vo.desc}</td>
+                <td>{$vo.balance_text}</td>
+            </tr>
+        </foreach>
+        <if condition="empty($rows)">
+            <tr><td colspan="4" style="padding:20px 0;">暂无明细</td></tr>
+        </if>
+        </tbody>
+    </table>
+    <div id="pages" style="padding:10px 5%;">{$page|raw}</div>
+</div>
+<div class="height55"></div>
+<include file="public/footer" />
+</body>
+</html>

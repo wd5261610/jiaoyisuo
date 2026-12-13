@@ -1,0 +1,57 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .acc-box { background:#fff; border:1px solid #e9edf2; border-radius:6px; padding:16px 18px; }
+    .acc-app { border-bottom:1px dashed #eef1f5; padding:12px 0; }
+    .acc-app:last-child { border-bottom:none; }
+    .acc-app-name { font-weight:700; margin-bottom:8px; }
+    .acc-ctrl { margin:6px 0 6px 26px; }
+    .acc-ctrl-name { font-weight:600; color:#3b4755; margin-bottom:4px; }
+    .acc-methods { display:flex; flex-wrap:wrap; gap:8px 18px; margin-left:26px; }
+    .acc-item { font-weight:400; color:#5d6875; }
+</style>
+
+<div class="filter-box">
+    <span style="color:#8d97a5;">角色：<b>{$role.name}</b>　勾选后保存即覆盖该角色的全部权限</span>
+    <a class="btn" href="/index.php/admin/rbac/role" style="margin-left:auto;">返回角色列表</a>
+</div>
+
+<form method="post" action="/index.php/admin/rbac/accessSave" class="acc-box">
+    <input type="hidden" name="rid" value="{$role.id}" />
+
+    <foreach name="tree" item="app">
+        <div class="acc-app">
+            <div class="acc-app-name">
+                <label style="font-weight:700;">
+                    <input type="checkbox" name="access[]" value="{$app.id}" <if condition="in_array($app['id'], $selected)">checked</if> /> {$app.title}（{$app.name}）
+                </label>
+            </div>
+            <foreach name="app.children" item="ctrl">
+                <div class="acc-ctrl">
+                    <div class="acc-ctrl-name">
+                        <label>
+                            <input type="checkbox" name="access[]" value="{$ctrl.id}" <if condition="in_array($ctrl['id'], $selected)">checked</if> /> {$ctrl.title}（{$ctrl.name}）
+                        </label>
+                    </div>
+                    <div class="acc-methods">
+                        <foreach name="ctrl.children" item="m">
+                            <label class="acc-item">
+                                <input type="checkbox" name="access[]" value="{$m.id}" <if condition="in_array($m['id'], $selected)">checked</if> /> {$m.title}（{$m.name}）
+                            </label>
+                        </foreach>
+                        <if condition="empty($ctrl['children'])"><span style="color:#c3cad3;font-size:12px;">该控制器下暂无方法节点</span></if>
+                    </div>
+                </div>
+            </foreach>
+            <if condition="empty($app['children'])"><div style="margin-left:26px;color:#c3cad3;font-size:12px;">该应用下暂无控制器节点</div></if>
+        </div>
+    </foreach>
+    <empty name="tree"><div style="padding:20px;color:#98a2ae;">暂无节点数据，请先在「节点列表」维护</div></empty>
+
+    <div class="form-actions" style="margin-top:16px;">
+        <button type="submit" class="btn primary">保存权限</button>
+        <a class="btn" href="/index.php/admin/rbac/role">返回角色列表</a>
+    </div>
+</form>
+</block>

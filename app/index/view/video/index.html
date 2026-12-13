@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>直播课堂</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f4f5f9;}
+        .video-card{display:block;width:92%;margin:12px auto 0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05);color:inherit;text-decoration:none;}
+        .video-cover{position:relative;width:100%;height:180px;background:linear-gradient(135deg,#6a5cf5,#a28cff);}
+        .video-cover img{width:100%;height:100%;object-fit:cover;display:block;}
+        .video-cover .play{
+            position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+            width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.42);
+            display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;
+        }
+        .video-info{padding:12px 14px 14px;}
+        .video-title{font-size:15px;font-weight:700;color:#333;line-height:1.45;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+        .video-meta{margin-top:7px;font-size:12px;color:#999;display:flex;justify-content:space-between;}
+        .empty-box{width:92%;margin:60px auto 0;background:#fff;border-radius:12px;padding:40px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+        .empty-box .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#f2f0ff;display:flex;align-items:center;justify-content:center;color:#9b8cff;font-size:26px;}
+        .empty-box p{font-size:14px;color:#666;margin:0 0 6px;}
+        .empty-box .sub{font-size:12px;color:#bbb;}
+    </style>
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">直播课堂</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div style="padding-bottom:30px;">
+    <foreach name="list" item="v">
+    <a href="{:U('Index/Video/detail',array('id'=>$v['id']))}" class="video-card">
+        <div class="video-cover">
+            <if condition="$v['cover']">
+            <img src="/Public/Videouploads/{$v.cover}" alt="{$v.title}" />
+            <else />
+            <img src="" style="display:none;" />
+            </if>
+            <span class="play"><i class="fa fa-play"></i></span>
+        </div>
+        <div class="video-info">
+            <div class="video-title">{$v.title}</div>
+            <div class="video-meta">
+                <span><i class="fa fa-eye"></i> {$v.views} 次观看</span>
+                <span>{$v.date_text}</span>
+            </div>
+        </div>
+    </a>
+    </foreach>
+
+    <empty name="list">
+    <div class="empty-box">
+        <div class="ico"><i class="fa fa-video-camera"></i></div>
+        <p>暂无课程视频</p>
+        <div class="sub">管理员上传视频后会展示在这里</div>
+    </div>
+    </empty>
+</div>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/video/form">新增视频</a>
+    <span style="color:#8d97a5;">支持视频直链、B 站 / YouTube 地址或 iframe 嵌入地址</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>封面</th>
+            <th>标题</th>
+            <th>视频链接</th>
+            <th>观看数</th>
+            <th>状态</th>
+            <th>排序</th>
+            <th>添加时间</th>
+            <th style="width:160px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <if condition="$v['cover']">
+                        <img src="/Public/Videouploads/{$v.cover}" style="width:72px;height:40px;object-fit:cover;border-radius:3px;" />
+                    <else />
+                        <span class="tag gray">无</span>
+                    </if>
+                </td>
+                <td style="white-space:normal;max-width:260px;">
+                    <b>{$v.title}</b>
+                    <if condition="$v['intro']">
+                        <div style="color:#a0a9b5;font-size:12px;">{$v.intro}</div>
+                    </if>
+                </td>
+                <td style="white-space:normal;max-width:300px;word-break:break-all;font-size:12px;color:#6b7684;">{$v.url}</td>
+                <td>{$v.views}</td>
+                <td><if condition="$v['status'] eq 1"><span class="tag">已上架</span><else /><span class="tag gray">已下架</span></if></td>
+                <td>{$v.sort}</td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/video/form?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" onclick="return confirm('确认上架/下架该视频？')" href="/index.php/admin/video/toggle?id={$v.id}">上下架</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该视频？')" href="/index.php/admin/video/del?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="9" class="empty">暂无视频，点击「新增视频」添加</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

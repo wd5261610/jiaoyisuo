@@ -1,0 +1,59 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/game/buyList" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="uid" value="{$uid}" placeholder="会员 ID" style="width:110px;" />
+        <input type="date" name="start_time" value="{$start}" />
+        <span style="color:#8d97a5;">至</span>
+        <input type="date" name="end_time" value="{$end}" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/game/buyList">重置</a>
+        <a class="btn" href="/index.php/admin/game/drawList">开奖列表</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>会员id</th>
+            <th>会员编号</th>
+            <th>购买</th>
+            <th>金额</th>
+            <th>中奖金额</th>
+            <th>开奖点数</th>
+            <th>开始时间</th>
+            <th>结束时间</th>
+            <th>状态</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.uid}</td>
+                <td><b>{$v.username}</b></td>
+                <td>{$v.buyid}</td>
+                <td>{$v.money}</td>
+                <td>{$v.yingmoney}</td>
+                <td>{$v.isid|default='-'}</td>
+                <td>{:date('Y-m-d H:i:s', $v['starttime'])}</td>
+                <td>{:date('Y-m-d H:i:s', $v['endtime'])}</td>
+                <td>{$v.status}</td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="10" class="empty">暂无购买记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+
+<div class="filter-box" style="margin-top:12px;">
+    <span>总购买金额：<b>{$zgoumai}</b></span>
+    <span style="margin-left:24px;">总应发金额：<b>{$zyingmoney}</b></span>
+    <span style="margin-left:24px;">已消除：<b>{$yixiaochu}</b></span>
+    <span style="color:#8d97a5;margin-left:12px;">按当前筛选条件统计</span>
+</div>
+</block>

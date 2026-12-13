@@ -1,0 +1,48 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/member/saveMember">
+    <input type="hidden" name="id" value="{$member.id}" />
+
+    <div class="form-row">
+        <label>用户名</label>
+        <div class="ctrl"><input type="text" name="username" value="{$member.username}" /></div>
+    </div>
+    <div class="form-row">
+        <label>会员等级</label>
+        <div class="ctrl">
+            <select name="level">
+                <option value="0">未认证</option>
+                <foreach name="groups" item="g">
+                    <option value="{$g.level}" <if condition="$member['level'] eq $g['level']">selected</if>>{$g.name}</option>
+                </foreach>
+            </select>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>真实姓名</label>
+        <div class="ctrl"><input type="text" name="truename" value="{$member.truename}" /></div>
+    </div>
+    <div class="form-row">
+        <label>手机号</label>
+        <div class="ctrl"><input type="text" name="mobile" value="{$member.mobile}" /></div>
+    </div>
+    <div class="form-row">
+        <label>一级密码</label>
+        <div class="ctrl"><input type="password" name="password" value="" placeholder="不修改请留空" /></div>
+    </div>
+    <div class="form-row">
+        <label>二级密码</label>
+        <div class="ctrl"><input type="password" name="password2" value="" placeholder="不修改请留空" /></div>
+    </div>
+    <div class="form-row">
+        <label>钱包结余</label>
+        <div class="ctrl"><span>{$member.jinbi}</span><a class="link-blue" style="margin-left:12px;" href="/index.php/admin/member/addJinbi?id={$member.id}">去充值</a></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/member/check">返回列表</a>
+    </div>
+</form>
+</block>

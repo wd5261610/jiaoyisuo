@@ -1,0 +1,52 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/rbac/adminForm">添加管理员</a>
+    <a class="btn" href="/index.php/admin/rbac/role">角色列表</a>
+    <a class="btn" href="/index.php/admin/rbac/node">节点列表</a>
+    <span style="color:#8d97a5;">超级管理员 admin 不可删除，也不能删除当前登录账号</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:60px;">ID</th>
+            <th>用户名</th>
+            <th>所属角色</th>
+            <th>最后登录时间</th>
+            <th>最后登录 IP</th>
+            <th style="width:90px;">状态</th>
+            <th style="width:150px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <b>{$v.username}</b>
+                    <if condition="$v['is_special']"><span class="tag">超级管理员</span></if>
+                    <if condition="$v['username'] eq $adminname"><span class="tag blue">当前登录</span></if>
+                </td>
+                <td>{$v.role_text}</td>
+                <td>{:date('Y-m-d H:i:s', $v['logtime'])}</td>
+                <td>{$v.loginip}</td>
+                <td><if condition="$v['lock'] eq 1"><span class="tag red">已锁定</span><else /><span class="tag">正常</span></if></td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/rbac/adminForm?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <if condition="$v['is_special'] or $v['username'] eq $adminname">
+                        <span style="color:#c3cad3;" title="超级管理员或当前登录账号不可删除">删除</span>
+                    <else />
+                        <a class="link-danger" onclick="return confirm('确认删除该管理员？')" href="/index.php/admin/rbac/adminDel?id={$v.id}">删除</a>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="7" class="empty">暂无管理员</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

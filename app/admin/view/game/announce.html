@@ -1,0 +1,19 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/game/announceSave">
+    <div class="form-row">
+        <label>游戏公告</label>
+        <div class="ctrl">
+            <textarea name="yxgg" rows="6" style="min-width:640px;height:auto;padding:10px;line-height:1.8;">{$yxgg}</textarea>
+            <span class="tip">前台抽奖页面顶部展示的公告文案，保存后新旧站同时生效</span>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存</button>
+        <a class="btn" href="/index.php/admin/game/drawList">开奖列表</a>
+        <a class="btn" href="/index.php/admin/game/buyList">购买列表</a>
+    </div>
+</form>
+</block>

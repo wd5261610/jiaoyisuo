@@ -1,0 +1,63 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .form-box{background:#fff;border:1px solid #e8ecf1;border-radius:8px;padding:22px 24px;max-width:760px;}
+    .row{display:flex;margin-bottom:18px;align-items:flex-start;}
+    .row label{width:130px;flex:none;padding-top:8px;color:#4a5563;font-size:13px;}
+    .row .field{flex:1;}
+    .row input[type=text],.row select{height:34px;border:1px solid #dfe3e9;border-radius:5px;padding:0 10px;font-size:13px;outline:none;width:200px;}
+    .row textarea{width:100%;max-width:460px;border:1px solid #dfe3e9;border-radius:5px;padding:9px 10px;font-size:13px;outline:none;resize:vertical;}
+    .tip{color:#a0a9b5;font-size:12px;margin-top:6px;}
+    .btn{height:36px;padding:0 20px;border-radius:5px;border:1px solid #dfe3e9;background:#fff;color:#3b4653;font-size:13px;cursor:pointer;}
+    .btn.primary{background:#f7971e;border-color:#f7971e;color:#fff;}
+</style>
+
+<form class="form-box" method="post" action="/index.php/admin/buyback/saveSetting">
+    <div class="row">
+        <label>回购开关</label>
+        <div class="field">
+            <select name="status">
+                <option value="1" <if condition="$cfg['status'] eq 1">selected="selected"</if>>开启</option>
+                <option value="0" <if condition="$cfg['status'] neq 1">selected="selected"</if>>关闭</option>
+            </select>
+            <div class="tip">关闭后前台显示“暂未开放”，无法提交回购</div>
+        </div>
+    </div>
+    <div class="row">
+        <label>回购单价</label>
+        <div class="field">
+            <input type="text" name="price" value="{$cfg.price}" /> 元 / 枚
+            <div class="tip">平台按该单价回收会员手中的 {:config('pco.site_name')}，必须大于 0</div>
+        </div>
+    </div>
+    <div class="row">
+        <label>单笔最低数量</label>
+        <div class="field">
+            <input type="text" name="min_num" value="{$cfg.min_num}" /> 枚
+            <div class="tip">0 表示不限制</div>
+        </div>
+    </div>
+    <div class="row">
+        <label>每人每日上限</label>
+        <div class="field">
+            <input type="text" name="daily_max" value="{$cfg.daily_max}" /> 枚
+            <div class="tip">0 表示不限制，超出后当天无法继续回购</div>
+        </div>
+    </div>
+    <div class="row">
+        <label>回购说明</label>
+        <div class="field">
+            <textarea name="notice" rows="3">{$cfg.notice}</textarea>
+            <div class="tip">展示在前台回购页顶部</div>
+        </div>
+    </div>
+    <div class="row">
+        <label></label>
+        <div class="field">
+            <button type="submit" class="btn primary">保存设置</button>
+            <a class="btn" href="/index.php/admin/buyback/index">返回列表</a>
+        </div>
+    </div>
+</form>
+</block>

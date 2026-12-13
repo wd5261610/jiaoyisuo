@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1, minimum-scale=1.0"/>
+    <meta content="telephone=no" name="format-detection">
+    <title>申请提现</title>
+    <script src="/Public/btb/js/jquery-1.8.3.min.js"></script>
+    <link rel="stylesheet" href="/Public/btb/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/btb/css/jquery-weui.min.css">
+    <link href="/Public/btb/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/Public/btb/fonts/iconfont.css" rel="stylesheet">
+    <link rel="stylesheet" href="/Public/btb/css/styles.css"/>
+    <script src="/Public/btb/js/layer.js"></script>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">申请提现</span>
+</header>
+<div class="height40"></div>
+<form action="/index.php/index/emoney/tixianshenqing" method="POST" id="form1" style="font-size:14px; padding-bottom:26px;">
+    <ul style="width: 100%;padding:5% 5%;color: #060606;padding-top:65px">
+        <li style="height: 30px;line-height: 30px;margin-top: 5px;width:100%"><span style="display:inline-block;width:30%;">可提佣金：</span>{$yj_fmt}</li>
+        <li style="height: 30px;line-height: 30px;margin-top: 5px;width:100%"><span style="display:inline-block;width:30%;">提现金额：</span><input type="txt" placeholder="请输入提现金额" id="money" name="money" onkeyup="clcAmount()" required="required" style="height: 30px;line-height: 30px;width: 62%;border-radius: 4px;border: none;padding-left: 5px;-webkit-appearance:none; color:#000;"></li>
+        <li style="height: 30px;line-height: 30px;margin-top: 5px;width:100%"><span style="display:inline-block;width:30%;">手续费：</span><span id="tax">0.00000000</span>&nbsp;&nbsp;&nbsp;&nbsp;提现手续费率:{$sxfl}%</li>
+        <li style="height: 30px;line-height: 30px;margin-top: 5px;width:100%"><span style="display:inline-block;width:30%;">实际扣减：</span><span id="fact_money">0.00000000</span></li>
+        <li style="height: 30px;line-height: 30px;margin-top: 5px;width:100%"><span style="display:inline-block;width:30%;">安全密码：</span><input type="password" placeholder="请输入安全密码" name="safe" required="required" style="height: 30px;line-height: 30px;width: 62%;border-radius: 4px;border: none;padding-left: 5px;-webkit-appearance:none; color:#000;"></li>
+        <li style="margin-top:20px;"><input type="button" name="submit" clicked="0" value="预计两小时内到账,确认提现" style="width: 100%;height: 30px;line-height: 30px;border-radius: 5px;border: 0px; background-color:#ff7387;margin-top: 5px;color: #FFFFFF;-webkit-appearance: none;"/></li>
+        <li style="margin-top:10px;"><span style="color:red">友情提示：提现时间9:00-18:00,一旦提交,不可撤销.提现需审核,审核通过后金钱将会发放到实名认证时上传得收款二微码上,非工作时间内提现将隔天处理。<if condition="$has_pay eq false"> 您尚未完善收款信息，请先前往个人中心补充实名与收款二维码。</if></span></li>
+    </ul>
+</form>
+<include file="public/footer" />
+<script src="/Public/btb/js/jquery-weui.min.js"></script>
+<script>
+    var rate = {$sxf};
+    var taxIn = {$tax_in};
+    function clcAmount(){
+        var amount = parseFloat($("#money").val()) || 0;
+        var tax = amount * rate;
+        var fact = taxIn === 1 ? (amount + tax) : amount;
+        $("#tax").html(tax.toFixed(8));
+        $("#fact_money").html(fact.toFixed(8));
+    }
+    $("input[name='submit']").click(function(){
+        var btn = $("input[name='submit']");
+        if(btn.attr("clicked") == "1"){
+            return ;
+        }
+        btn.attr("clicked","1");
+        var money = $("#money").val();
+        var safe = $("input[name='safe']").val();
+        if(money == ''){
+            $.alert('请填写需要提现的金额');
+            btn.attr("clicked","0");
+            return ;
+        }
+        if(safe == ''){
+            $.alert('请填写安全码');
+            btn.attr("clicked","0");
+            return ;
+        }
+        $.showLoading("正在提交");
+        $.ajax({
+            url:"/index.php/index/emoney/tixianshenqing",
+            type:"post",
+            data:$("#form1").serialize(),
+            dataType:"json",
+            success:function(data){
+                if(data.status == 1){
+                    $.alert(data.info,function(){
+                        window.location = data.url || '/index.php/index/emoney/withdrawList';
+                    })
+                }else{
+                    if(data.url){
+                        $.alert(data.info,function(){
+                            window.location = data.url;
+                        })
+                    }else{
+                        $.alert(data.info);
+                    }
+                    btn.attr("clicked","0");
+                }
+            },error:function(){
+                $.alert("网络错误");
+                btn.attr("clicked","0");
+            },complete:function(){
+                $.hideLoading();
+            }
+        })
+        return false;
+    })
+</script>
+</body>
+</html>

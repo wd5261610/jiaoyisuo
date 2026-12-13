@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1, minimum-scale=1.0"/>
+	<meta content="telephone=no" name="format-detection">
+	<title>我的矿机</title>
+	<link type="text/css" rel="stylesheet" href="/Public/gec/web/css/lib.css?2">
+	<script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+	<link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+	<link rel="stylesheet" href="/Public/gec/web/css/jquery-weui.min.css">
+	<link href="/Public/gec/web/css/font-awesome.min.css" rel="stylesheet">
+	<link href="/Public/gec/web/fonts/iconfont.css" rel="stylesheet">
+	<script src="/Public/gec/web/js/layer.js"></script>
+	<link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+	<style>
+		*{box-sizing:border-box;}
+		body{background:#f3f5fb;margin:0;-webkit-text-size-adjust:100%;}
+		.wk-wrap{padding:56px 4% 96px;}
+		.wk-card{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(43,53,80,.08);padding:20px 18px;margin-bottom:14px;}
+		.wk-machine{font-size:14px;color:#8a93a8;text-align:center;margin-bottom:6px;}
+		.wk-ring{position:relative;text-align:center;padding:18px 0 10px;}
+		.wk-ring img{width:170px;height:170px;display:inline-block;}
+		.wk-ring .wakuang{position:absolute;top:50%;left:50%;width:92px;height:92px;line-height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(76,175,80,.92);color:#fff;font-size:15px;text-align:center;z-index:10;}
+		.wk-hero{text-align:center;padding:6px 0 16px;border-bottom:1px solid #eef1f8;}
+		.wk-hero .num{font-size:30px;font-weight:700;color:#5b6cff;}
+		.wk-hero .unit{font-size:13px;color:#8a93a8;margin-left:4px;}
+		.wk-hero .label{font-size:13px;color:#8a93a8;margin-top:6px;}
+		.wk-row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #eef1f8;font-size:14px;color:#6b7488;}
+		.wk-row:last-child{border-bottom:0;}
+		.wk-row .val{font-weight:600;color:#2b3550;}
+		@-webkit-keyframes gogogo{0%{-webkit-transform:rotate(0deg);}50%{-webkit-transform:rotate(180deg);}100%{-webkit-transform:rotate(360deg);}}
+		.loading{-webkit-animation:gogogo 2s infinite linear;}
+	</style>
+</head>
+<body>
+<!--顶部开始-->
+<div class="header">
+	<span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+	<span class="header_c">正在运行</span>
+</div>
+
+<div class="wk-wrap">
+	<div class="wk-card">
+		<div class="wk-machine">我的矿机：{$kcmc}</div>
+		<div class="wk-ring">
+			<img class="quan loading" src="/Public/gec/web/img/1.png" alt="" />
+			<p class="wakuang" data-id="1">运行中</p>
+		</div>
+		<div class="wk-hero">
+			<div><span class="num" id="drGEC">{$jrsy}</span><span class="unit">{:config('pco.site_name')}</span></div>
+			<div class="label">今日收益</div>
+		</div>
+		<div class="wk-row"><span>矿机算力</span><span class="val">{$gonglv} GH/s</span></div>
+		<div class="wk-row"><span>累计获得</span><span class="val"><span id="ljGEC">{$total_sy}</span> {:config('pco.site_name')}</span></div>
+		<div class="wk-row"><span>全网总算力</span><span class="val">{$qwsl} GH/s</span></div>
+	</div>
+</div>
+
+<include file="public/footer" />
+<script>
+    $.ajax({
+        url:"",
+        type:"get",
+        data:"",
+        dataType:"json",
+        success:function(data){
+            if(data.static==1){
+                $('.quan').addClass('loading').show();
+                $(".wakuang").text("挖矿中");
+                $(".wakuang").attr("data-id","1");
+            }else{
+                $('.quan').removeClass('loading');
+                $(".wakuang").text("运行中");
+                $(".wakuang").attr("data-id","0");
+            }
+        }
+    });
+</script>
+<script type="text/javascript">
+    var i=parseFloat(document.getElementById("drGEC").innerHTML)||0;
+    var max=parseFloat(i+({$mmsy}));
+    var time1=setInterval(function() {
+        var time2=setInterval(function(){
+            i=parseFloat((i+0.000222).toFixed(8));
+            if(i>=max){
+                clearInterval(time2);
+                i=max;
+            }
+            $("#drGEC").html(i.toFixed(8));
+        },10);
+        max=i+({$mmsy});
+        $("#drGEC").html(i);
+    }, 5000);
+</script>
+</body>
+</html>

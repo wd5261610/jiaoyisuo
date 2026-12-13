@@ -1,0 +1,46 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/qiugou" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="买家账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/qiugou">重置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>编号</th>
+            <th>买家</th>
+            <th>买家编号</th>
+            <th>买家等级</th>
+            <th>求购数量</th>
+            <th>报价</th>
+            <th>求购时间</th>
+            <th style="width:120px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.p_user}</b></td>
+                <td>{$v.p_id}</td>
+                <td>{$v.p_level}</td>
+                <td>{$v.jb}</td>
+                <td>{$v.lkb}</td>
+                <td>{$v.date}</td>
+                <td>
+                    <a class="link-danger" onclick="return confirm('确认删除该求购订单？')" href="/index.php/admin/finance/qiugouDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="8" class="empty">暂无求购订单</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

@@ -1,0 +1,56 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .tree-toolbar{padding:4px 0 12px;font-size:13px;color:#6b7684;}
+    .tree-toolbar strong{color:#2c3439;}
+    .tree-toolbar .btn{margin-left:10px;}
+    .tree-toolbar .tree-tip{margin-left:14px;color:#a0a9b5;}
+    .tree-scroll{overflow:auto;padding:16px 12px 30px;border:1px solid #eef1f5;background:#fcfcfd;border-radius:8px;}
+    ul.tree,ul.tree ul{list-style:none;margin:0;padding:0;}
+    ul.tree{display:flex;justify-content:center;min-width:100%;padding-top:10px;}
+    ul.tree ul{position:relative;display:flex;justify-content:center;padding-top:20px;}
+    ul.tree li{position:relative;display:flex;flex-direction:column;align-items:center;padding:20px 8px 0;margin:0;}
+    ul.tree > li{padding-top:0;}
+    ul.tree li::before,ul.tree li::after{content:'';position:absolute;top:0;right:50%;width:50%;height:20px;border-top:1px solid #dfe3e9;}
+    ul.tree li::after{right:auto;left:50%;border-left:1px solid #dfe3e9;}
+    ul.tree > li::before,ul.tree > li::after{display:none;}
+    ul.tree li:only-child::before,ul.tree li:only-child::after{display:none;}
+    ul.tree li:only-child{padding-top:0;}
+    ul.tree li:first-child::before,ul.tree li:last-child::after{border:0 none;}
+    ul.tree li:last-child::before{border-right:1px solid #dfe3e9;border-radius:0 4px 0 0;}
+    ul.tree li:first-child::after{border-radius:4px 0 0 0;}
+    ul.tree ul::before{content:'';position:absolute;top:0;left:50%;width:0;height:20px;border-left:1px solid #dfe3e9;}
+    .tree-card{display:block;width:150px;border:1px solid #e2e7ee;border-radius:5px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);text-decoration:none;color:#2c3439;overflow:hidden;}
+    .tree-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.2);color:#2c3439;}
+    .card-head{padding:5px 4px;color:#fff;font-size:12px;line-height:1.5;text-align:center;}
+    .card-head em{font-style:normal;font-size:11px;opacity:.92;}
+    .card-status{font-size:11px;opacity:.9;}
+    .card-root .card-head{background:#d9534f;}
+    .card-active .card-head{background:#5cb85c;}
+    .card-unactive .card-head{background:#98a2af;}
+    .card-table{width:100%;border-collapse:collapse;font-size:11px;color:#5b6673;margin:0;}
+    .card-table td{border:1px solid #f1f4f8;text-align:center;padding:2px 0;}
+    .tree-empty{display:block;width:150px;padding:14px 0;border:1px dashed #d9dee6;border-radius:5px;color:#b6bfc9;font-size:12px;text-align:center;background:#fafbfd;}
+</style>
+
+<form class="filter-box" method="get" action="/index.php/admin/member/pw_list">
+    <label>会员编号</label>
+    <input type="text" name="cs" value="{$cs}" placeholder="输入团队内会员编号" />
+    <button type="submit" class="btn primary">查询</button>
+    <a class="btn" href="/index.php/admin/member/pw_list">返回顶层</a>
+</form>
+
+<div class="table-box" style="padding:12px 16px 16px;">
+    <div class="tree-toolbar">
+        当前顶层：<strong>{$cs}</strong>
+        <if condition="$cs neq $root_username">
+            <a class="btn" href="/index.php/admin/member/pw_list">返回顶层</a>
+        </if>
+        <span class="tree-tip">点击节点可查看该会员的下级排位，最多展示 4 层；虚线框表示该位置暂无会员加入</span>
+    </div>
+    <div class="tree-scroll">
+        <ul class="tree">{$html|raw}</ul>
+    </div>
+</div>
+</block>

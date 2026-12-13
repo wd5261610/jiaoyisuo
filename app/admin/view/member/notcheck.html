@@ -1,0 +1,53 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/member/notcheck" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <label>会员编号</label>
+        <input type="text" name="username" value="{$username}" placeholder="手机号 / 会员编号" />
+        <button type="submit" class="btn primary">查询</button>
+        <a class="btn" href="/index.php/admin/member/notcheck">重置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:90px;">会员编号</th>
+            <th>手机号码</th>
+            <th>推荐会员</th>
+            <th>推荐编号</th>
+            <th>注册时间</th>
+            <th>金币</th>
+            <th>未通过原因</th>
+            <th style="width:150px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <a class="link-blue" target="_blank" href="/index.php/admin/member/inMember?u={$v.username}">
+                        <if condition="$v['mobile']">{$v.mobile}<else />{$v.username}</if>
+                    </a>
+                </td>
+                <td>{$v.parent}</td>
+                <td>{$v.parent_id}</td>
+                <td>{:date('Y-m-d H:i:s', $v['regdate'])}</td>
+                <td>{$v.jinbi}</td>
+                <td style="color:#c0392b;white-space:normal;">{$v.liyou}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/member/chekuser?id={$v.id}">查看审核</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('删除后不可恢复，确定删除此会员吗？')" href="/index.php/admin/member/deleteMember?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="8" class="empty">暂无未通过会员</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

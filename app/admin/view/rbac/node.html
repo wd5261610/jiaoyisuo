@@ -1,0 +1,54 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/rbac/nodeForm?level=1">添加应用</a>
+    <a class="btn" href="/index.php/admin/rbac/role">角色列表</a>
+    <span style="color:#8d97a5;">节点分三级：应用 → 控制器 → 动作方法；有子节点时不能删除，也不能变更上级</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th style="width:70px;">ID</th>
+            <th>节点名称（name）</th>
+            <th>显示标题</th>
+            <th style="width:100px;">类型</th>
+            <th style="width:80px;">排序</th>
+            <th style="width:80px;">状态</th>
+            <th style="width:230px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="tree" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td style="padding-left:{$v.padding}px;">
+                    <if condition="$v['depth'] gt 0"><span style="color:#c3cad3;">└ </span></if>
+                    <b>{$v.name}</b>
+                </td>
+                <td>{$v.title}</td>
+                <td>
+                    <if condition="$v['level'] eq 1"><span class="tag">应用</span></if>
+                    <if condition="$v['level'] eq 2"><span class="tag blue">控制器</span></if>
+                    <if condition="$v['level'] eq 3"><span class="tag gray">方法</span></if>
+                </td>
+                <td>{$v.sort}</td>
+                <td><if condition="$v['status'] eq 1"><span class="tag">正常</span><else /><span class="tag gray">隐藏</span></if></td>
+                <td>
+                    <if condition="$v['level'] lt 3">
+                        <a class="link-blue" href="/index.php/admin/rbac/nodeForm?pid={$v.id}&level={$v.next_level}">添加子节点</a>
+                        &nbsp;|&nbsp;
+                    </if>
+                    <a class="link-blue" href="/index.php/admin/rbac/nodeForm?nid={$v.id}">修改</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该节点？有子节点时会失败')" href="/index.php/admin/rbac/nodeDel?nid={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="tree"><tr><td colspan="7" class="empty">暂无节点</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

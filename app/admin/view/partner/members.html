@@ -1,0 +1,92 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/partner/members" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号" />
+        <select name="st">
+            <option value="-1" <if condition="$st eq '-1'">selected</if>>全部状态</option>
+            <option value="0" <if condition="$st eq '0'">selected</if>>待审核</option>
+            <option value="1" <if condition="$st eq '1'">selected</if>>已通过</option>
+            <option value="2" <if condition="$st eq '2'">selected</if>>已拒绝</option>
+        </select>
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/partner/members">重置</a>
+        <a class="btn" href="/index.php/admin/partner/addMember">手动添加</a>
+        <a class="btn" href="/index.php/admin/partner/index">等级设置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>会员 UID</th>
+            <th>会员账号</th>
+            <th>合伙人等级</th>
+            <th>状态</th>
+            <th>申请时间</th>
+            <th>审核时间</th>
+            <th>审核人</th>
+            <th style="width:180px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>{$v.uid}</td>
+                <td><b>{$v.username}</b></td>
+                <td>
+                    <select class="lv-sel" data-id="{$v.id}">
+                        <foreach name="levels" item="lv">
+                            <option value="{$lv.id}" <if condition="$lv['id'] eq $v['level_id']">selected</if>>{$lv.name}</option>
+                        </foreach>
+                    </select>
+                </td>
+                <td>
+                    <if condition="$v['status'] eq 0"><span class="tag gray">待审核</span></if>
+                    <if condition="$v['status'] eq 1"><span class="tag">已通过</span></if>
+                    <if condition="$v['status'] eq 2"><span class="tag red">已拒绝</span></if>
+                </td>
+                <td>{$v.apply_date}</td>
+                <td>{$v.audit_date}</td>
+                <td>{$v.auditor}</td>
+                <td>
+                    <if condition="$v['status'] neq 1">
+                        <a class="link-blue" onclick="return confirm('确认通过该合伙人的审核？')" href="/index.php/admin/partner/audit?id={$v.id}&st=1">通过</a>
+                    <else />
+                        <span style="color:#c3cad3;">通过</span>
+                    </if>
+                    &nbsp;|&nbsp;
+                    <if condition="$v['status'] neq 2">
+                        <a class="link-blue" onclick="return confirm('确认拒绝该合伙人的申请？')" href="/index.php/admin/partner/audit?id={$v.id}&st=2">拒绝</a>
+                    <else />
+                        <span style="color:#c3cad3;">拒绝</span>
+                    </if>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认移除该合伙人？')" href="/index.php/admin/partner/delMember?id={$v.id}">移除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="9" class="empty">暂无合伙人记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+
+<script>
+document.querySelectorAll('.lv-sel').forEach(function (el) {
+    el.addEventListener('change', function () {
+        var body = new URLSearchParams();
+        body.append('id', el.getAttribute('data-id'));
+        body.append('level_id', el.value);
+        fetch('/index.php/admin/partner/setLevel', {method: 'POST', body: body})
+            .then(function (r) { return r.json(); })
+            .then(function (d) { alert(d.status == 1 ? '等级已调整' : (d.info || '调整失败')); })
+            .catch(function () { alert('调整失败'); });
+    });
+});
+</script>
+</block>

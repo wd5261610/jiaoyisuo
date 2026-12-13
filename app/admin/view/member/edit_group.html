@@ -1,0 +1,48 @@
+<extend name="public/layout" />
+
+<block name="content">
+<form class="form-box" method="post" action="/index.php/admin/member/saveGroup">
+    <input type="hidden" name="groupid" value="{$group.groupid}" />
+
+    <div class="form-row">
+        <label>会员组名称</label>
+        <div class="ctrl"><input type="text" name="name" value="{$group.name}" /></div>
+    </div>
+    <div class="form-row">
+        <label>直推人数</label>
+        <div class="ctrl"><input type="text" name="tjjnum" value="{$group.tjjnum}" /></div>
+    </div>
+    <div class="form-row">
+        <label>团队人数</label>
+        <div class="ctrl"><input type="text" name="teamnum" value="{$group.teamnum}" /></div>
+    </div>
+    <div class="form-row">
+        <label>团队算力</label>
+        <div class="ctrl"><input type="text" name="teamsuanli" value="{$group.teamsuanli}" /></div>
+    </div>
+    <div class="form-row">
+        <label>可拥有总算力</label>
+        <div class="ctrl"><input type="text" name="mysuanli" value="{$group.mysuanli}" /></div>
+    </div>
+    <div class="form-row">
+        <label>出售金币倍率</label>
+        <div class="ctrl">
+            <input type="text" name="csbl" value="{$group.csbl}" />
+            <span class="tip">最低 1.00，最高不限，例：1.00</span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label>交易手续费</label>
+        <div class="ctrl"><input type="text" name="shouxu" value="{$group.shouxu}" /></div>
+    </div>
+    <div class="form-row">
+        <label>团队收益</label>
+        <div class="ctrl"><input type="text" name="ldj" value="{$group.ldj}" /><span class="tip">代</span></div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn primary">保存修改</button>
+        <a class="btn" href="/index.php/admin/member/member_group">返回列表</a>
+    </div>
+</form>
+</block>

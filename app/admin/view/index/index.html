@@ -1,0 +1,111 @@
+<extend name="public/layout" />
+
+<block name="content">
+<style>
+    .cards{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;}
+    .card{flex:1;min-width:170px;background:#fff;border-radius:8px;padding:16px 18px;border:1px solid #e8ecf1;}
+    .card .lbl{color:#8d97a5;font-size:12px;}
+    .card .num{font-size:24px;font-weight:700;margin-top:6px;color:#232b35;}
+    .card .num small{font-size:13px;font-weight:400;color:#8d97a5;margin-left:4px;}
+    .panel{background:#fff;border:1px solid #e8ecf1;border-radius:8px;margin-bottom:16px;}
+    .panel h3{margin:0;padding:13px 18px;border-bottom:1px solid #eef1f5;font-size:14px;}
+    .panel h3 a{float:right;font-weight:400;font-size:12px;color:#3b8cff;}
+    .panel .body{padding:4px 18px 14px;}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #f1f4f8;}
+    th{color:#8d97a5;font-weight:400;font-size:12px;}
+    .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;}
+    .tag.on{background:#e8f7ee;color:#1f8a4c;}
+    .tag.off{background:#fdecec;color:#c0392b;}
+    .empty{color:#a8b1bd;text-align:center;padding:18px 0;}
+    .quick{display:flex;gap:12px;flex-wrap:wrap;}
+    .quick a{flex:1;min-width:150px;background:#fff;border:1px solid #e8ecf1;border-radius:8px;padding:14px;text-align:center;color:#232b35;}
+    .quick a b{display:block;font-size:13px;margin-bottom:3px;}
+    .quick a span{font-size:11px;color:#8d97a5;}
+    .quick a:hover{border-color:#f7971e;color:#f7971e;}
+</style>
+
+<div class="cards">
+    <div class="card">
+        <div class="lbl">会员总数</div>
+        <div class="num">{$stats.member_total}<small>人</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">今日新增 / 昨日新增</div>
+        <div class="num">{$stats.member_today}<small>/ {$stats.member_yesterday} 人</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">当前在线（5 分钟内）</div>
+        <div class="num">{$stats.member_online}<small>人</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">平台币总量</div>
+        <div class="num">{$stats.jinbi_total|number_format=4}<small>{:config('pco.site_name')}</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">可提现余额合计</div>
+        <div class="num">{$stats.yj_total|number_format=2}<small>元</small></div>
+    </div>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <div class="lbl">今日回购数量 / 金额</div>
+        <div class="num">{$stats.buyback_today_num|default='0'}<small>枚 / {$stats.buyback_today_amount|default='0'} 元</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">累计回购支出</div>
+        <div class="num">{$stats.buyback_total_amount|default='0'}<small>元</small></div>
+    </div>
+    <div class="card">
+        <div class="lbl">回购状态</div>
+        <div class="num">
+            <if condition="$cfg['status'] eq 1"><span class="tag on">已开启</span><else /><span class="tag off">已关闭</span></if>
+            <small>单价 {$cfg.price|default='-'} 元/枚</small>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>最近回购记录 <a href="/index.php/admin/buyback/index">查看全部</a></h3>
+    <div class="body">
+        <table>
+            <thead>
+            <tr>
+                <th style="width:70px;">编号</th>
+                <th>会员编号</th>
+                <th>数量</th>
+                <th>单价</th>
+                <th>到账金额</th>
+                <th>时间</th>
+            </tr>
+            </thead>
+            <tbody>
+            <foreach name="recent" item="r">
+                <tr>
+                    <td>{$r.id}</td>
+                    <td>{$r.username}</td>
+                    <td>{$r.num} 枚</td>
+                    <td>{$r.price} 元</td>
+                    <td>{$r.amount} 元</td>
+                    <td>{:date('m-d H:i', $r['addtime'])}</td>
+                </tr>
+            </foreach>
+            <empty name="recent"><tr><td colspan="6" class="empty">暂无回购记录</td></tr></empty>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>常用入口</h3>
+    <div class="body">
+        <div class="quick">
+            <a href="/index.php/admin/buyback/index"><b>回购记录</b><span>查询与统计</span></a>
+            <a href="/index.php/admin/buyback/setting"><b>回购设置</b><span>单价 / 上限 / 开关</span></a>
+            <a href="/index.php/admin/finance/emoneyWithdraw"><b>提现审核</b><span>会员提现处理</span></a>
+            <a href="/index.php/admin/member/check"><b>已审核会员</b><span>会员查询</span></a>
+        </div>
+    </div>
+</div>
+</block>

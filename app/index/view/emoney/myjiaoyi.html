@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<meta content="telephone=no" name="format-detection">
+    <title>我的交易</title>
+    <script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/jquery-weui.min.css">
+    <script src="/Public/gec/web/js/layer.js"></script>
+    <link href="/Public/gec/web/css/font-awesome.min.css" rel="stylesheet">
+    <link href="/Public/gec/web/fonts/iconfont.css" rel="stylesheet">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+	<script src="/Public/gec/web/js/ajaxUplod.js"></script>
+	<link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">我的交易</span>
+</header>
+<div class="height40"></div>
+<div style="width: 90%;margin-left: 5%;margin-top: 20px;overflow:hidden;border-radius:5px">
+    <p id="qiugoubg" onclick='showhidediv("qiugou")' style="float: left;width: 25%;text-align: center;background-color: #fff;height: 30px;line-height: 30px;">我的买入</p>
+    <p id="chushoubg" onclick='showhidediv("chushou")' style="float: left;width: 25%;text-align: center;background-color: #ff7387;height: 30px;line-height: 30px;color:#fff">我的卖出</p>
+    <p id="zzjybg" onclick='showhidediv("zzjy")' style="float: left;width: 25%;text-align: center;background-color: #ff7387;;height: 30px;line-height: 30px;color:#fff">正在交易</p>
+    <p id="ywcjybg" onclick='showhidediv("ywcjy")' style="float: left;width: 25%;text-align: center;background-color: #ff7387;;height: 30px;line-height: 30px;color:#fff">历史记录</p>
+</div>
+<div id="qiugou" style="margin-bottom:80px;margin-top:30px">
+    <ul class="myjy_head" style="font-weight: 700;width:100%;margin-left:0%;margin-top:-5px">
+        <li style="width: 30%">编号</li>
+        <li style="width: 15%">数量</li>
+        <li style="width: 15%">价格($)</li>
+        <li style="width: 20%">是否取消</li>
+        <li style="width: 20%">状态</li>
+    </ul>
+    <div>
+	<foreach name="list" item="v">
+        <ul class="myjy_body" style="width:100%;margin-left:0%;margin-top:10px">
+            <li style="width: 30%;height: 30px;overflow: hidden;display: inline-block">{$v.p_user}</li>
+            <li style="width: 15%;">{$v.lkb}</li>
+            <li style="width: 15%;" class="money">{$v.jb}</li>
+            <li style="width: 20%;"><a href="/index.php/index/emoney/delqiugou?id={$v.id}" style="width: 90%;margin-left: 5%;display: block;height: 30px;line-height: 30px;text-align: center;background-color: #ff7387;border-radius: 5px;color: #FFFFFF">取消</a></li>
+            <li style="width: 20%;"><a href="#" style="width: 90%;margin-left: 5%;display: block;height: 30px;line-height: 30px;text-align: center;background-color: #ff7387;border-radius: 5px;color: #FFFFFF">未交易</a></li>
+        </ul>
+	</foreach>
+    </div>
+ </div>
+<div id="chushou" style="margin-bottom:80px;margin-top:30px;display: none;width: 90%; margin-left: 5%;">
+    <ul class="myjy_head" style="font-weight: 700;width:100%;margin-left:0%;margin-top:-5px;">
+        <li style="width: 30%">编号</li>
+        <li style="width: 15%">数量</li>
+        <li style="width: 15%">价格($)</li>
+        <li style="width: 20%">是否取消</li>
+        <li style="width: 20%">状态</li>
+    </ul>
+    <div>
+        <foreach name="cslkb" item="v">
+            <ul class="myjy_body" style="width:100%;margin-left:0%;margin-top:10px">
+                <li style="width: 30%;height: 30px;overflow: hidden;display: inline-block">{$v.p_user}</li>
+                <li style="width: 15%;">{$v.lkb}</li>
+                <li style="width: 15%;" class="money">{$v.jb}</li>
+                <li style="width: 20%;"><a href="/index.php/index/emoney/del?id={$v.id}" style="width: 90%;margin-left: 5%;display: block;height: 30px;line-height: 30px;text-align: center;background-color: #ff7387;border-radius: 5px;color: #FFFFFF">取消</a></li>
+                <li style="width: 20%;"><a href="#" style="width: 90%;margin-left: 5%;display: block;height: 30px;line-height: 30px;text-align: center;background-color: #ff7387;border-radius: 5px;color: #FFFFFF">未交易</a></li>
+            </ul>
+        </foreach>
+    </div>
+</div>
+<div id="zzjy" style="display:none;margin-bottom:80px;">
+    <div>
+        <ul class="myjy_head" style="font-weight: 700">
+            <li style="width: 10%">操作</li>
+            <li style="width: 25%">卖家</li>
+            <li style="width: 25%">买家</li>
+            <li style="width: 20%">数量</li>
+            <li style="width: 20%">总价($)</li>
+        </ul>
+    </div>
+    <div class="myjiaoyi_list">
+	<foreach name="lists" item="v">
+        <ul class="myjy_body">
+            <li style="width: 10%;"><input type="radio" <if condition="$key eq 0"> checked="checked" </if> name="xz" class="xz redio_all" value="{$v.id}" /></li>
+            <if condition="$v['datatype'] eq 'qglkb'">
+                <li style="width: 25%;height: 30px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">{$v.g_user}</li>
+                <li style="width: 25%">{$v.p_user}</li>
+            <else />
+                <li style="width: 25%;height: 30px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space: nowrap;">{$v.p_user}</li>
+                <li style="width: 25%">{$v.g_user}</li>
+            </if>
+            <li style="width: 20%">{$v.lkb}</li>
+            <li style="width: 20%" class="money">{$v.jb}</li>
+        </ul>
+     </foreach>
+
+        <foreach name="lists" item="v">
+            <ul class="myjy_tj clode_{$v.id}" style="margin-bottom:80px">
+                <if condition="$v['datatype'] eq 'qglkb'">
+                    <if condition="$v['p_user'] eq $username">
+                    <li style="position: relative;">
+                        <div class="pic_show single">
+                            <if condition="empty($v['imagepath'])">
+                            <button type="button" class="upload_one{$v.id} fl" onclick="document.getElementById('upfileid_{$v.id}').click()" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;">上传图片</button>
+                            <else />
+                            <button type="button" class="upload_one{$v.id} fl" onclick="document.getElementById('upfileid_{$v.id}').click()" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;">已经上传</button>
+                            </if>
+                            <input type="file" style="opacity:0;filter:alpha(opacity=80);cursor:pointer;" name="photoimg" class="upfile" id="upfileid_{$v.id}" jtype="qglkb"/>
+                        </div>
+                    </li>
+                    </if>
+                    <if condition="$v['g_user'] eq $username">
+                    <li><input type="button" class="ckpicture" value="查看图片" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;"/></li>
+                    </if>
+                    <if condition="$v['p_user'] eq $username">
+                    <li class="bl2"><button class="btnmaijia" style="width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">对方信息</button></li>
+                    </if>
+                    <if condition="$v['g_user'] eq $username">
+                    <li class="bl2"><button class="btnmai" style="width: 100%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">对方信息</button></li>
+                    </if>
+                    <if condition="$ts eq 0">
+                    <li class="bl2"><button class="btntoushu" style="width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">投诉</button></li>
+                    </if>
+                    <if condition="$v['p_user'] eq $username">
+                    <li class="bl3" style="background-color:#ff7387"><a href="#" class="quxiao" style="background-color:#ff7387">取消交易</a></li>
+                    </if>
+                    <if condition="$v['g_user'] eq $username">
+                    <li class="bl3" style="background-color:#ff7387"><a href="#" class="wancheng" style="background-color:#ff7387">完成交易</a></li>
+                    </if>
+                <else />
+                    <if condition="$v['g_user'] eq $username">
+                    <li style="position: relative;">
+                        <div class="pic_show single">
+                            <if condition="empty($v['imagepath'])">
+                            <button type="button" class="upload_one{$v.id} fl" onclick="document.getElementById('upfileid_{$v.id}').click()" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;">上传图片</button>
+                            <else />
+                            <button type="button" class="upload_one{$v.id} fl" onclick="document.getElementById('upfileid_{$v.id}').click()" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;">已经上传</button>
+                            </if>
+                            <input type="file" style="opacity:0;filter:alpha(opacity=80);cursor:pointer;" name="photoimg" class="upfile" id="upfileid_{$v.id}" jtype="cslkb"/>
+                        </div>
+                    </li>
+                    </if>
+                    <if condition="$v['p_user'] eq $username">
+                    <li><input type="button" class="ckpicture" value="查看图片" style="font-size:14px; width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;"/></li>
+                    </if>
+                    <if condition="$v['g_user'] eq $username">
+                    <li class="bl2"><button class="btnmai" style="width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">对方信息</button></li>
+                    </if>
+                    <if condition="$v['p_user'] eq $username">
+                    <li class="bl2"><button class="btnmaijia" style="width: 100%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">对方信息</button></li>
+                    </if>
+                    <li class="bl2"><button class="btntoushu" style="width: 95%;height: 30px;border:0px;border-radius: 5px;background-color: #ff7387;display: block;line-height: 30px;color: #000000;font-size:14px;">投诉</button></li>
+                    <if condition="$v['g_user'] eq $username">
+                    <li class="bl3" style="background-color:#ff7387"><a href="#" class="csquxiao" style="background-color:#ff7387">取消</a></li>
+                    </if>
+                    <if condition="$v['p_user'] eq $username">
+                    <li class="bl3" style="background-color:#ff7387"><a href="#" class="cswancheng" style="background-color:#ff7387">完成交易</a></li>
+                    </if>
+                </if>
+            </ul>
+      </foreach>
+    </div>
+	 <div style="width:90%;margin-left:5%;padding-top:30px;font-size:12px">
+		<P>交易提示：</P>
+		<P>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;为保护您的资金安全，请使用您个人资料内绑定的支付方式向对方绑定的收款账号内付款，付款后请上传付款凭证图片，如使用绑定账户以外的账户交易，系统无法监管，会检测为虚假交易。</P>
+	</div>
+</div>
+<div id="ywcjy" style="display: none;margin-bottom:80px;margin-top:-50px">
+    <table class="jyzx_list" style="margin-top:60px;border-collapse:collapse;width:90%;margin-left:5%">
+        <thead>
+        <tr style="width:100%;">
+            <th style="padding:10px 0;width: 10%">日期</th>
+            <th style="padding:10px 0;width: 30%">卖家</th>
+            <th style="padding:10px 0;width: 30%">买家</th>
+            <th style="padding:10px 0;width: 15%">数量</th>
+            <th style="padding:10px 0;width: 25%">总价</th>
+        </tr>
+        </thead>
+        <tbody>
+		 <foreach name="oob" item="s">
+        <tr>
+            <td style="height:30px;line-height:30px;padding-left:10px;text-align:center;">{$s.date_text}</td>
+            <if condition="$s['datatype'] eq 'qglkb'">
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.g_user}</td>
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.p_user}</td>
+            <else />
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.p_user}</td>
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.g_user}</td>
+            </if>
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.lkb}</td>
+            <td style="height:30px;line-height:30px;text-align:center;">{$s.jb}</td>
+        </tr>
+		</foreach>
+        </tbody>
+    </table>
+ <div id="pages">{$page|raw}</div>
+</div>
+<include file="public/footer" />
+<script src="/Public/gec/web/js/jquery-weui.min.js"></script>
+<script>
+    function showhidediv(id) {
+        var qiugou = document.getElementById("qiugou");
+        var chushou= document.getElementById("chushou");
+        var zhengzai = document.getElementById("zzjy");
+        var wancheng = document.getElementById('ywcjy');
+        var qiugoubg = document.getElementById("qiugoubg");
+        var chushoubg= document.getElementById("chushoubg");
+        var zhengzaibg = document.getElementById('zzjybg');
+        var wancehngbg = document.getElementById('ywcjybg');
+        if (id == "zzjy") {
+            wancheng.style.display = 'none';
+            zhengzai.style.display = 'block';
+            qiugou.style.display = 'none';
+            chushou.style.display = 'none';
+            qiugoubg.style.backgroundColor = "#ff7387";
+			qiugoubg.style.color = "#fff";
+            chushoubg.style.backgroundColor = "#ff7387";
+            chushoubg.style.color = "#fff";
+            zhengzaibg.style.backgroundColor = "#fff";
+			zhengzaibg.style.color = "#000";
+            wancehngbg.style.backgroundColor = "#ff7387";
+			wancehngbg.style.color = "#fff";
+        }else if (id =='chushou') {
+            zhengzai.style.display = 'none';
+            wancheng.style.display = 'none';
+            qiugou.style.display = 'none';
+            chushou.style.display='block';
+            chushoubg.style.backgroundColor = "#fff";
+            qiugoubg.style.backgroundColor = "#ff7387";
+            zhengzaibg.style.backgroundColor = "#ff7387";
+            wancehngbg.style.backgroundColor = "#ff7387";
+            qiugoubg.style.color= "#fff";
+            zhengzaibg.style.color = "#fff";
+            wancehngbg.style.color = "#fff";
+            chushoubg.style.color = "#000";
+        }else if (id =='ywcjy') {
+            zhengzai.style.display = 'none';
+            wancheng.style.display = 'block';
+            qiugou.style.display = 'none';
+            chushou.style.display = 'none';
+            qiugoubg.style.backgroundColor = "#ff7387";
+            chushoubg.style.backgroundColor = "#ff7387";
+            zhengzaibg.style.backgroundColor = "#ff7387";
+			qiugoubg.style.color= "#fff";
+			chushoubg.style.color= "#fff";
+            zhengzaibg.style.color = "#fff";
+            wancehngbg.style.backgroundColor = "#fff";
+			wancehngbg.style.color = "#000";
+        }else if(id=='qiugou'){
+            chushou.style.display='none';
+            zhengzai.style.display = 'none';
+            wancheng.style.display = 'none';
+            qiugou.style.display = 'block';
+            qiugoubg.style.backgroundColor = "#fff";
+			qiugoubg.style.color = "#000";
+            zhengzaibg.style.backgroundColor = "#ff7387";
+            chushoubg.style.backgroundColor = "#ff7387";
+            wancehngbg.style.backgroundColor = "#ff7387";
+			zhengzaibg.style.color = "#fff";
+            wancehngbg.style.color = "#fff";
+            chushoubg.style.color = "#fff";
+        }
+    }
+</script>
+<if condition="!empty($p)">
+<script type="text/javascript">
+	showhidediv("ywcjy");
+</script>
+</if>
+<script>
+function currentOrderId() {
+    return $("input[name='xz']:checked").val() || "";
+}
+$(".btntoushu").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+        return;
+    }
+    $.showLoading();
+    $.ajax({
+        url:"/index.php/index/emoney/gettime",
+        type:"get",
+        data:{id:oid},
+        dataType:"json",
+        success:function(data){
+            var time=new Date().getTime();
+            var time2=data*1000;
+            if(time>time2){
+               $.prompt("请输入您要投诉的内容", function () {
+                    $.ajax({
+                        url: "/index.php/index/emoney/tousu",
+                        type: "get",
+                        data: {id: oid, txt: $("#weui-prompt-input").val()},
+                        success: function (data) {
+                            $.alert(data);
+                        },
+                        error: function () {
+                            alert("网络错误请重试");
+                        }
+                    });
+                })
+            }else{
+                var time1=parseInt(time/1000);
+                var dd=parseInt(parseInt(time2)/1000-time1);
+                var h=parseInt(dd/3600);
+                var m=parseInt(dd%3600/60);
+                var s=parseInt(dd%3600%60);
+                h=h.toString().length==1?"0"+h:h;
+                m=m.toString().length==1?"0"+m:m;
+                s=s.toString().length==1?"0"+s:s;
+                $.alert(h+":"+m+":"+s,'现在无法投诉',function(){
+                    location.reload();
+                });
+            }
+        },error:function(){
+            console.log("网络错误");
+        },complete:function(){
+            $.hideLoading();
+        }
+    });
+})
+function showContact(url) {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+        return;
+    }
+    $.ajax({
+        url: url,
+        type: "get",
+        data: {id: oid},
+        success: function (data) {
+            $.modal({
+                title: data.name,
+                text: "<div style='text-align:left'><i class='fa fa-usd' style='color: #00FF00;width: 12px;margin:0 auto;font-size: 1.2em;margin-left: -2px;'></i>："+data.meiyuan+"&nbsp;&nbsp;美金<br/>"+"<i class='fa fa-jpy' style='color: #FF0000;width: 12px;margin:0 auto;font-size: 1.2em;margin-left: -2px;'></i>："+data.rmb+"&nbsp;&nbsp;元人民币<br>"+"手机号："+data.username+"<a href='tel:"+data.username+"'><input type='button' value='拨打电话' style='margin-left:5px; padding:3px 7px; border:0px; border-radius:4px; color:#ffffff; background:#09F;'></a><br>"+"姓名："+data.truename+"<br><img src=\""+data.alipay_voucher+"\" width='30%'><br/><font style='color:#F00;'>友情提示：长按图片，点击保存，请认真核对交易信息或者电话沟通确认交易！</font></div>",
+                buttons:[
+                    { text: "确定", className: "default", onClick: function(){ } },
+                ]
+            })
+        },
+        error: function () {
+            $.alert("网络错误请重试");
+        }
+    });
+}
+$(".btnmaijia").bind("click",function() { showContact("/index.php/index/emoney/mjxx"); })
+$(".btnmai").bind("click",function() { showContact("/index.php/index/emoney/maijia"); })
+</script>
+<script>
+$(".ckpicture").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+        return;
+    }
+    $.ajax({
+        url:"/index.php/index/emoney/cktp",
+        type: "get",
+        data: {id: oid},
+        success: function (data) {
+              $.modal({
+                title:"",
+                text: "<img src=\""+data+"\" width='60%'>",
+                buttons:[
+                    { text: "确定", className: "default", onClick: function(){ } },
+                ]
+            })
+        },
+        error: function () {
+            $.alert("网络错误请重试");
+        }
+    });
+})
+$(".quxiao").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+        return;
+    }
+    $.confirm("您确定要取消订单吗？",function(){
+        $.ajax({
+            url:"/index.php/index/emoney/qxdd",
+            type: "post",
+            data: {id: oid},
+            dataType:"json",
+            success: function (json) {
+               if(json.result==1){
+					 $.alert(json.msg, function () {
+                        location.href ="/index.php/index/emoney/myjiaoyi";
+                    });
+				}else{
+					 $.alert(json.msg);
+				}
+            },
+            error: function () {
+                $.alert("网络错误请重试");
+            }
+        });
+    })
+})
+ $(".csquxiao").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+        return;
+    }
+    $.confirm("您确定要取消订单吗？",function(){
+        $.ajax({
+            url:"/index.php/index/emoney/csqx",
+            type: "post",
+            data: {id: oid},
+            dataType:"json",
+            success: function (json) {
+				if(json.result==1){
+					 $.alert(json.msg, function () {
+                        location.href ="/index.php/index/emoney/myjiaoyi";
+                    });
+				}else{
+					 $.alert(json.msg);
+				}
+            },
+            error: function () {
+                $.alert("网络错误请重试");
+            }
+        });
+    })
+})
+$(".wancheng").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+    }else if({$tp}==2){
+		$.alert("请等待对方付款完成！");
+	}else{
+        $.confirm("您确定要完成订单吗？",function(){
+            $.ajax({
+                url:"/index.php/index/emoney/wancheng",
+                type: "get",
+                data: {id: oid},
+                dataType:"json",
+                success: function (data) {
+                    if (data.status == 1) {
+                        $.alert(data.msg, function () {
+                            location.href ="/index.php/index/emoney/myjiaoyi";
+                        });
+                    } else {
+                        $.alert(data.msg);
+                    }
+                },
+                error: function() {
+                    $.alert("网络错误请重试");
+                }
+            });
+        })
+    }
+})
+$(".cswancheng").bind("click",function() {
+    var oid = currentOrderId();
+    if(oid==""){
+        $.alert("请选择要操作的订单");
+    }else if({$tp}==2){
+		$.alert("请等待对方付款完成！");
+	}else{
+        $.confirm("您确定要完成订单吗？",function(){
+            $.ajax({
+                url:"/index.php/index/emoney/cswancheng",
+                type: "get",
+                data: {id: oid},
+                dataType:"json",
+                success: function (data) {
+                    if (data.status == 1) {
+                        $.alert(data.msg, function () {
+                            location.href ="/index.php/index/emoney/myjiaoyi";
+                        });
+                    } else {
+                        $.alert(data.msg);
+                    }
+                },
+                error: function() {
+                    $.alert("网络错误请重试");
+                }
+            });
+        })
+    }
+})
+</script>
+<script type="text/javascript">
+	$(".myjy_tj").hide();
+	var order_id = $("input[name='xz']:checked").val();
+	$(".clode_"+order_id).show();
+	$(".redio_all").click(function(){
+		$(".myjy_tj").hide();
+		var order_id_a = $("input[name='xz']:checked").val();
+		$(".clode_"+order_id_a).show();
+	})
+</script>
+<script src="/Public/gec/web/js/jquery.form.js"></script>
+<script src="/Public/js/layer/layer.js"></script>
+<script type="text/javascript">
+$(function(){
+	$(".upfile").wrap("<form action='' method='post' enctype='multipart/form-data'></form>");
+	$(".upfile").off().on('change',function(){
+		var order_id = $("input[name='xz']:checked").val();
+		if(order_id==""){
+			$.alert("请选中需要操作的订单！");
+			return false;
+		}
+		var jtype=$(this).attr("jtype");
+		var objform = $(this).parents("form");
+		objform.attr("action","/index.php/index/emoney/uploadsmax?id="+order_id+"&jtype="+jtype);
+	    objform.ajaxSubmit({
+			dataType:  'json',
+			success:function(data){
+				layer.msg(data.msg);
+				if(data.result==1){
+					$(".upload_one"+order_id).html(data.msg);
+					$("#upfileid_"+order_id).attr("disabled","disabled");
+				}else{
+					$(".upload_one"+order_id).html('<font style="color:red;">'+data.msg+'</font>')
+				}
+			}
+		});
+	});
+});
+</script>
+</body>
+</html>

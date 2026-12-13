@@ -1,0 +1,74 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/member/lockuser" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <select name="type">
+            <option value="1" <if condition="$type eq 1">selected</if>>用户ID</option>
+            <option value="2" <if condition="$type eq 2">selected</if>>真实姓名</option>
+            <option value="3" <if condition="$type eq 3">selected</if>>手机号</option>
+        </select>
+        <input type="text" name="typename" value="{$typename}" placeholder="请输入查询内容" />
+        <button type="submit" class="btn primary">查询</button>
+        <a class="btn" href="/index.php/admin/member/lockuser">重置</a>
+        <span style="color:#8d97a5;">已封停会员列表，可在此解封</span>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>会员编号</th>
+            <th>会员级别</th>
+            <th>姓名</th>
+            <th>手机号码</th>
+            <th>推荐会员</th>
+            <th>直推人数</th>
+            <th>团队人数</th>
+            <th>注册时间</th>
+            <th>审核时间</th>
+            <th>个人算力</th>
+            <th>公会算力</th>
+            <th>钱包结余</th>
+            <th>冻结钱包</th>
+            <th>状态</th>
+            <th>在线</th>
+            <th style="width:150px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td><a class="link-blue" target="_blank" href="/index.php/admin/member/inMember?u={$v.username}">{$v.id}</a></td>
+                <td>{$v.level_name}</td>
+                <td>{$v.truename}</td>
+                <td>{$v.mobile}</td>
+                <td>{$v.parent_id}</td>
+                <td>{$v.parentcount}</td>
+                <td>{$v.gamecount}</td>
+                <td>{:date('Y-m-d H:i', $v['regdate'])}</td>
+                <td>{:date('Y-m-d H:i', $v['checkdate'])}</td>
+                <td>{$v.mygonglv}</td>
+                <td>{$v.teamgonglv}</td>
+                <td>{$v.jinbi}</td>
+                <td>{$v.qjinbi}</td>
+                <td><span class="tag red">已封停</span></td>
+                <td>
+                    <if condition="(time() - $v['online_time']) lt 300"><span style="color:#e74c3c;">在线</span><else /><span style="color:#b6bfc9;">离线</span></if>
+                </td>
+                <td>
+                    <a class="link-blue" onclick="return confirm('确认解封此账户吗？')" href="/index.php/admin/member/setLock?id={$v.id}&lock=0">解封</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="/index.php/admin/member/editMember?id={$v.id}">修改</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="/index.php/admin/member/addJinbi?id={$v.id}">充值</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="16" class="empty">暂无已封停会员</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

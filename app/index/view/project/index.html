@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>项目帮扶</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        .cate-bar{width:92%;margin:14px auto 0;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+        .cate-bar::-webkit-scrollbar{display:none;}
+        .cate-item{display:inline-block;padding:6px 15px;margin-right:8px;border-radius:15px;font-size:12px;background:#fff;color:#666;}
+        .cate-item.on{background:#7b6cf6;color:#fff;}
+        .pj-card{background:#fff;border-radius:10px;overflow:hidden;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+        .pj-cover{width:100%;height:150px;object-fit:cover;display:block;}
+        .pj-cover-ph{width:100%;height:96px;background:linear-gradient(135deg,#ffd36e,#ff9a76);}
+        .pj-body{padding:12px 14px 14px;}
+        .pj-title-row{display:flex;align-items:center;justify-content:space-between;}
+        .pj-title{font-size:15px;font-weight:700;color:#333;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .pj-status{flex:none;margin-left:8px;font-size:11px;padding:2px 8px;border-radius:10px;}
+        .pj-status.on{background:#e8f7ee;color:#3a9d5d;}
+        .pj-status.off{background:#f2f2f2;color:#999;}
+        .pj-intro{font-size:12px;color:#999;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .pj-bar-label{display:flex;justify-content:space-between;font-size:11px;color:#999;margin-top:12px;margin-bottom:4px;}
+        .pj-bar{background:#f0f0f0;height:6px;border-radius:3px;overflow:hidden;}
+        .pj-bar span{display:block;height:6px;background:linear-gradient(90deg,#7b6cf6,#9b8cff);}
+        .pj-stats{display:flex;margin-top:12px;padding-top:10px;border-top:1px solid #f5f5f5;text-align:center;}
+        .pj-stats .cell{flex:1;}
+        .pj-stats .cell + .cell{border-left:1px solid #f5f5f5;}
+        .pj-stats .num{font-size:14px;font-weight:700;color:#333;}
+        .pj-stats .lbl{font-size:11px;color:#999;margin-top:3px;}
+    </style>
+</head>
+<body style="background:#f5f5f5;">
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">项目帮扶</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div style="width:92%;margin:15px auto 0;border-radius:10px;padding:16px;background:linear-gradient(135deg,#7b6cf6,#9b8cff);color:#fff;box-shadow:0 4px 14px rgba(123,108,246,.28);">
+    <div style="display:flex;text-align:center;">
+        <div style="flex:1;">
+            <div style="font-size:22px;font-weight:700;">{$myAmount}</div>
+            <div style="font-size:12px;opacity:.85;margin-top:4px;">我的帮扶金额(元)</div>
+        </div>
+        <div style="width:1px;background:rgba(255,255,255,.25);margin:4px 0;"></div>
+        <div style="flex:1;">
+            <div style="font-size:22px;font-weight:700;">{$myCount}</div>
+            <div style="font-size:12px;opacity:.85;margin-top:4px;">参与项目数</div>
+        </div>
+    </div>
+    <div style="display:flex;margin-top:14px;">
+        <a href="{:U('Index/Project/my')}" style="flex:1;margin-right:8px;height:34px;line-height:34px;text-align:center;background:rgba(255,255,255,.24);border-radius:17px;color:#fff;font-size:13px;">我的帮扶</a>
+        <a href="{:U('Index/Project/apply')}" style="flex:1;height:34px;line-height:34px;text-align:center;background:rgba(255,255,255,.24);border-radius:17px;color:#fff;font-size:13px;">申请项目</a>
+    </div>
+</div>
+
+<if condition="$cates">
+<div class="cate-bar">
+    <a href="{:U('Index/Project/index')}" class="<if condition="$cate eq ''">cate-item on<else />cate-item</if>">全部</a>
+    <foreach name="cates" item="c">
+    <a href="{:U('Index/Project/index',array('cate'=>$c))}" class="<if condition="$cate eq $c">cate-item on<else />cate-item</if>">{$c}</a>
+    </foreach>
+</div>
+</if>
+
+<div style="width:92%;margin:14px auto 30px;">
+    <foreach name="list" item="v">
+    <div class="pj-card">
+        <a href="{:U('Index/Project/detail',array('id'=>$v['id']))}" style="display:block;color:inherit;">
+            <div style="position:relative;">
+                <if condition="$v['cover']">
+                <img src="/Public/Projectuploads/{$v.cover}" class="pj-cover" />
+                <else />
+                <div class="pj-cover-ph"></div>
+                </if>
+                <if condition="$v['cate'] neq ''">
+                <span style="position:absolute;left:10px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.35);padding:2px 8px;border-radius:10px;">{$v.cate}</span>
+                </if>
+            </div>
+            <div class="pj-body">
+                <div class="pj-title-row">
+                    <span class="pj-title">{$v.title}</span>
+                    <span class="<if condition="$v['status'] eq 1">pj-status on<else />pj-status off</if>">{$v.status_text}</span>
+                </div>
+                <div class="pj-intro">{$v.intro}</div>
+                <div class="pj-bar-label">
+                    <span>已帮扶 {$v.raised_amount} / 目标 {$v.target_amount} 元</span>
+                    <span>{$v.percent}%</span>
+                </div>
+                <div class="pj-bar"><span style="width:{$v.percent}%;"></span></div>
+                <div class="pj-stats">
+                    <div class="cell">
+                        <div class="num">{$v.unit_amount}</div>
+                        <div class="lbl">每份(元)</div>
+                    </div>
+                    <div class="cell">
+                        <div class="num">{$v.return_rate}%</div>
+                        <div class="lbl">预期收益</div>
+                    </div>
+                    <div class="cell">
+                        <div class="num">{$v.period_days}天</div>
+                        <div class="lbl">项目周期</div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    </foreach>
+    <empty name="list">
+    <div style="background:#fff;border-radius:10px;padding:40px 0;text-align:center;color:#999;font-size:13px;">暂无进行中的帮扶项目</div>
+    </empty>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/fund/form">新增基金</a>
+    <a class="btn" href="/index.php/admin/fund/nav">净值发布</a>
+    <a class="btn" href="/index.php/admin/fund/orders">申赎记录</a>
+    <span style="color:#8d97a5;">净值变动会影响会员持仓市值，发布后前台按最新净值计算</span>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>封面</th>
+            <th>基金名称</th>
+            <th>代码</th>
+            <th>最新净值</th>
+            <th>总份额</th>
+            <th>总金额</th>
+            <th>持有人数</th>
+            <th>申赎笔数</th>
+            <th>起投</th>
+            <th>赎回费率</th>
+            <th>持有期</th>
+            <th>状态</th>
+            <th>排序</th>
+            <th style="width:180px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td>
+                    <if condition="$v['cover']">
+                        <img src="/Public/Funduploads/{$v.cover}" style="width:64px;height:36px;object-fit:cover;border-radius:3px;" />
+                    <else />
+                        <span class="tag gray">无</span>
+                    </if>
+                </td>
+                <td style="white-space:normal;max-width:220px;">
+                    <b>{$v.name}</b>
+                    <if condition="$v['intro']">
+                        <div style="color:#a0a9b5;font-size:12px;">{$v.intro}</div>
+                    </if>
+                </td>
+                <td>{$v.code}</td>
+                <td style="color:#c0392b;font-weight:700;">{$v.net_value}</td>
+                <td>{$v.total_shares}</td>
+                <td>{$v.total_amount}</td>
+                <td>{$v.holder_count}</td>
+                <td>{$v.order_count}</td>
+                <td>{$v.min_amount}</td>
+                <td>{$v.redeem_fee_rate}%</td>
+                <td>{$v.hold_days} 天</td>
+                <td><if condition="$v['status'] eq 1"><span class="tag">已上架</span><else /><span class="tag gray">已下架</span></if></td>
+                <td>{$v.sort}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/fund/form?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" onclick="return confirm('确认上架/下架该基金？')" href="/index.php/admin/fund/toggle?id={$v.id}">上下架</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-blue" href="/index.php/admin/fund/orders?fid={$v.id}">记录</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('确认删除该基金？已有申赎记录的基金不能删除。')" href="/index.php/admin/fund/del?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="15" class="empty">暂无基金，点击「新增基金」创建</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

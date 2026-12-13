@@ -1,0 +1,74 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/retailList" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号（手机号）" />
+        <select name="status">
+            <option value="">全部状态</option>
+            <option value="0" <if condition="$status eq '0'">selected</if>>待审核</option>
+            <option value="1" <if condition="$status eq '1'">selected</if>>未通过</option>
+            <option value="2" <if condition="$status eq '2'">selected</if>>已通过</option>
+        </select>
+        <input type="date" name="start_time" value="{$start}" />
+        <span style="color:#8d97a5;">至</span>
+        <input type="date" name="end_time" value="{$end}" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/retailList">重置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>金额</th>
+            <th>支付方式</th>
+            <th>支付帐号</th>
+            <th>姓名</th>
+            <th>说明</th>
+            <th>状态</th>
+            <th>提交时间</th>
+            <th>备注</th>
+            <th style="width:260px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.member}</b></td>
+                <td>{$v.amount}</td>
+                <td>{$v.type}</td>
+                <td>{$v.account}</td>
+                <td>{$v.name}</td>
+                <td style="white-space:normal;max-width:180px;">{$v.content}</td>
+                <td>
+                    <if condition="$v['status'] eq 0"><span class="tag gray">待审核</span></if>
+                    <if condition="$v['status'] eq 1"><span class="tag red">未通过</span></if>
+                    <if condition="$v['status'] eq 2"><span class="tag">已通过</span></if>
+                </td>
+                <td>{$v.addtime_text}</td>
+                <td style="white-space:normal;max-width:160px;">{$v.remark}</td>
+                <td>
+                    <if condition="$v['status'] eq 0">
+                        <form method="post" action="/index.php/admin/finance/retailAudit" style="display:flex;align-items:center;gap:6px;">
+                            <input type="hidden" name="id" value="{$v.id}" />
+                            <input type="text" name="remark" placeholder="备注（可选）" style="width:110px;" />
+                            <button type="submit" name="status" value="2" class="btn primary" onclick="return confirm('确认通过该零售申请？')">通过</button>
+                            <button type="submit" name="status" value="1" class="btn" onclick="return confirm('确认拒绝该零售申请？')">拒绝</button>
+                        </form>
+                    <else />
+                        <span style="color:#c3cad3;">已处理</span>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="11" class="empty">暂无零售申请</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

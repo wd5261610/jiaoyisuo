@@ -1,0 +1,44 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <a class="btn primary" href="/index.php/admin/notice/announceForm">发布公告</a>
+    <a class="btn" href="/index.php/admin/notice/annType">公告类别</a>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>标题</th>
+            <th>类别</th>
+            <th>发布人</th>
+            <th>可见范围</th>
+            <th>发布时间</th>
+            <th>最后修改</th>
+            <th style="width:140px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td style="white-space:normal;max-width:320px;"><b>{$v.title}</b></td>
+                <td>{$v.type_name|default='-'}</td>
+                <td>{$v.operator}</td>
+                <td><if condition="$v['viewer'] eq 'all'"><span class="tag">全部会员</span><else />{$v.viewer}</if></td>
+                <td>{:date('Y-m-d H:i', $v['addtime'])}</td>
+                <td>{:date('Y-m-d H:i', $v['edittime'])}</td>
+                <td>
+                    <a class="link-blue" href="/index.php/admin/notice/announceForm?id={$v.id}">编辑</a>
+                    &nbsp;|&nbsp;
+                    <a class="link-danger" onclick="return confirm('删除公告会同时清除会员阅读记录，确认删除？')" href="/index.php/admin/notice/announceDel?id={$v.id}">删除</a>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="8" class="empty">暂无公告，点击「发布公告」创建</td></tr></empty>
+        </tbody>
+    </table>
+</div>
+</block>

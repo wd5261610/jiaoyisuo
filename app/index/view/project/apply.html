@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>项目申请</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+</head>
+<body style="background:#f5f5f5;">
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">项目申请</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<if condition="!$canApply">
+<div style="width:92%;margin:15px auto 0;background:#fff;border-radius:8px;padding:24px 16px;text-align:center;">
+    <div style="font-size:14px;color:#333;">开通合伙人后可提交项目帮扶申请</div>
+    <div style="font-size:12px;color:#999;margin-top:8px;">合伙人可发起优质项目，经平台审核后上线募集</div>
+    <a href="{:U('Index/Partner/index')}" style="display:block;width:160px;margin:16px auto 0;height:36px;line-height:36px;border-radius:18px;background:#ff7387;color:#fff;font-size:14px;">去开通合伙人</a>
+</div>
+<else />
+<div style="width:92%;margin:15px auto 0;background:#fff;border-radius:8px;padding:14px;">
+    <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:10px;">提交项目申请</div>
+    <form method="post" action="{:U('Index/Project/applyHandle')}">
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">项目名称 <span style="color:#ff7387;">*</span></span>
+            <input type="text" name="title" placeholder="请输入项目名称" style="flex:1;border:0;outline:none;font-size:14px;" />
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">项目分类</span>
+            <input type="text" name="cate" placeholder="如：影视文旅 / 新能源 / 农业" style="flex:1;border:0;outline:none;font-size:14px;" />
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">一句话简介</span>
+            <input type="text" name="intro" placeholder="展示在列表的简短说明" style="flex:1;border:0;outline:none;font-size:14px;" />
+        </div>
+        <div style="padding:10px 0;border-bottom:1px solid #f2f2f2;">
+            <div style="font-size:13px;color:#666;margin-bottom:6px;">项目详情</div>
+            <textarea name="content" placeholder="项目背景、资金用途、帮扶说明等" style="width:100%;height:90px;border:0;outline:none;font-size:13px;resize:none;"></textarea>
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">目标金额</span>
+            <input type="number" name="target_amount" value="0" style="flex:1;border:0;outline:none;font-size:14px;" /> <span style="font-size:12px;color:#999;">元</span>
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">每份金额 <span style="color:#ff7387;">*</span></span>
+            <input type="number" name="unit_amount" value="100" style="flex:1;border:0;outline:none;font-size:14px;" /> <span style="font-size:12px;color:#999;">元</span>
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">预期收益率</span>
+            <input type="number" name="return_rate" value="0" style="flex:1;border:0;outline:none;font-size:14px;" /> <span style="font-size:12px;color:#999;">%</span>
+        </div>
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">项目周期</span>
+            <input type="number" name="period_days" value="0" style="flex:1;border:0;outline:none;font-size:14px;" /> <span style="font-size:12px;color:#999;">天</span>
+        </div>
+        <div style="display:flex;align-items:center;padding:10px 0;">
+            <span style="width:88px;font-size:13px;color:#666;">联系方式</span>
+            <input type="text" name="contact" placeholder="手机号/微信" style="flex:1;border:0;outline:none;font-size:14px;" />
+        </div>
+        <button type="submit" style="width:100%;height:44px;margin-top:10px;border:0;border-radius:22px;background:#7b6cf6;color:#fff;font-size:16px;">提交申请</button>
+    </form>
+</div>
+</if>
+
+<if condition="$myList">
+<div style="width:92%;margin:12px auto 30px;background:#fff;border-radius:8px;padding:14px;">
+    <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">我的申请记录</div>
+    <foreach name="myList" item="v">
+    <div style="border-top:1px solid #f5f5f5;padding:10px 0;font-size:12px;color:#666;">
+        <div style="display:flex;justify-content:space-between;">
+            <span style="color:#333;font-size:13px;">{$v.title}</span>
+            <span>
+                <if condition="$v['status'] eq 0"><span style="color:#ff7387;">审核中</span></if>
+                <if condition="$v['status'] eq 1"><span style="color:#3a9d5d;">已通过</span></if>
+                <if condition="$v['status'] eq 2"><span style="color:#999;">已拒绝</span></if>
+            </span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;color:#999;">
+            <span>目标 {$v.target_amount} 元 · 每份 {$v.unit_amount} 元</span>
+            <span>{$v.time_text}</span>
+        </div>
+    </div>
+    </foreach>
+</div>
+<else />
+<div style="height:20px;"></div>
+</if>
+</body>
+</html>

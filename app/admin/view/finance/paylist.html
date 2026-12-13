@@ -1,0 +1,66 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/paylist" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="会员账号（手机号）" />
+        <input type="date" name="start_time" value="{$start}" />
+        <span style="color:#8d97a5;">至</span>
+        <input type="date" name="end_time" value="{$end}" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/paylist">重置</a>
+        <span style="color:#8d97a5;">审核通过后按「获得 MHC」为会员入账</span>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>序号</th>
+            <th>用户ID</th>
+            <th>用户名</th>
+            <th>充值 RMB</th>
+            <th>获得 MHC</th>
+            <th>支付方式</th>
+            <th>支付帐号</th>
+            <th>处理状态</th>
+            <th>充值时间</th>
+            <th>备注</th>
+            <th style="width:140px;">操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.r_id}</td>
+                <td>{$v.user_id}</td>
+                <td><b>{$v.username}</b></td>
+                <td>{$v.rmb}</td>
+                <td>{$v.gbc}</td>
+                <td>{$v.pay_type}</td>
+                <td>{$v.fkzh}</td>
+                <td>
+                    <if condition="$v['status'] eq 0"><span class="tag gray">待审核</span></if>
+                    <if condition="$v['status'] eq 1"><span class="tag">已通过</span></if>
+                    <if condition="$v['status'] eq 2"><span class="tag red">已拒绝</span></if>
+                </td>
+                <td>{:date('Y-m-d H:i:s', $v['add_time'])}</td>
+                <td style="white-space:normal;max-width:220px;">{$v.note}</td>
+                <td>
+                    <if condition="$v['status'] eq 0">
+                        <a class="link-blue" onclick="return confirm('确认通过并立即入账？')" href="/index.php/admin/finance/payAudit?r_id={$v.r_id}&status=1">通过</a>
+                        &nbsp;|&nbsp;
+                        <a class="link-danger" onclick="return confirm('确认拒绝该充值？')" href="/index.php/admin/finance/payAudit?r_id={$v.r_id}&status=2">拒绝</a>
+                    <else />
+                        <span style="color:#c3cad3;">已处理</span>
+                    </if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="11" class="empty">暂无充值记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

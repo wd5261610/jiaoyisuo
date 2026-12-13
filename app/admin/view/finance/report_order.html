@@ -1,0 +1,42 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/report_order" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="pid" value="<if condition="$pid gt 0">{$pid}</if>" placeholder="投诉订单 ID" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/report_order">重置</a>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>投诉人</th>
+            <th>投诉人ID</th>
+            <th>被投诉人</th>
+            <th>被投诉人ID</th>
+            <th>投诉内容</th>
+            <th>投诉时间</th>
+            <th>投诉订单ID</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.user}</td>
+                <td>{$v.user_id}</td>
+                <td>{$v.buser}</td>
+                <td>{$v.buser_id}</td>
+                <td style="white-space:normal;max-width:360px;">{$v.text}</td>
+                <td>{$v.date}</td>
+                <td><a class="link-blue" href="/index.php/admin/finance/jiaoyi?kw={$v.user}">{$v.pid}</a></td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="7" class="empty">暂无投诉记录</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>

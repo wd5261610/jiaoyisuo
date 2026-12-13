@@ -1,0 +1,55 @@
+<extend name="public/layout" />
+
+<block name="content">
+<div class="filter-box">
+    <form method="get" action="/index.php/admin/finance/jiaoyi" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <input type="text" name="kw" value="{$kw}" placeholder="买家 / 卖家账号" />
+        <button type="submit" class="btn primary">搜索</button>
+        <a class="btn" href="/index.php/admin/finance/jiaoyi">重置</a>
+        <span style="color:#8d97a5;">处于交易中、尚未完成的订单</span>
+    </form>
+</div>
+
+<div class="table-box">
+    <table>
+        <thead>
+        <tr>
+            <th>编号</th>
+            <th>买家</th>
+            <th>买家编号</th>
+            <th>买家等级</th>
+            <th>数量</th>
+            <th>报价</th>
+            <th>卖家</th>
+            <th>卖家编号</th>
+            <th>卖家等级</th>
+            <th>交易时间</th>
+            <th>付款凭证</th>
+        </tr>
+        </thead>
+        <tbody>
+        <foreach name="rows" item="v">
+            <tr>
+                <td>{$v.id}</td>
+                <td><b>{$v.g_user}</b></td>
+                <td>{$v.g_id}</td>
+                <td>{$v.g_level}</td>
+                <td>{$v.jb}</td>
+                <td>{$v.lkb}</td>
+                <td>{$v.p_user}</td>
+                <td>{$v.p_id}</td>
+                <td>{$v.p_level}</td>
+                <td>{$v.jydate}</td>
+                <td>
+                    <if condition="$v['pic']">
+                        <a href="{$v.pic}" target="_blank"><img src="{$v.pic}" style="width:48px;height:48px;object-fit:cover;border-radius:3px;" /></a>
+                    <else />-</if>
+                </td>
+            </tr>
+        </foreach>
+        <empty name="rows"><tr><td colspan="11" class="empty">暂无交易中的订单</td></tr></empty>
+        </tbody>
+    </table>
+    <div class="pager">{$page|raw}</div>
+</div>
+</block>
