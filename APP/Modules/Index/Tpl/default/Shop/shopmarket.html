@@ -1,0 +1,113 @@
+<include file="./APP/Modules/Index/Tpl/default/Public/header.html" />
+<body>
+	<!--顶部开始-->
+	<header class="header">
+		<span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+		<span class="header_c">超市</span>
+			<!--<span style="position: absolute;right: 10%;top: 0px;text-align:center;width:20%;white-space:nowrap; overflow:hidden; text-overflow:ellipsis;font-size: 12px; ">{$memberinfo['username']} </span>
+		<span class="header_r"><a href="{:U(GROUP_NAME .'/personal_set/myInfo')}"><i class="fa fa-user"></i></a></span>-->
+	</header>
+<div style="height:40px;"></div>
+	<!--顶部结束-->
+<style>
+      .hh_btn{
+          float: right !important;
+          padding: 0 !important;
+          display: block;
+          height: 20px;
+          margin: 5px;
+          width: 60px;
+          background-color: #ff7387;
+          border: 0;
+          border-radius: 5px;
+          color: #FFF;
+      }
+      .zz_btn{
+          height: 20px;
+          width: 150px;
+          margin:5px;
+          background-color: #ff7387;
+          border: 0;
+          border-radius: 5px;
+          color: #fff;
+      }
+      .level_btn{
+          height: 20px;
+          width: 40px;
+          margin-left:5px;
+          background-color: #23D66B;
+          border: 0;
+          border-radius: 5px;
+          color: #fff;
+      }
+    #content{
+        height: 100px;
+        width: 200px;
+        border:2px solid #FF6B4B;
+    }
+</style>
+	<!--会员中心开始-->
+		<?php
+		if(C('recharge_is') ==1){
+		?>
+		<div style="width:92%;margin:10px auto 0;">
+			<a href="{:U('Index/Index/recharge')}" style="display:block;padding:9px 0;color:#fff;background:linear-gradient(90deg,#22c55e,#16a34a);border-radius:8px;text-align:center;font-size:13px;">矿机限时抢购</a>
+		</div>
+		<?php }?>
+
+		<style>
+			.goods-list{width:92%;margin:12px auto 90px;padding:0;list-style:none;}
+			.goods-card{display:flex;align-items:center;background:#fff;border-radius:10px;padding:10px;margin-bottom:10px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+			.goods-card .thumb{flex:none;width:82px;height:82px;border-radius:8px;overflow:hidden;background:#f5f5f5;}
+			.goods-card .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+			.goods-card .info{flex:1;margin-left:12px;min-width:0;}
+			.goods-card .name{font-size:14px;font-weight:700;color:#333;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+			.goods-card .price{margin-top:6px;font-size:12px;color:#999;}
+			.goods-card .price span{font-size:16px;font-weight:700;color:#ff5b7f;margin-right:2px;}
+			.goods-card .sales{font-size:11px;color:#bbb;margin-top:4px;}
+			.goods-card .btn-buy{flex:none;margin-left:8px;padding:7px 16px;border-radius:16px;background:linear-gradient(135deg,#ff7a8a,#ff5b7f);color:#fff;font-size:13px;text-decoration:none;}
+			.empty-box{width:92%;margin:60px auto 0;background:#fff;border-radius:12px;padding:40px 20px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.04);}
+			.empty-box .ico{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#f2f0ff;display:flex;align-items:center;justify-content:center;color:#9b8cff;font-size:26px;}
+			.empty-box p{font-size:14px;color:#666;margin:0 0 6px;}
+			.empty-box .sub{font-size:12px;color:#bbb;margin-bottom:16px;}
+			.empty-box a{display:inline-block;padding:8px 22px;border-radius:18px;background:#7b6cf6;color:#fff;font-size:13px;text-decoration:none;}
+		</style>
+
+		<ul class="goods-list">
+		<foreach name="goods_list" item="ty">
+			<li class="goods-card">
+				<a href="{:U('Index/Shop/gouwuche',array('gid'=>$ty['gid']))}" class="thumb">
+					<img src="/Public/Goodsuploads/{$ty['gpic']}" alt="{$ty.gname}" />
+				</a>
+				<div class="info">
+					<div class="name">{$ty.gname}</div>
+					<div class="price"><span>{$ty.goldprice}</span>PCO</div>
+					<div class="sales">已兑换 {$ty.gsellnums} 件</div>
+				</div>
+				<a href="{:U('Index/Shop/gouwuche',array('gid'=>$ty['gid']))}" class="btn-buy">兑换</a>
+			</li>
+		</foreach>
+		</ul>
+
+		<empty name="goods_list">
+		<div class="empty-box">
+			<div class="ico"><i class="fa fa-shopping-basket"></i></div>
+			<p>商城正在上架商品</p>
+			<div class="sub">商品上架后会第一时间展示在这里</div>
+			<a href="{:U('Index/Shop/plist')}">去矿机商场看看</a>
+		</div>
+		</empty>
+	<!--会员中心结束-->
+
+	<div style="height:70px;"></div>
+<!--底部开始-->
+<include file="./APP/Modules/Index/Tpl/default/Public/footer.html" />
+
+</body>
+</html>
+
+
+
+
+
+

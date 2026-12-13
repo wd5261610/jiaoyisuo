@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>{$fund.name}</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        .box{width:92%;margin:12px auto 0;background:#fff;border-radius:10px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+        .box-title{font-size:14px;font-weight:700;color:#333;margin-bottom:10px;}
+        .field{display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;}
+        .field .k{width:84px;font-size:13px;color:#666;}
+        .field input{flex:1;border:0;outline:none;font-size:15px;}
+        .btn-main{width:100%;height:44px;margin-top:12px;border:0;border-radius:22px;background:#00b894;color:#fff;font-size:16px;}
+        .btn-sell{background:#ff7387;}
+        .nav-row{display:flex;justify-content:space-between;font-size:12px;color:#666;padding:8px 0;border-bottom:1px solid #f7f7f7;}
+        .up{color:#e74c3c;}
+        .down{color:#3a9d5d;}
+    </style>
+</head>
+<body style="background:#f5f5f5;">
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">基金详情</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div class="box" style="margin-top:15px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+            <div style="font-size:17px;font-weight:700;color:#333;">{$fund.name}</div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">代码：<if condition="$fund['code'] eq ''">-<else />{$fund.code}</if></div>
+            <div style="font-size:12px;color:#999;margin-top:4px;">{$fund.intro}</div>
+        </div>
+        <div style="text-align:right;">
+            <div style="font-size:24px;font-weight:700;color:#e74c3c;">{$fund.net_value}</div>
+            <div style="font-size:11px;color:#999;">最新净值</div>
+        </div>
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-title">我的持仓</div>
+    <div style="display:flex;text-align:center;">
+        <div style="flex:1;">
+            <div style="font-size:16px;font-weight:700;color:#333;">{$my.shares}</div>
+            <div style="font-size:11px;color:#999;margin-top:3px;">持有份额</div>
+        </div>
+        <div style="flex:1;border-left:1px solid #f5f5f5;border-right:1px solid #f5f5f5;">
+            <div style="font-size:16px;font-weight:700;color:#333;">{$my.value}</div>
+            <div style="font-size:11px;color:#999;margin-top:3px;">持有市值(元)</div>
+        </div>
+        <div style="flex:1;">
+            <div style="font-size:16px;font-weight:700;<if condition="$my['profit'] lt 0">color:#3a9d5d;<else />color:#e74c3c;</if>">{$my.profit}</div>
+            <div style="font-size:11px;color:#999;margin-top:3px;">持有收益(元)</div>
+        </div>
+    </div>
+    <div style="font-size:11px;color:#999;margin-top:10px;padding-top:8px;border-top:1px solid #f7f7f7;">
+        可赎回 {$my.eligible} 份 ·
+        <if condition="$fund['hold_days'] gt 0">持有满 {$fund.hold_days} 天可赎<else />随时可赎</if>
+        · 赎回费率 {$fund.redeem_fee_rate}%
+    </div>
+</div>
+
+<div class="box">
+    <div class="box-title">申购</div>
+    <form method="post" action="{:U('Index/Fund/buy')}">
+        <input type="hidden" name="fund_id" value="{$fund.id}" />
+        <div class="field">
+            <span class="k">申购金额</span>
+            <input type="number" name="amount" step="0.01" min="{$fund.min_amount}" placeholder="最低 {$fund.min_amount} 元" />
+            <span style="font-size:12px;color:#999;">元</span>
+        </div>
+        <div style="font-size:12px;color:#999;margin-top:8px;">
+            按最新净值 {$fund.net_value} 确认份额
+            <if condition="$fund['hold_days'] gt 0">，需持有满 {$fund.hold_days} 天可赎回</if>
+            ，赎回费率 {$fund.redeem_fee_rate}%
+        </div>
+        <button type="submit" class="btn-main">确认申购</button>
+    </form>
+</div>
+
+<if condition="$my['shares'] gt 0">
+<div class="box">
+    <div class="box-title">赎回</div>
+    <form method="post" action="{:U('Index/Fund/sell')}">
+        <input type="hidden" name="fund_id" value="{$fund.id}" />
+        <div class="field">
+            <span class="k">赎回份额</span>
+            <input type="number" name="shares" id="sellShares" step="0.0001" min="0.0001" value="{$my.eligible}" />
+            <a href="javascript:;" id="sellAll" style="font-size:12px;color:#ff7387;">全部</a>
+        </div>
+        <div style="font-size:12px;color:#999;margin-top:8px;">
+            可赎回 {$my.eligible} 份，按最新净值 {$fund.net_value} 成交，赎回费率 {$fund.redeem_fee_rate}%
+        </div>
+        <button type="submit" class="btn-main btn-sell">确认赎回</button>
+    </form>
+</div>
+</if>
+
+<div class="box">
+    <div class="box-title">历史净值</div>
+    <foreach name="navs" item="n">
+    <div class="nav-row">
+        <span>{$n.nav_date|date='Y-m-d',###}</span>
+        <span style="color:#333;font-weight:700;">{$n.net_value}</span>
+        <span class="<if condition="$n['change'] lt 0">down<else />up</if>">
+            <if condition="$n['change'] lt 0">{$n.change}%<else />+{$n.change}%</if>
+        </span>
+    </div>
+    </foreach>
+    <empty name="navs">
+    <div style="text-align:center;color:#999;font-size:12px;padding:12px 0;">暂无净值记录</div>
+    </empty>
+</div>
+
+<div class="box" style="margin-bottom:30px;">
+    <div class="box-title">基金介绍</div>
+    <div style="font-size:13px;color:#666;line-height:1.9;word-break:break-all;">{$fund.content|nl2br}</div>
+</div>
+
+<script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+<script>
+    var holdShares = "{$my.eligible}";
+    $("#sellAll").click(function () { $("#sellShares").val(holdShares); });
+</script>
+</body>
+</html>

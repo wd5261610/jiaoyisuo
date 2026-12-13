@@ -1,0 +1,19 @@
+# 运行时缓存、日志与临时数据
+APP/Runtime/Cache/
+APP/Runtime/Logs/
+APP/Runtime/Temp/
+APP/Runtime/Data/
+
+# 用户上传资料（含凭证等隐私文件）
+uploads/
+Public/Uploads/voucher/
+
+# 数据库导出与安装包、旧程序副本
+数据库+说明/
+cheng/
+*.zip
+
+# 系统文件
+.DS_Store
+Thumbs.db
+*.log

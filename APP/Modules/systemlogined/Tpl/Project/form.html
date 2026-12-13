@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>编辑帮扶项目</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.group-title{margin:18px 0 8px;padding-left:8px;border-left:3px solid #ff7387;font-weight:bold;font-size:14px;}
+			.controls .hint{margin-left:8px;color:#999;font-size:12px;}
+			textarea{width:60%;height:120px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">项目帮扶</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active"><if condition="$vo">编辑项目<else />新增项目</if></li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Project/save')}" enctype="multipart/form-data">
+						<input type="hidden" name="id" value="{$vo.id}" />
+
+						<div class="group-title">基本信息</div>
+						<div class="control-group">
+							<label class="control-label" for="title">项目名称 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="title" name="title" value="{$vo.title}" class="input-xxlarge" placeholder="如：新能源产业扶持计划" />
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="intro">一句话简介</label>
+							<div class="controls">
+								<input type="text" id="intro" name="intro" value="{$vo.intro}" class="input-xxlarge" placeholder="展示在项目列表的简短说明" />
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="cover">项目封面</label>
+							<div class="controls">
+								<input type="file" id="cover" name="cover" />
+								<if condition="$vo['cover']">
+									<div style="margin-top:8px;"><img src="/Public/Projectuploads/{$vo.cover}" style="width:160px;border-radius:4px;" /></div>
+								</if>
+								<span class="hint">建议尺寸 750x400，jpg/png，2MB 以内</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="cate">项目分类</label>
+							<div class="controls">
+								<input type="text" id="cate" name="cate" value="{$vo.cate}" class="input-medium" placeholder="如：影视文旅 / 新能源 / 农业" />
+								<span class="hint">前台按分类筛选，留空归入“其他”</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="content">项目详情</label>
+							<div class="controls">
+								<textarea id="content" name="content" placeholder="项目背景、资金用途、帮扶说明等">{$vo.content}</textarea>
+							</div>
+						</div>
+
+						<div class="group-title">帮扶规则</div>
+						<div class="control-group">
+							<label class="control-label" for="target_amount">目标金额</label>
+							<div class="controls">
+								<input type="text" id="target_amount" name="target_amount" class="input-small" value="{$vo.target_amount|default=0}" /> 元
+								<span class="hint">0 表示不限制募集总额</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="unit_amount">每份金额 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="unit_amount" name="unit_amount" class="input-small" value="{$vo.unit_amount|default=0}" /> 元
+								<span class="hint">会员按份数参与，每份金额必须大于 0</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="return_rate">预期收益率</label>
+							<div class="controls">
+								<input type="text" id="return_rate" name="return_rate" class="input-mini" value="{$vo.return_rate|default=0}" /> %
+								<span class="hint">结算时按「本金 + 本金×收益率」发放</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="period_days">项目周期</label>
+							<div class="controls">
+								<input type="text" id="period_days" name="period_days" class="input-mini" value="{$vo.period_days|default=0}" /> 天
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="settle_type">收益结算方式</label>
+							<div class="controls">
+								<select id="settle_type" name="settle_type">
+									<option value="0" <if condition="$vo['settle_type'] neq 1">selected</if>>到期一次性结算（本金+收益）</option>
+									<option value="1" <if condition="$vo['settle_type'] eq 1">selected</if>>按日发放收益（到期返还本金）</option>
+								</select>
+								<span class="hint">按日模式需填写周期，后台可一键发放截至当天的收益</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="start_time">开始日期</label>
+							<div class="controls">
+								<input type="date" id="start_time" name="start_time" value="<if condition="$vo['start_time'] gt 0">{$vo.start_time|date='Y-m-d',###}</if>" />
+								<span class="hint">留空表示立即开始</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="end_time">结束日期</label>
+							<div class="controls">
+								<input type="date" id="end_time" name="end_time" value="<if condition="$vo['end_time'] gt 0">{$vo.end_time|date='Y-m-d',###}</if>" />
+								<span class="hint">留空表示长期有效，到期后不能继续参与</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="status">状态</label>
+							<div class="controls">
+								<select id="status" name="status">
+									<option value="1" <if condition="$vo['status'] neq 0">selected</if>>进行中（上架）</option>
+									<option value="2" <if condition="$vo['status'] eq 2">selected</if>>已结束（停止募集）</option>
+									<option value="0" <if condition="$vo['status'] eq 0 and $vo['id']">selected</if>>已下架</option>
+								</select>
+								<span class="hint">已结算项目请勿改回，避免重复发放</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="sort">排序</label>
+							<div class="controls">
+								<input type="text" id="sort" name="sort" class="input-mini" value="{$vo.sort|default=0}" />
+								<span class="hint">数字越小越靠前</span>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存</button>
+							<a href="{:U(GROUP_NAME.'/Project/index')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta content="telephone=no" name="format-detection">
+    <title>个人中心</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f4f5f9;padding-bottom:88px;}
+        .hero{
+            position:relative;
+            background:linear-gradient(135deg,#6a5cf5 0%,#9b8cff 55%,#b6a8ff 100%);
+            padding:22px 16px 52px;
+            color:#fff;
+        }
+        .hero-top{display:flex;align-items:center;}
+        .avatar{
+            width:58px;height:58px;border-radius:50%;
+            background:rgba(255,255,255,.22);
+            border:2px solid rgba(255,255,255,.75);
+            display:flex;align-items:center;justify-content:center;
+            font-size:22px;font-weight:700;overflow:hidden;flex:none;
+        }
+        .avatar img{width:100%;height:100%;object-fit:cover;}
+        .hero-info{flex:1;margin-left:12px;min-width:0;}
+        .hero-name{font-size:17px;font-weight:700;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+        .hero-sub{font-size:12px;opacity:.9;margin-top:4px;}
+        .chips{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;}
+        .chip{font-size:11px;padding:2px 9px;border-radius:10px;background:rgba(255,255,255,.22);}
+        .chip.ok{background:rgba(255,255,255,.9);color:#6a5cf5;font-weight:600;}
+        .msg-btn{
+            flex:none;margin-left:8px;width:38px;height:38px;border-radius:50%;
+            background:rgba(255,255,255,.18);color:#fff;
+            display:flex;align-items:center;justify-content:center;position:relative;font-size:16px;
+        }
+        .msg-btn .badge{
+            position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;line-height:16px;
+            padding:0 4px;border-radius:8px;background:#ff5b7f;color:#fff;font-size:10px;text-align:center;
+        }
+        .asset-card{
+            width:92%;margin:-36px auto 0;background:#fff;border-radius:14px;
+            box-shadow:0 6px 20px rgba(80,70,180,.12);padding:16px 8px 12px;position:relative;z-index:2;
+        }
+        .asset-row{display:flex;text-align:center;}
+        .asset-row .col{flex:1;position:relative;}
+        .asset-row .col + .col::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:#f0f0f5;}
+        .asset-num{font-size:19px;font-weight:700;color:#2b2b3c;}
+        .asset-lbl{font-size:11px;color:#9a9aab;margin-top:4px;}
+        .quick-row{display:flex;margin-top:16px;border-top:1px solid #f4f4f8;padding-top:12px;}
+        .quick{flex:1;text-align:center;color:#5b5b6e;font-size:12px;text-decoration:none;}
+        .quick i{
+            display:flex;width:34px;height:34px;margin:0 auto 5px;border-radius:50%;
+            align-items:center;justify-content:center;font-size:15px;color:#6a5cf5;background:#f0edff;
+        }
+        .quick.orange i{color:#ff8a3d;background:#fff2e8;}
+        .quick.green i{color:#22b07d;background:#e7f8f1;}
+        .quick.blue i{color:#3d8bff;background:#e9f2ff;}
+        .group{width:92%;margin:12px auto 0;background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.04);overflow:hidden;}
+        .group-title{font-size:12px;color:#9a9aab;padding:13px 16px 6px;background:transparent;}
+        .row{
+            display:flex;align-items:center;padding:13px 16px;text-decoration:none;color:#2b2b3c;
+            border-bottom:1px solid #f6f6fa;position:relative;
+        }
+        .row:last-child{border-bottom:0;}
+        .row .ico{width:30px;height:30px;border-radius:9px;overflow:hidden;flex:none;background:#f3f3f8;}
+        .row .ico img{width:100%;height:100%;display:block;object-fit:cover;}
+        .row .txt{flex:1;margin-left:12px;font-size:14px;}
+        .row .tip{font-size:11px;color:#ff7a45;margin-left:8px;flex:none;}
+        .row .cnt{font-size:11px;color:#fff;background:#ff5b7f;border-radius:8px;padding:1px 6px;margin-left:6px;}
+        .row .arrow{color:#c9c9d6;font-size:13px;margin-left:6px;}
+        .row.danger .txt{color:#ff5b7f;}
+        .divider{height:8px;}
+    </style>
+</head>
+<body>
+
+<!-- 头部信息 -->
+<div class="hero">
+    <div class="hero-top">
+        <div class="avatar">
+            <if condition="$minfo['avatar']"><img src="/Public/Avataruploads/{$minfo.avatar}" /><else />{$minfo.uname|mb_substr=0,1,'utf-8'}</if>
+        </div>
+        <div class="hero-info">
+            <div class="hero-name">{$minfo.uname|default='未设置昵称'}</div>
+            <div class="hero-sub">ID：{$minfo.id} · 手机号：{$minfo.username}</div>
+            <div class="chips">
+                <span class="chip">{:group($minfo['level'])}</span>
+                <if condition="$bzjstatus eq 0">
+                <span class="chip">未实名</span>
+                <else />
+                <span class="chip ok">已实名</span>
+                </if>
+                <if condition="$direct_count gt 0">
+                <span class="chip">直推 {$direct_count} 人</span>
+                </if>
+            </div>
+        </div>
+        <a href="{:U('Index/new/news')}" class="msg-btn">
+            <i class="fa fa-bell-o"></i>
+            <if condition="$w_read gt 0"><span class="badge">{$w_read}</span></if>
+        </a>
+    </div>
+</div>
+
+<!-- 资产卡 -->
+<div class="asset-card">
+    <div class="asset-row">
+        <div class="col">
+            <div class="asset-num">{$minfo.jinbi|four_number=###}</div>
+            <div class="asset-lbl">可用 PCO</div>
+        </div>
+        <div class="col">
+            <div class="asset-num">{$minfo.qjinbi|four_number=###}</div>
+            <div class="asset-lbl">冻结</div>
+        </div>
+        <div class="col">
+            <div class="asset-num">{$minfo.yj|four_number=###}</div>
+            <div class="asset-lbl">佣金</div>
+        </div>
+    </div>
+    <div class="quick-row">
+        <a href="{:U('Index/Emoney/tixian')}" class="quick orange"><i class="fa fa-credit-card"></i>提现</a>
+        <a href="{:U('Index/Emoney/index')}" class="quick blue"><i class="fa fa-exchange"></i>交易</a>
+        <a href="{:U('Account/tuiguangma')}" class="quick green"><i class="fa fa-qrcode"></i>推广</a>
+        <a href="{:U('Index/Wallet/index')}" class="quick"><i class="fa fa-google-wallet"></i>钱包</a>
+    </div>
+</div>
+
+<!-- 资金管理 -->
+<div class="group">
+    <div class="group-title">资金管理</div>
+    <a href="{:U('Index/Emoney/yjlist')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon1.jpg"></span>
+        <span class="txt">佣金明细</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Emoney/tixian')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon2.jpg"></span>
+        <span class="txt">提现申请</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Emoney/withdrawList')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon3.jpg"></span>
+        <span class="txt">提现记录</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Financial/kglist')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon9.jpg"></span>
+        <span class="txt">财务明细</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+</div>
+
+<!-- 交易与矿机 -->
+<div class="group">
+    <div class="group-title">交易与矿机</div>
+    <a href="{:U('Index/Emoney/myjiaoyi')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon6.jpg"></span>
+        <span class="txt">我的交易</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Shop/orderlist')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon7.jpg"></span>
+        <span class="txt">我的矿机</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Financial/kslist')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon8.jpg"></span>
+        <span class="txt">矿机收益</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+</div>
+
+<!-- 推广与团队 -->
+<div class="group">
+    <div class="group-title">推广与团队</div>
+    <a href="{:U('Account/tuiguangma')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon10.jpg"></span>
+        <span class="txt">推广中心</span>
+        <span class="tip">每直推1人立得10元</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Account/myAccount')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon11.jpg"></span>
+        <span class="txt">团队详情</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+</div>
+
+<!-- 账户与安全 -->
+<div class="group">
+    <div class="group-title">账户与安全</div>
+    <a href="{:U('Index/PersonalSet/profile')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon5.jpg"></span>
+        <span class="txt">个人设置</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/PersonalSet/myinfo')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon4.jpg"></span>
+        <span class="txt">实名认证</span>
+        <if condition="$bzjstatus eq 0"><span class="cnt">待认证</span></if>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/PersonalSet/updatePass')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon15.jpg"></span>
+        <span class="txt">安全设置</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/Wallet/index')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon13.jpg"></span>
+        <span class="txt">Web3 钱包</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/msg/addmsg')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon12.jpg"></span>
+        <span class="txt">客服中心</span>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+    <a href="{:U('Index/new/news')}" class="row">
+        <span class="ico"><img src="/Public/kj/img/prenicon14.jpg"></span>
+        <span class="txt">系统消息</span>
+        <if condition="$w_read gt 0"><span class="cnt">{$w_read}</span></if>
+        <i class="fa fa-angle-right arrow"></i>
+    </a>
+</div>
+
+<!-- 退出 -->
+<div class="group" style="margin-bottom:16px;">
+    <a href="{:U('Index/Index/logout')}" class="row danger" onclick="return confirm('确认退出当前账号？');">
+        <span class="txt" style="text-align:center;margin-left:0;">退出登录</span>
+    </a>
+</div>
+
+<!-- 底部导航 -->
+<div class="footer">
+    <ul>
+        <li><a href="{:U('Index/Emoney/shouye')}"> <span class="icn1"></span><p>首页</p></a></li>
+        <li><a href="{:U('Index/Shop/plist')}"> <span class="icn2"></span><p>矿机商场</p></a></li>
+        <li class="nav-shop"><a href="{:U('Index/Shop/shopmarket')}"> <span class="shop-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 7H6"></path></svg></span>
+            <p>商城</p></a></li>
+        <li><a href="{:U('Index/Emoney/index')}"> <span class="icn3"></span><p>交易中心</p></a></li>
+        <li class="active"><a href="{:U('Index/index/index')}"> <span class="icn4"></span><p>个人中心</p></a></li>
+    </ul>
+</div>
+
+</body>
+</html>

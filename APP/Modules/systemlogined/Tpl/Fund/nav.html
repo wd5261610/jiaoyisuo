@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>净值发布</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.table th,.table td{font-size:12px;padding:6px 6px;}
+			.pub-box{background:#fafafa;border:1px solid #eee;border-radius:6px;padding:16px;margin-bottom:16px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">众权基金</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active">净值发布</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<div class="page-header position-relative">
+						<div style="text-align:left;width:100%;">
+							<a href="{:U(GROUP_NAME.'/Fund/index')}" class="btn btn-small no-border">
+								<i class="icon-arrow-left"></i> 返回基金管理
+							</a>
+						</div>
+					</div>
+
+					<div class="pub-box">
+						<form class="form-inline" method="post" action="{:U(GROUP_NAME.'/Fund/publishNav')}">
+							<select name="fund_id" class="input-xlarge">
+								<foreach name="funds" item="f">
+									<option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}（当前净值 {$f.net_value}）</option>
+								</foreach>
+							</select>
+							<input type="date" name="nav_date" value="{$navToday}" class="input-medium" />
+							<input type="text" name="net_value" placeholder="最新净值，如 1.0235" class="input-medium" />
+							<button type="submit" class="btn btn-primary">发布净值</button>
+						</form>
+						<div style="color:#999;font-size:12px;margin-top:8px;">同一基金同一天重复发布会覆盖当日净值；发布后前台按最新净值计算市值。</div>
+					</div>
+
+					<form class="form-inline" method="get" action="{:U(GROUP_NAME.'/Fund/nav')}" style="margin-bottom:10px;">
+						<select name="fid" class="input-xlarge">
+							<option value="0">全部基金</option>
+							<foreach name="funds" item="f">
+								<option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}</option>
+							</foreach>
+						</select>
+						<button type="submit" class="btn btn-small">筛选</button>
+					</form>
+
+					<table class="table table-striped table-bordered table-hover">
+						<thead>
+							<tr>
+								<th class="center">ID</th>
+								<th>基金</th>
+								<th class="center">净值</th>
+								<th class="center">净值日期</th>
+								<th class="center">发布时间</th>
+							</tr>
+						</thead>
+						<tbody>
+							<foreach name="list" item="v">
+								<tr>
+									<td class="center">{$v.id}</td>
+									<td>{$v.fund_name}</td>
+									<td class="center" style="color:#c0392b;font-weight:bold;">{$v.net_value}</td>
+									<td class="center">{$v.nav_date|date='Y-m-d',###}</td>
+									<td class="center">{$v.addtime|date='Y-m-d H:i',###}</td>
+								</tr>
+							</foreach>
+							<empty name="list">
+								<tr><td colspan="5" class="center">暂无净值记录</td></tr>
+							</empty>
+						</tbody>
+					</table>
+					<div class="pagination">{$page}</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

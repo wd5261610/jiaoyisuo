@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>{$project.title}</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <script src="/Public/gec/web/js/jquery-1.8.3.min.js"></script>
+</head>
+<body style="background:#f5f5f5;">
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">项目详情</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div style="background:#fff;padding-bottom:12px;">
+    <if condition="$project['cover']">
+    <img src="/Public/Projectuploads/{$project.cover}" style="width:100%;height:170px;object-fit:cover;display:block;" />
+    </if>
+    <div style="padding:14px 4% 0;">
+        <div style="font-size:18px;font-weight:700;color:#333;">{$project.title}</div>
+        <div style="font-size:12px;color:#999;margin-top:6px;">{$project.intro}</div>
+    </div>
+</div>
+
+<div style="width:92%;margin:12px auto 0;background:#fff;border-radius:8px;padding:14px;">
+    <div style="display:flex;text-align:center;">
+        <div style="flex:1;">
+            <div style="font-size:16px;font-weight:700;color:#7b6cf6;">{$project.target_amount}</div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">目标金额(元)</div>
+        </div>
+        <div style="flex:1;border-left:1px solid #f0f0f0;border-right:1px solid #f0f0f0;">
+            <div style="font-size:16px;font-weight:700;color:#7b6cf6;">{$project.raised_amount}</div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">已帮扶(元)</div>
+        </div>
+        <div style="flex:1;">
+            <div style="font-size:16px;font-weight:700;color:#7b6cf6;">{$project.percent}%</div>
+            <div style="font-size:11px;color:#999;margin-top:4px;">完成进度</div>
+        </div>
+    </div>
+    <div style="margin-top:12px;background:#f3f3f3;height:8px;border-radius:4px;overflow:hidden;">
+        <div style="width:{$project.percent}%;height:8px;background:#7b6cf6;"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:10px;">
+        <span>每份 {$project.unit_amount} 元</span>
+        <span>预期收益 {$project.return_rate}%</span>
+        <span>周期 {$project.period_days} 天</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:6px;">
+        <span><if condition="$project['end_time'] gt 0">剩余 {$project.days_left} 天<else />长期有效</if></span>
+        <if condition="$project['settle_type'] eq 1">
+        <span>每日收益(每份) {$project.unit_daily} 元</span>
+        <else />
+        <span>到期一次性结算</span>
+        </if>
+    </div>
+    <if condition="$project['target_amount'] gt 0">
+    <div style="font-size:12px;color:#ff7387;margin-top:8px;">剩余可帮扶额度：{$project.remain} 元</div>
+    </if>
+</div>
+
+<div style="width:92%;margin:12px auto 0;background:#fff;border-radius:8px;padding:14px;">
+    <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">项目介绍</div>
+    <div style="font-size:13px;color:#666;line-height:1.9;word-break:break-all;">{$project.content|nl2br}</div>
+    <div style="margin-top:12px;text-align:right;">
+        <a href="javascript:;" id="shareBtn" style="font-size:12px;color:#7b6cf6;">复制项目链接</a>
+    </div>
+</div>
+<script>
+    $("#shareBtn").click(function () {
+        var url = location.href;
+        var input = document.createElement("input");
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        try { document.execCommand("copy"); alert("链接已复制"); } catch (e) { alert(url); }
+        document.body.removeChild(input);
+    });
+</script>
+
+<if condition="$project['can_join']">
+<div style="width:92%;margin:12px auto 0;background:#fff;border-radius:8px;padding:14px;">
+    <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:10px;">参与帮扶</div>
+    <form method="post" action="{:U('Index/Project/support')}" id="supportForm">
+        <input type="hidden" name="id" value="{$project.id}" />
+        <div style="display:flex;align-items:center;border-bottom:1px solid #f0f0f0;padding-bottom:10px;">
+            <span style="width:90px;font-size:13px;color:#666;">参与份数</span>
+            <input type="number" name="shares" id="shares" min="1" step="1" value="1" style="flex:1;border:0;font-size:16px;outline:none;" />
+            <span style="font-size:12px;color:#999;">份</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#666;margin-top:12px;">
+            <span>出资金额</span><span id="amountText" style="color:#ff7387;font-weight:700;">{$project.unit_amount}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#666;margin-top:8px;">
+            <span>预期收益</span><span id="returnText" style="color:#3a9d5d;font-weight:700;">0.00</span>
+        </div>
+        <if condition="$project['settle_type'] eq 1">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#666;margin-top:8px;">
+            <span>每日收益</span><span id="dailyText" style="color:#3a9d5d;font-weight:700;">0.00</span>
+        </div>
+        </if>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:8px;">
+            <span>每份 {$project.unit_amount} 元 · 收益率 {$project.return_rate}%</span>
+        </div>
+        <button type="submit" style="width:100%;height:44px;margin-top:14px;border:0;border-radius:22px;background:#7b6cf6;color:#fff;font-size:16px;">确认帮扶</button>
+    </form>
+</div>
+<script>
+    var unit = {$project.unit_amount}, rate = {$project.return_rate}, days = {$project.period_days};
+    function calc() {
+        var s = parseInt($("#shares").val());
+        if (isNaN(s) || s < 1) { s = 0; }
+        var amount = unit * s;
+        $("#amountText").text(amount.toFixed(2));
+        $("#returnText").text((amount * rate / 100).toFixed(2));
+        if ($("#dailyText").length) {
+            $("#dailyText").text((days > 0 ? amount * rate / 100 / days : 0).toFixed(2));
+        }
+    }
+    $("#shares").on("input", calc);
+    calc();
+</script>
+<else />
+<div style="width:92%;margin:12px auto 0;background:#fff;border-radius:8px;padding:20px;text-align:center;color:#999;font-size:13px;">
+    该项目当前不可参与（未开始、已结束或已下架）
+</div>
+</if>
+
+<if condition="$myList">
+<div style="width:92%;margin:12px auto 30px;background:#fff;border-radius:8px;padding:14px;">
+    <div style="font-size:14px;font-weight:700;color:#333;margin-bottom:8px;">我的帮扶记录</div>
+    <foreach name="myList" item="m">
+    <div style="border-top:1px solid #f5f5f5;padding:10px 0;font-size:12px;color:#666;">
+        <div style="display:flex;justify-content:space-between;">
+            <span>{$m.shares} 份 · {$m.amount} 元</span>
+            <span><if condition="$m['status'] eq 1"><span style="color:#3a9d5d;">已结算</span><else /><span style="color:#ff7387;">已参与</span></if></span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px;color:#999;">
+            <span>预期收益 {$m.expect_return} 元</span>
+            <span>{$m.addtime|date='Y-m-d H:i',###}</span>
+        </div>
+        <if condition="$m['paid_return'] gt 0">
+        <div style="margin-top:6px;color:#3a9d5d;">已发放收益 {$m.paid_return} 元（{$m.paid_days} 天）</div>
+        </if>
+    </div>
+    </foreach>
+</div>
+<else />
+<div style="height:20px;"></div>
+</if>
+</body>
+</html>

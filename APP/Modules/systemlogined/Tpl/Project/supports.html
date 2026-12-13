@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>帮扶记录</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.table th,.table td{font-size:12px;padding:6px 4px;}
+			.tag-done{color:#3a9d5d;font-weight:bold;}
+			.tag-wait{color:#c0392b;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">项目帮扶</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active">帮扶记录</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<div class="page-header position-relative">
+						<div style="text-align:left;width:100%;">
+							<a href="{:U(GROUP_NAME.'/Project/index')}" class="btn btn-small no-border">
+								<i class="icon-arrow-left"></i> 返回项目管理
+							</a>
+						</div>
+					</div>
+
+					<form class="form-inline" method="get" action="{:U(GROUP_NAME.'/Project/supports')}" style="margin-bottom:10px;">
+						<select name="pid" class="input-xlarge">
+							<option value="0">全部项目</option>
+							<foreach name="projects" item="p">
+								<option value="{$p.id}" <if condition="$pid eq $p['id']">selected</if>>{$p.title}</option>
+							</foreach>
+						</select>
+						<input type="text" name="kw" value="{$kw}" placeholder="会员账号" class="input-medium" />
+						<button type="submit" class="btn btn-small btn-primary">搜索</button>
+					</form>
+
+					<div class="row-fluid">
+						<div class="span12">
+							<table class="table table-striped table-bordered table-hover">
+								<thead>
+									<tr>
+										<th class="center">ID</th>
+										<th>项目</th>
+										<th>会员账号</th>
+										<th class="center">份数</th>
+										<th class="center">出资金额</th>
+										<th class="center">预期收益</th>
+										<th class="center">本金+收益</th>
+										<th class="center">状态</th>
+										<th class="center">参与时间</th>
+										<th class="center">结算时间</th>
+									</tr>
+								</thead>
+								<tbody>
+									<foreach name="list" item="v">
+										<tr>
+											<td class="center">{$v.id}</td>
+											<td>{$v.project_title}</td>
+											<td><strong>{$v.username}</strong></td>
+											<td class="center">{$v.shares}</td>
+											<td class="center">{$v.amount}</td>
+											<td class="center">{$v.expect_return}</td>
+											<td class="center">{$v.total_return}</td>
+											<td class="center">
+												<if condition="$v['status'] eq 1"><span class="tag-done">已结算</span><else /><span class="tag-wait">已参与</span></if>
+											</td>
+											<td class="center">{$v.addtime|date='Y-m-d H:i',###}</td>
+											<td class="center"><if condition="$v['settle_time'] gt 0">{$v.settle_time|date='Y-m-d H:i',###}<else />-</if></td>
+										</tr>
+									</foreach>
+									<empty name="list">
+										<tr><td colspan="10" class="center">暂无帮扶记录</td></tr>
+									</empty>
+								</tbody>
+							</table>
+							<div class="pagination">{$page}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

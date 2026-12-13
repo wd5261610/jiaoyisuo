@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>项目帮扶管理</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.table th,.table td{font-size:12px;padding:6px 4px;white-space:nowrap;}
+			.cover{width:50px;height:34px;object-fit:cover;border-radius:3px;}
+			.tag-on{color:#3a9d5d;font-weight:bold;}
+			.tag-off{color:#999;}
+			.tag-done{color:#c0392b;font-weight:bold;}
+			.progress-bar{background:#eee;height:8px;border-radius:4px;width:100px;overflow:hidden;display:inline-block;vertical-align:middle;}
+			.progress-bar span{display:block;height:8px;background:#ff7387;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">项目帮扶</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active">项目管理</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<div class="page-header position-relative">
+						<div style="text-align:left;width:100%;">
+							<a href="{:U(GROUP_NAME.'/Project/form')}" class="btn btn-info btn-small no-border">
+								<i class="icon-plus icon-white"></i> 新增项目
+							</a>
+							<a href="{:U(GROUP_NAME.'/Project/supports')}" class="btn btn-success btn-small no-border">
+								<i class="icon-list icon-white"></i> 帮扶记录
+							</a>
+							<a href="{:U(GROUP_NAME.'/Project/applies')}" class="btn btn-warning btn-small no-border">
+								<i class="icon-file-text icon-white"></i> 项目申请
+							</a>
+							<a href="{:U(GROUP_NAME.'/Project/stats')}" class="btn btn-inverse btn-small no-border">
+								<i class="icon-bar-chart icon-white"></i> 统计报表
+							</a>
+						</div>
+					</div>
+
+					<form class="form-inline" method="get" action="{:U(GROUP_NAME.'/Project/index')}" style="margin-bottom:10px;">
+						<input type="text" name="kw" value="{$kw}" placeholder="项目名称" class="input-medium" />
+						<select name="st" class="input-small">
+							<option value="-1">全部状态</option>
+							<option value="1" <if condition="$st eq 1">selected</if>>进行中</option>
+							<option value="2" <if condition="$st eq 2">selected</if>>已结束</option>
+							<option value="3" <if condition="$st eq 3">selected</if>>已结算</option>
+							<option value="0" <if condition="$st eq 0">selected</if>>已下架</option>
+						</select>
+						<button type="submit" class="btn btn-small btn-primary">搜索</button>
+					</form>
+
+					<div class="row-fluid">
+						<div class="span12">
+							<table class="table table-striped table-bordered table-hover">
+								<thead>
+									<tr>
+										<th class="center">ID</th>
+										<th class="center">封面</th>
+										<th>项目名称</th>
+										<th class="center">分类</th>
+										<th class="center">目标金额</th>
+										<th class="center">已帮扶</th>
+										<th class="center">进度</th>
+										<th class="center">每份金额</th>
+										<th class="center">收益率</th>
+										<th class="center">周期</th>
+										<th class="center">结算方式</th>
+										<th class="center">时间</th>
+										<th class="center">帮扶笔数</th>
+										<th class="center">状态</th>
+										<th class="center">排序</th>
+										<th class="center">操作</th>
+									</tr>
+								</thead>
+								<tbody>
+									<foreach name="list" item="v">
+										<tr>
+											<td class="center">{$v.id}</td>
+											<td class="center">
+												<if condition="$v['cover']"><img src="/Public/Projectuploads/{$v.cover}" class="cover" /><else />-</if>
+											</td>
+											<td><strong>{$v.title}</strong><br /><span style="color:#999;">{$v.intro}</span></td>
+											<td class="center"><if condition="$v['cate'] eq ''">-<else />{$v.cate}</if></td>
+											<td class="center">{$v.target_amount}</td>
+											<td class="center">{$v.raised_amount}</td>
+											<td class="center">
+												<span class="progress-bar"><span style="width:{$v.percent}%;"></span></span> {$v.percent}%
+											</td>
+											<td class="center">{$v.unit_amount}</td>
+											<td class="center">{$v.return_rate}%</td>
+											<td class="center">{$v.period_days} 天</td>
+											<td class="center"><if condition="$v['settle_type'] eq 1">按日发放<else />到期一次性</if></td>
+											<td class="center">{$v.time_text}</td>
+											<td class="center">{$v.support_count}</td>
+											<td class="center">
+												<if condition="$v['status'] eq 1"><span class="tag-on">进行中</span></if>
+												<if condition="$v['status'] eq 2"><span class="tag-off">已结束</span></if>
+												<if condition="$v['status'] eq 3"><span class="tag-done">已结算</span></if>
+												<if condition="$v['status'] eq 0"><span class="tag-off">已下架</span></if>
+											</td>
+											<td class="center">{$v.sort}</td>
+											<td class="center">
+												<div class="btn-group">
+													<a class="btn btn-mini btn-info" href="{:U(GROUP_NAME.'/Project/form',array('id'=>$v['id']))}" title="编辑">
+														<i class="icon-edit bigger-120"></i>
+													</a>
+													<a class="btn btn-mini" href="{:U(GROUP_NAME.'/Project/toggle',array('id'=>$v['id']))}" title="上架/下架">
+														<i class="icon-refresh bigger-120"></i>
+													</a>
+													<a class="btn btn-mini btn-success" href="{:U(GROUP_NAME.'/Project/supports',array('pid'=>$v['id']))}" title="帮扶记录">
+														<i class="icon-list bigger-120 icon-white"></i>
+													</a>
+													<if condition="$v['settle_type'] eq 1 and $v['status'] neq 3">
+													<a class="btn btn-mini btn-primary btn-paydaily" uid="{$v.id}" href="javascript:;" title="发放每日收益">
+														<i class="icon-gift bigger-120 icon-white"></i>
+													</a>
+													</if>
+													<if condition="$v['status'] neq 3">
+													<a class="btn btn-mini btn-warning btn-settle" uid="{$v.id}" href="javascript:;" title="结算">
+														<i class="icon-money bigger-120 icon-white"></i>
+													</a>
+													</if>
+													<button uid="{$v.id}" class="btn btn-mini btn-danger btn-del" title="删除">
+														<i class="icon-trash bigger-120"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+									</foreach>
+									<empty name="list">
+										<tr><td colspan="16" class="center">暂无项目，点击「新增项目」创建</td></tr>
+									</empty>
+								</tbody>
+							</table>
+							<div class="pagination">{$page}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootbox.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+		<script src="__PUBLIC__/js/bbc-elements.min.js"></script>
+		<script src="__PUBLIC__/js/bbc.min.js"></script>
+		<script type="text/javascript">
+			$(function () {
+				$('.btn-del').click(function () {
+					var uid = $(this).attr('uid');
+					bootbox.confirm("确认删除该项目？已有帮扶记录的项目不能删除。", function (result) {
+						if (result) {
+							window.location = '{:U(GROUP_NAME."/Project/del")}' + '/id/' + uid;
+						}
+					});
+				});
+				$('.btn-settle').click(function () {
+					var uid = $(this).attr('uid');
+					bootbox.confirm("确认结算该项目？将向所有未结算记录发放本金+收益，操作不可撤销。", function (result) {
+						if (result) {
+							window.location = '{:U(GROUP_NAME."/Project/settle")}' + '/id/' + uid;
+						}
+					});
+				});
+				$('.btn-paydaily').click(function () {
+					var uid = $(this).attr('uid');
+					bootbox.confirm("确认发放截至今天的每日收益？", function (result) {
+						if (result) {
+							window.location = '{:U(GROUP_NAME."/Project/payDaily")}' + '/id/' + uid;
+						}
+					});
+				});
+			});
+		</script>
+	</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>编辑视频</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.controls .hint{margin-left:8px;color:#999;font-size:12px;}
+			textarea{width:70%;height:110px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">直播课堂</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active"><if condition="$vo">编辑视频<else />新增视频</if></li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Video/save')}" enctype="multipart/form-data">
+						<input type="hidden" name="id" value="{$vo.id}" />
+
+						<div class="control-group">
+							<label class="control-label" for="title">视频标题 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="title" name="title" value="{$vo.title}" class="input-xxlarge" placeholder="如：新手必看：矿机收益怎么算" />
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="url">视频链接 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="url" name="url" value="{$vo.url}" class="input-xxlarge" placeholder="https://... .mp4 或 B站/YouTube 视频页地址" />
+								<div class="hint" style="margin-left:0;line-height:1.9;">
+									支持三种填写方式：<br />
+									1. 视频直链（.mp4 / .m3u8），前台直接用播放器播放；<br />
+									2. B 站视频地址（含 BV 号），自动转换为嵌入播放器；<br />
+									3. YouTube 视频地址，自动转换为嵌入播放器；<br />
+									4. 其他平台请填写 iframe 嵌入地址（如腾讯视频、优酷的分享链接）。
+								</div>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="cover">视频封面</label>
+							<div class="controls">
+								<input type="file" id="cover" name="cover" />
+								<if condition="$vo['cover']">
+									<div style="margin-top:8px;"><img src="/Public/Videouploads/{$vo.cover}" style="width:200px;border-radius:4px;" /></div>
+								</if>
+								<span class="hint">建议 16:9，jpg/png，3MB 以内</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="intro">视频简介</label>
+							<div class="controls">
+								<textarea id="intro" name="intro" placeholder="课程内容、讲师、时长等">{$vo.intro}</textarea>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="status">状态</label>
+							<div class="controls">
+								<select id="status" name="status">
+									<option value="1" <if condition="$vo['status'] neq 0">selected</if>>上架</option>
+									<option value="0" <if condition="$vo['status'] eq 0 and $vo['id']">selected</if>>下架</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="sort">排序</label>
+							<div class="controls">
+								<input type="text" id="sort" name="sort" class="input-mini" value="{$vo.sort|default=0}" />
+								<span class="hint">数字越小越靠前</span>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存</button>
+							<a href="{:U(GROUP_NAME.'/Video/index')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

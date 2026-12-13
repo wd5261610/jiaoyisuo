@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>上架商品</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.form-horizontal .control-label{width:110px;}
+			.form-horizontal .controls{margin-left:130px;}
+			.hint{color:#999;font-size:12px;}
+			.cur-pic{width:90px;height:90px;object-fit:cover;border:1px solid #ddd;border-radius:4px;display:block;margin-bottom:6px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li>
+							<i class="icon-home"></i>
+							<a href="#">Home</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li>
+							<a href="{:U(GROUP_NAME.'/Goods/index')}">商品管理</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li class="active"><if condition="$vo">编辑商品<else />上架新商品</if></li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" enctype="multipart/form-data" action="{:U(GROUP_NAME.'/Goods/save')}">
+						<input type="hidden" name="gid" value="{$vo.gid}" />
+
+						<div class="control-group">
+							<label class="control-label" for="gname">商品名称 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="gname" name="gname" class="span6" value="{$vo.gname}" placeholder="如：PCO定制礼盒" />
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label">商品图片</label>
+							<div class="controls">
+								<if condition="$vo['gpic'] neq ''">
+									<img class="cur-pic" src="/Public/Goodsuploads/{$vo.gpic}" />
+								</if>
+								<input type="file" name="gpic" accept="image/*" />
+								<span class="hint">支持 jpg / png / gif，建议正方形，不超过 2MB；编辑时不选则保留原图</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="goldprice">兑换价格 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="goldprice" name="goldprice" class="input-small" value="{$vo.goldprice|default=0}" /> PCO
+								<span class="hint">前台显示「兑换单价」</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="gprice">原价</label>
+							<div class="controls">
+								<input type="text" id="gprice" name="gprice" class="input-small" value="{$vo.gprice|default=0}" />
+								<span class="hint">留空或 0 则与兑换价相同</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="goodnums">库存</label>
+							<div class="controls">
+								<input type="text" id="goodnums" name="goodnums" class="input-small" value="{$vo.goodnums|default=999}" />
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="gspecifications">规格说明</label>
+							<div class="controls">
+								<input type="text" id="gspecifications" name="gspecifications" class="span5" value="{$vo.gspecifications}" placeholder="如：S/M/L/XL 可选" />
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="issale">上架状态</label>
+							<div class="controls">
+								<select id="issale" name="issale">
+									<option value="1" <if condition="$vo['issale'] neq 0">selected</if>>立即上架</option>
+									<option value="0" <if condition="$vo['issale'] eq 0">selected</if>>暂不上架</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label" for="gintroduce">商品介绍</label>
+							<div class="controls">
+								<textarea id="gintroduce" name="gintroduce" rows="5" class="span6">{$vo.gintroduce}</textarea>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存并上架</button>
+							<a href="{:U(GROUP_NAME.'/Goods/index')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+		<script src="__PUBLIC__/js/bbc-elements.min.js"></script>
+		<script src="__PUBLIC__/js/bbc.min.js"></script>
+	</body>
+</html>

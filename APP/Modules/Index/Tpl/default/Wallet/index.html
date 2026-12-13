@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>Web3 钱包</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f5f5f5;}
+        .card{width:92%;margin:12px auto 0;background:#fff;border-radius:10px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05);}
+        .card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px;}
+        .btn{display:block;width:100%;height:44px;line-height:44px;text-align:center;border:0;border-radius:22px;font-size:15px;color:#fff;background:linear-gradient(135deg,#7b6cf6,#9b8cff);}
+        .btn.gray{background:#f2f2f2;color:#666;}
+        .btn:disabled{opacity:.55;}
+        .addr{font-size:13px;color:#333;word-break:break-all;line-height:1.7;}
+        .label{font-size:11px;color:#999;margin-bottom:3px;}
+        .kv{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #f7f7f7;}
+        .kv:last-child{border-bottom:0;}
+        .kv .k{font-size:12px;color:#999;}
+        .kv .v{font-size:13px;color:#333;font-weight:600;}
+        .field{display:flex;align-items:center;border-bottom:1px solid #f2f2f2;padding:10px 0;}
+        .field .k{width:76px;font-size:13px;color:#666;}
+        .field input{flex:1;border:0;outline:none;font-size:14px;background:transparent;}
+        .tip{font-size:12px;color:#999;line-height:1.8;margin-top:8px;}
+        .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#bbb;margin-right:5px;vertical-align:middle;}
+        .dot.on{background:#3a9d5d;}
+        .msg{margin-top:10px;font-size:12px;color:#e74c3c;min-height:16px;}
+        .msg.ok{color:#3a9d5d;}
+    </style>
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">Web3 钱包</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div class="card" style="margin-top:15px;">
+    <div class="card-title"><span class="dot" id="statusDot"></span>钱包状态</div>
+    <div id="unconnected">
+        <div class="tip" style="margin-top:0;">连接你的 Web3 钱包（MetaMask、TokenPocket、imToken 等）后，可在本站查看地址与余额、绑定账号并完成转账。</div>
+        <button class="btn" id="btnConnect" style="margin-top:14px;">连接钱包</button>
+        <div class="msg" id="msgConnect"></div>
+    </div>
+    <div id="connected" style="display:none;">
+        <div class="label">钱包地址</div>
+        <div class="addr" id="addr">-</div>
+        <div class="kv"><span class="k">所在网络</span><span class="v" id="chainName">-</span></div>
+        <div class="kv"><span class="k">原生币余额</span><span class="v" id="balance">-</span></div>
+        <button class="btn gray" id="btnDisconnect" style="margin-top:14px;">断开连接</button>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-title">账号绑定</div>
+    <div class="label">当前账号绑定地址</div>
+    <div class="addr" id="boundAddr">{$wallet_address|default='未绑定'}</div>
+    <button class="btn" id="btnBind" style="margin-top:12px;display:none;">绑定当前钱包地址</button>
+    <button class="btn gray" id="btnUnbind" style="margin-top:12px;display:none;">解除绑定</button>
+    <div class="msg" id="msgBind"></div>
+    <div class="tip">绑定后，该钱包地址与你当前会员账号关联，用于后续链上资产核对与提现地址校验。</div>
+</div>
+
+<div class="card">
+    <div class="card-title">链上转账</div>
+    <div class="field">
+        <span class="k">收款地址</span>
+        <input type="text" id="toAddr" placeholder="0x 开头的钱包地址" />
+    </div>
+    <div class="field">
+        <span class="k">转账金额</span>
+        <input type="number" id="amount" step="0.0001" min="0" placeholder="0.00" />
+    </div>
+    <button class="btn" id="btnSend" style="margin-top:14px;" disabled>请先连接钱包</button>
+    <div class="msg" id="msgSend"></div>
+    <div class="tip">转账由钱包插件签名确认，本站不接触你的私钥，请核对收款地址后再提交。</div>
+</div>
+
+<div class="card" style="margin-bottom:30px;">
+    <div class="card-title">说明</div>
+    <div class="tip" style="margin-top:0;">
+        1. 需在手机或电脑浏览器中安装支持 Web3 的钱包插件/App（如 MetaMask、TokenPocket、imToken）。<br />
+        2. 未检测到钱包时，请先在钱包 App 内打开本站，或安装浏览器插件后刷新页面。<br />
+        3. 转账会消耗对应主链的原生币作为矿工费，请确保余额充足。
+    </div>
+</div>
+
+<script>
+(function () {
+    var bindUrl = "{:U('Index/Wallet/bind')}";
+    var unbindUrl = "{:U('Index/Wallet/unbind')}";
+    var current = "";
+    var chainMap = {
+        '0x1': 'Ethereum 主网', '0x38': 'BNB Chain', '0x56': 'BNB Chain',
+        '0x89': 'Polygon', '0xa4b1': 'Arbitrum One', '0xa': 'Optimism',
+        '0xaa36a7': 'Sepolia 测试网', '0x61': 'BSC 测试网'
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function showMsg(id, text, ok) {
+        var el = $(id);
+        el.className = ok ? 'msg ok' : 'msg';
+        el.innerHTML = text || '';
+    }
+    function hasProvider() { return typeof window.ethereum !== 'undefined'; }
+
+    function shortAddr(a) {
+        return a ? a.slice(0, 10) + '...' + a.slice(-8) : '-';
+    }
+
+    function fmtBalance(hex) {
+        if (!hex) { return '0'; }
+        var wei = BigInt(hex);
+        var base = BigInt(10) ** BigInt(18);
+        var whole = wei / base;
+        var rest = (wei % base).toString().padStart(18, '0').slice(0, 4);
+        return whole.toString() + '.' + rest;
+    }
+
+    function refreshBalance() {
+        if (!current || !hasProvider()) { return; }
+        window.ethereum.request({ method: 'eth_getBalance', params: [current, 'latest'] })
+            .then(function (hex) { $('balance').innerHTML = fmtBalance(hex); })
+            .catch(function () { $('balance').innerHTML = '-'; });
+    }
+
+    function refreshChain() {
+        if (!hasProvider()) { return; }
+        window.ethereum.request({ method: 'eth_chainId' }).then(function (cid) {
+            $('chainName').innerHTML = chainMap[cid] || ('Chain ' + cid);
+        }).catch(function () {});
+    }
+
+    function setConnected(acc) {
+        current = acc || '';
+        if (current) {
+            $('statusDot').className = 'dot on';
+            $('unconnected').style.display = 'none';
+            $('connected').style.display = 'block';
+            $('addr').innerHTML = current;
+            $('btnSend').disabled = false;
+            $('btnSend').innerHTML = '确认转账';
+            refreshChain();
+            refreshBalance();
+        } else {
+            $('statusDot').className = 'dot';
+            $('unconnected').style.display = 'block';
+            $('connected').style.display = 'none';
+            $('btnSend').disabled = true;
+            $('btnSend').innerHTML = '请先连接钱包';
+        }
+        updateBindButtons();
+    }
+
+    function boundAddress() {
+        var t = $('boundAddr').innerHTML.trim();
+        return (t === '未绑定') ? '' : t;
+    }
+
+    function updateBindButtons() {
+        var bound = boundAddress();
+        if (current && current.toLowerCase() !== bound.toLowerCase()) {
+            $('btnBind').style.display = 'block';
+        } else {
+            $('btnBind').style.display = 'none';
+        }
+        $('btnUnbind').style.display = bound ? 'block' : 'none';
+    }
+
+    $('btnConnect').onclick = function () {
+        if (!hasProvider()) {
+            showMsg('msgConnect', '未检测到 Web3 钱包，请安装 MetaMask、TokenPocket 或 imToken 后重试');
+            return;
+        }
+        showMsg('msgConnect', '正在唤起钱包授权...', true);
+        window.ethereum.request({ method: 'eth_requestAccounts' }).then(function (accs) {
+            showMsg('msgConnect', '');
+            setConnected(accs[0]);
+        }).catch(function (e) {
+            showMsg('msgConnect', '连接失败：' + ((e && e.message) || '用户取消'));
+        });
+    };
+
+    $('btnDisconnect').onclick = function () {
+        setConnected('');
+    };
+
+    $('btnBind').onclick = function () {
+        if (!current) { return; }
+        var data = new FormData();
+        data.append('address', current);
+        showMsg('msgBind', '提交中...', true);
+        fetch(bindUrl, { method: 'POST', body: data, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res.status) {
+                    $('boundAddr').innerHTML = current;
+                    showMsg('msgBind', res.info, true);
+                    updateBindButtons();
+                } else {
+                    showMsg('msgBind', res.info || '绑定失败');
+                }
+            }).catch(function () { showMsg('msgBind', '网络异常，请重试'); });
+    };
+
+    $('btnUnbind').onclick = function () {
+        if (!confirm('确认解除该钱包地址与账号的绑定？')) { return; }
+        var data = new FormData();
+        showMsg('msgBind', '提交中...', true);
+        fetch(unbindUrl, { method: 'POST', body: data, credentials: 'same-origin' })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res.status) {
+                    $('boundAddr').innerHTML = '未绑定';
+                    showMsg('msgBind', res.info, true);
+                    updateBindButtons();
+                } else {
+                    showMsg('msgBind', res.info || '解绑失败');
+                }
+            }).catch(function () { showMsg('msgBind', '网络异常，请重试'); });
+    };
+
+    $('btnSend').onclick = function () {
+        if (!current) { return; }
+        var to = $('toAddr').value.trim();
+        var amt = $('amount').value.trim();
+        if (!/^0x[a-fA-F0-9]{40}$/.test(to)) {
+            showMsg('msgSend', '请输入正确的收款地址');
+            return;
+        }
+        if (!amt || parseFloat(amt) <= 0) {
+            showMsg('msgSend', '请输入转账金额');
+            return;
+        }
+        var parts = amt.split('.');
+        var dec = (parts[1] || '') + '000000000000000000';
+        dec = dec.slice(0, 18);
+        var wei = BigInt(parts[0] || '0') * BigInt(10) ** BigInt(18) + BigInt(dec);
+        showMsg('msgSend', '请在钱包中确认交易...', true);
+        window.ethereum.request({
+            method: 'eth_sendTransaction',
+            params: [{ from: current, to: to, value: '0x' + wei.toString(16) }]
+        }).then(function (hash) {
+            showMsg('msgSend', '交易已提交，哈希：' + hash, true);
+            setTimeout(refreshBalance, 3000);
+        }).catch(function (e) {
+            showMsg('msgSend', '转账失败：' + ((e && e.message) || '用户取消'));
+        });
+    };
+
+    // 已授权过则自动恢复连接
+    if (hasProvider()) {
+        window.ethereum.request({ method: 'eth_accounts' }).then(function (accs) {
+            if (accs && accs[0]) { setConnected(accs[0]); }
+        }).catch(function () {});
+        window.ethereum.on && window.ethereum.on('accountsChanged', function (a) { setConnected(a[0]); });
+        window.ethereum.on && window.ethereum.on('chainChanged', function () { refreshChain(); refreshBalance(); });
+    }
+    updateBindButtons();
+})();
+</script>
+</body>
+</html>

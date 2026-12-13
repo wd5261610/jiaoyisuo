@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>申赎记录</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.table th,.table td{font-size:12px;padding:6px 6px;}
+			.tag-buy{color:#c0392b;font-weight:bold;}
+			.tag-sell{color:#3a9d5d;font-weight:bold;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">众权基金</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active">申赎记录</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<div class="page-header position-relative">
+						<div style="text-align:left;width:100%;">
+							<a href="{:U(GROUP_NAME.'/Fund/index')}" class="btn btn-small no-border">
+								<i class="icon-arrow-left"></i> 返回基金管理
+							</a>
+						</div>
+					</div>
+
+					<form class="form-inline" method="get" action="{:U(GROUP_NAME.'/Fund/orders')}" style="margin-bottom:10px;">
+						<select name="fid" class="input-xlarge">
+							<option value="0">全部基金</option>
+							<foreach name="funds" item="f">
+								<option value="{$f.id}" <if condition="$fid eq $f['id']">selected</if>>{$f.name}</option>
+							</foreach>
+						</select>
+						<select name="type" class="input-small">
+							<option value="-1">全部类型</option>
+							<option value="1" <if condition="$type eq 1">selected</if>>申购</option>
+							<option value="2" <if condition="$type eq 2">selected</if>>赎回</option>
+						</select>
+						<input type="text" name="kw" value="{$kw}" placeholder="会员账号" class="input-medium" />
+						<button type="submit" class="btn btn-small btn-primary">搜索</button>
+					</form>
+
+					<table class="table table-striped table-bordered table-hover">
+						<thead>
+							<tr>
+								<th class="center">ID</th>
+								<th>基金</th>
+								<th>会员</th>
+								<th class="center">类型</th>
+								<th class="center">份额</th>
+								<th class="center">成交净值</th>
+								<th class="center">金额</th>
+								<th class="center">手续费</th>
+								<th class="center">时间</th>
+							</tr>
+						</thead>
+						<tbody>
+							<foreach name="list" item="v">
+								<tr>
+									<td class="center">{$v.id}</td>
+									<td>{$v.fund_name}</td>
+									<td><strong>{$v.username}</strong></td>
+									<td class="center">
+										<if condition="$v['type'] eq 1"><span class="tag-buy">申购</span><else /><span class="tag-sell">赎回</span></if>
+									</td>
+									<td class="center">{$v.shares}</td>
+									<td class="center">{$v.net_value}</td>
+									<td class="center">{$v.amount}</td>
+									<td class="center">{$v.fee}</td>
+									<td class="center">{$v.addtime|date='Y-m-d H:i',###}</td>
+								</tr>
+							</foreach>
+							<empty name="list">
+								<tr><td colspan="9" class="center">暂无申赎记录</td></tr>
+							</empty>
+						</tbody>
+					</table>
+					<div class="pagination">{$page}</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

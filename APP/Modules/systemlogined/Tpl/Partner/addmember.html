@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>手动添加合伙人</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.form-horizontal .control-label{width:120px;}
+			.form-horizontal .controls{margin-left:140px;}
+			.hint{color:#999;font-size:12px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li>
+							<i class="icon-home"></i>
+							<a href="#">Home</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li>
+							<a href="{:U(GROUP_NAME.'/Partner/members')}">合伙人成员</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li class="active">手动添加</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Partner/addMemberHandle')}">
+						<div class="control-group">
+							<label class="control-label" for="username">会员账号 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="username" name="username" />
+								<span class="hint">填写前台会员的登录账号（手机号或用户名）</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="level_id">合伙人等级</label>
+							<div class="controls">
+								<select id="level_id" name="level_id">
+									<foreach name="levels" item="lv">
+										<option value="{$lv.id}">{$lv.name}</option>
+									</foreach>
+								</select>
+							</div>
+						</div>
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">确认添加</button>
+							<a href="{:U(GROUP_NAME.'/Partner/members')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+		<script src="__PUBLIC__/js/bbc-elements.min.js"></script>
+		<script src="__PUBLIC__/js/bbc.min.js"></script>
+	</body>
+</html>

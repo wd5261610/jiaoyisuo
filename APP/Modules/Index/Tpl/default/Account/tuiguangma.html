@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <meta content="telephone=no" name="format-detection">
+    <title>推广中心</title>
+    <link type="text/css" rel="stylesheet" href="/Public/btb/css/lib.css?2">
+    <link rel="stylesheet" href="/Public/gec/web/css/weui.min.css"/>
+    <link rel="stylesheet" href="/Public/gec/web/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/Public/gec/web/css/style.css"/>
+    <link rel="stylesheet" href="/Public/kj/css/h5frame.css?v=20261213">
+    <style type="text/css">
+        body{background:#f5f5f5;}
+        .card{width:92%;margin:12px auto 0;background:#fff;border-radius:10px;padding:18px 16px;box-shadow:0 2px 10px rgba(0,0,0,.05);text-align:center;}
+        .card-title{font-size:14px;font-weight:700;color:#333;margin-bottom:12px;text-align:left;}
+        .qr-box{display:inline-block;padding:10px;background:#fff;border:1px solid #eee;border-radius:8px;}
+        .qr-box img{width:200px;height:200px;display:block;}
+        .qr-empty{width:200px;height:200px;line-height:200px;color:#999;font-size:12px;background:#fafafa;border-radius:6px;}
+        .link-box{display:flex;align-items:center;margin-top:6px;background:#f7f7f7;border-radius:8px;padding:8px 10px;}
+        .link-box input{flex:1;border:0;background:transparent;outline:none;font-size:12px;color:#333;}
+        .btn-copy{flex:none;margin-left:8px;padding:6px 14px;border:0;border-radius:14px;background:linear-gradient(135deg,#7b6cf6,#9b8cff);color:#fff;font-size:12px;}
+        .stat{display:flex;text-align:center;margin-top:4px;}
+        .stat .num{font-size:24px;font-weight:700;color:#7b6cf6;}
+        .stat .lbl{font-size:12px;color:#999;margin-top:4px;}
+        .tip{font-size:12px;color:#999;line-height:1.9;text-align:left;}
+        .code-chip{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:12px;background:#f2f0ff;color:#7b6cf6;font-size:12px;}
+    </style>
+</head>
+<body>
+<header class="header">
+    <span class="header_l"><a href="javascript:history.go(-1);"><i class="fa fa-chevron-left"></i></a></span>
+    <span class="header_c">推广中心</span>
+    <a href="{:U('Index/Emoney/shouye')}" style="position:absolute;right:12px;top:0;height:40px;line-height:40px;color:#fff;font-size:13px;">首页</a>
+</header>
+<div style="height:40px;"></div>
+
+<div class="card" style="margin-top:15px;">
+    <div class="card-title">我的专属推广二维码</div>
+    <div class="qr-box">
+        <if condition="$erwei">
+        <img src="{$erwei}" alt="推广二维码" />
+        <else />
+        <div class="qr-empty">二维码生成中，请稍后刷新</div>
+        </if>
+    </div>
+    <div style="font-size:12px;color:#999;margin-top:10px;">长按图片可保存或分享给好友</div>
+</div>
+
+<div class="card">
+    <div class="card-title">我的专属推广链接</div>
+    <div class="link-box">
+        <input type="text" id="shareUrl" readonly value="{$share_url}" />
+        <button class="btn-copy" id="btnCopy">复制</button>
+    </div>
+    <div class="code-chip">推广码：{$share_code}</div>
+    <div style="font-size:12px;color:#999;margin-top:10px;">好友通过该链接注册，将自动成为你的直推会员</div>
+</div>
+
+<div class="card" style="margin-bottom:14px;">
+    <div class="stat">
+        <div style="flex:1;">
+            <div class="num">{$reg_count}</div>
+            <div class="lbl">已邀请人数</div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom:30px;text-align:left;">
+    <div class="card-title">推广说明</div>
+    <div class="tip">
+        1. 把二维码或链接发给好友，好友打开后直接进入注册页，推荐人自动填写为你。<br />
+        2. 每个账号的推广码与链接永久唯一，可随时在本页查看。<br />
+        3. 好友注册成功并经审核后，计入你的直推人数。
+    </div>
+</div>
+
+<script>
+document.getElementById('btnCopy').onclick = function () {
+    var input = document.getElementById('shareUrl');
+    var url = input.value;
+    function ok() { alert('推广链接已复制'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(ok).catch(function () { fallback(); });
+    } else {
+        fallback();
+    }
+    function fallback() {
+        input.removeAttribute('readonly');
+        input.select();
+        input.setSelectionRange(0, url.length);
+        try { document.execCommand('copy'); ok(); } catch (e) { alert('请长按输入框手动复制'); }
+        input.setAttribute('readonly', 'readonly');
+    }
+};
+</script>
+</body>
+</html>

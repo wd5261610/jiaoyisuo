@@ -1,0 +1,80 @@
+/* ===== H5 统一大屏适配 =====
+   在 PC / 平板浏览器中，按 640px 手机宽度居中显示，
+   手机端（<=640px）完全不受影响。 */
+html,
+body {
+    overflow-x: hidden;
+}
+
+@media screen and (min-width: 641px) {
+    html {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #f2f2f2;
+        box-shadow: 0 0 24px rgba(0, 0, 0, .12);
+    }
+
+    body {
+        background: #fff;
+    }
+
+    /* 固定头部/底部按 640px 居中，避免在宽屏上超出页面 */
+    .header,
+    .footer {
+        width: 100%;
+        max-width: 640px;
+        left: 0;
+        right: 0;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* ===== 底部导航统一尺寸（px），避免缺少 rem.js 的页面尺寸错乱 ===== */
+.footer{
+    position:fixed !important;
+    bottom:0 !important;
+    left:0 !important;
+    width:100% !important;
+    height:77px !important;
+    background:#fff !important;
+    border-top:1px solid #e0e0e0 !important;
+    z-index:100 !important;
+    float:none !important;
+}
+.footer ul{margin:0 !important;padding:0 !important;list-style:none !important;overflow:visible !important;}
+.footer ul li{width:20% !important;float:left !important;text-align:center !important;padding-top:5px !important;list-style:none !important;}
+.footer ul li a{display:block !important;color:#999 !important;text-decoration:none !important;}
+.footer ul li span{display:inline-block !important;height:37px !important;}
+.footer ul li .icn1{width:30px !important;background:url("/Public/kj/img/fotricn1.png") no-repeat center bottom !important;background-size:30px !important;}
+.footer ul li .icn2{width:46px !important;background:url("/Public/kj/img/fotricn2.png") no-repeat center bottom !important;background-size:46px !important;}
+.footer ul li .icn3{width:30px !important;background:url("/Public/kj/img/fotricn3.png") no-repeat center bottom !important;background-size:30px !important;}
+.footer ul li .icn4{width:26px !important;background:url("/Public/kj/img/fotricn4.png") no-repeat center bottom !important;background-size:26px !important;}
+.footer ul li p{font-size:15px !important;line-height:16px !important;margin:2px 0 0 !important;color:#999 !important;}
+.footer ul li.nav-shop{padding-top:0 !important;}
+.footer ul li.nav-shop a{display:block !important;}
+.footer ul li.nav-shop .shop-ico{
+    width:50px !important;height:50px !important;margin:-13px auto 2px !important;
+    border-radius:50% !important;
+    background:linear-gradient(135deg,#a45ad0 0%,#c98ae0 100%) !important;
+    box-shadow:0 5px 13px rgba(164,90,208,.38) !important;
+    display:flex !important;align-items:center !important;justify-content:center !important;
+    border:2px solid #fff !important;box-sizing:border-box !important;
+    position:relative !important;z-index:3 !important;
+}
+.footer ul li.nav-shop .shop-ico svg{width:26px !important;height:26px !important;display:block !important;}
+.footer ul li.nav-shop p{margin-top:0 !important;}
+
+@media screen and (min-width: 641px) {
+    .footer{
+        left:0 !important;
+        right:0 !important;
+        margin-left:auto !important;
+        margin-right:auto !important;
+        width:100% !important;
+        max-width:640px !important;
+    }
+}
+
+/* 底部导航选中态 */
+.footer ul li.active p{color:#ff8567 !important;}

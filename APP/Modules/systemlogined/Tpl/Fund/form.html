@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>编辑基金</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.group-title{margin:18px 0 8px;padding-left:8px;border-left:3px solid #ff7387;font-weight:bold;font-size:14px;}
+			.controls .hint{margin-left:8px;color:#999;font-size:12px;}
+			textarea{width:60%;height:120px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">众权基金</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active"><if condition="$vo">编辑基金<else />新增基金</if></li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Fund/save')}" enctype="multipart/form-data">
+						<input type="hidden" name="id" value="{$vo.id}" />
+
+						<div class="group-title">基本信息</div>
+						<div class="control-group">
+							<label class="control-label" for="name">基金名称 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="name" name="name" value="{$vo.name}" class="input-xxlarge" placeholder="如：众权稳健成长一号" />
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="code">基金代码</label>
+							<div class="controls">
+								<input type="text" id="code" name="code" value="{$vo.code}" class="input-medium" placeholder="如：ZQ001" />
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="intro">一句话简介</label>
+							<div class="controls">
+								<input type="text" id="intro" name="intro" value="{$vo.intro}" class="input-xxlarge" />
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="cover">基金封面</label>
+							<div class="controls">
+								<input type="file" id="cover" name="cover" />
+								<if condition="$vo['cover']">
+									<div style="margin-top:8px;"><img src="/Public/Funduploads/{$vo.cover}" style="width:160px;border-radius:4px;" /></div>
+								</if>
+								<span class="hint">建议尺寸 750x400，jpg/png，2MB 以内</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="content">基金介绍</label>
+							<div class="controls">
+								<textarea id="content" name="content" placeholder="投资方向、风控说明、收益来源等">{$vo.content}</textarea>
+							</div>
+						</div>
+
+						<div class="group-title">交易规则</div>
+						<div class="control-group">
+							<label class="control-label" for="net_value">当前净值 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="net_value" name="net_value" class="input-small" value="{$vo.net_value|default=1.0000}" />
+								<span class="hint">保留4位小数，如 1.0000；净值变动请使用「净值发布」</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="min_amount">起购金额</label>
+							<div class="controls">
+								<input type="text" id="min_amount" name="min_amount" class="input-small" value="{$vo.min_amount|default=0}" /> 元
+								<span class="hint">0 表示不限制</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="hold_days">持有期限制</label>
+							<div class="controls">
+								<input type="text" id="hold_days" name="hold_days" class="input-mini" value="{$vo.hold_days|default=0}" /> 天
+								<span class="hint">申购后需持有满该天数才能赎回，0 表示不限</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="redeem_fee_rate">赎回费率</label>
+							<div class="controls">
+								<input type="text" id="redeem_fee_rate" name="redeem_fee_rate" class="input-mini" value="{$vo.redeem_fee_rate|default=0}" /> %
+								<span class="hint">赎回时按赎回金额收取，0 表示免手续费</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="status">状态</label>
+							<div class="controls">
+								<select id="status" name="status">
+									<option value="1" <if condition="$vo['status'] neq 0">selected</if>>申购中（上架）</option>
+									<option value="0" <if condition="$vo['status'] eq 0 and $vo['id']">selected</if>>已下架</option>
+								</select>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="sort">排序</label>
+							<div class="controls">
+								<input type="text" id="sort" name="sort" class="input-mini" value="{$vo.sort|default=0}" />
+								<span class="hint">数字越小越靠前</span>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存</button>
+							<a href="{:U(GROUP_NAME.'/Fund/index')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>回购设置</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.controls .hint{margin-left:8px;color:#999;font-size:12px;}
+			textarea{width:420px;height:90px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li><i class="icon-home"></i><a href="#">Home</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li><a href="#">平台回购</a><span class="divider"><i class="icon-angle-right"></i></span></li>
+						<li class="active">回购设置</li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Buyback/saveSetting')}">
+						<div class="control-group">
+							<label class="control-label">回购开关</label>
+							<div class="controls">
+								<select name="status">
+									<option value="1" <if condition="$cfg['status'] eq 1">selected</if>>开放</option>
+									<option value="0" <if condition="$cfg['status'] eq 0 and $cfg['id']">selected</if>>关闭</option>
+								</select>
+								<span class="hint">关闭后前台不能提交回购</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label">回购单价</label>
+							<div class="controls">
+								<input type="text" name="price" class="input-small" value="{$cfg.price}" /> 元/枚
+								<span class="hint">平台按此价格回收会员的 PCO</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label">单笔最低数量</label>
+							<div class="controls">
+								<input type="text" name="min_num" class="input-small" value="{$cfg.min_num}" /> 枚
+								<span class="hint">0 表示不限制</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label">每人每日上限</label>
+							<div class="controls">
+								<input type="text" name="daily_max" class="input-small" value="{$cfg.daily_max}" /> 枚
+								<span class="hint">0 表示不限制，超出后当天不能再回购</span>
+							</div>
+						</div>
+
+						<div class="control-group">
+							<label class="control-label">回购说明</label>
+							<div class="controls">
+								<textarea name="notice">{$cfg.notice}</textarea>
+								<span class="hint">展示在前台回购页顶部</span>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存设置</button>
+							<a href="{:U(GROUP_NAME.'/Buyback/index')}" class="btn">返回记录</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+	</body>
+</html>

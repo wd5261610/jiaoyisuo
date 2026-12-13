@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>合伙人等级设置</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link href="__PUBLIC__/css/bootstrap.min.css" rel="stylesheet" />
+		<link href="__PUBLIC__/css/bootstrap-responsive.min.css" rel="stylesheet" />
+		<link rel="stylesheet" href="__PUBLIC__/css/font-awesome.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-responsive.min.css" />
+		<link rel="stylesheet" href="__PUBLIC__/css/bbc-skins.min.css" />
+		<style type="text/css">
+			body{margin-right:20px;}
+			.form-horizontal .control-label{width:130px;}
+			.form-horizontal .controls{margin-left:150px;}
+			.group-title{margin:18px 0 10px;padding-left:8px;border-left:3px solid #438eb9;font-weight:bold;color:#438eb9;}
+			.hint{color:#999;font-size:12px;}
+		</style>
+	</head>
+
+	<body>
+		<include file="Public:navbar" />
+
+		<div class="container-fluid" id="main-container">
+			<a id="menu-toggler" href="#"><span></span></a>
+			<include file="Public:sidebar" />
+
+			<div id="main-content" class="clearfix">
+				<div id="breadcrumbs">
+					<ul class="breadcrumb">
+						<li>
+							<i class="icon-home"></i>
+							<a href="#">Home</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li>
+							<a href="{:U(GROUP_NAME.'/Partner/index')}">合伙人管理</a>
+							<span class="divider"><i class="icon-angle-right"></i></span>
+						</li>
+						<li class="active"><if condition="$vo">编辑等级<else />新增等级</if></li>
+					</ul>
+				</div>
+
+				<div id="page-content" class="clearfix">
+					<form class="form-horizontal" method="post" action="{:U(GROUP_NAME.'/Partner/saveLevel')}">
+						<input type="hidden" name="id" value="{$vo.id}" />
+
+						<div class="group-title">基本信息</div>
+						<div class="control-group">
+							<label class="control-label" for="name">等级名称 <span style="color:#f00;">*</span></label>
+							<div class="controls">
+								<input type="text" id="name" name="name" value="{$vo.name}" placeholder="如：金牌合伙人" />
+								<span class="hint">显示给会员的等级名称</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="sort">排序</label>
+							<div class="controls">
+								<input type="text" id="sort" name="sort" class="input-mini" value="{$vo.sort|default=0}" />
+								<span class="hint">数字越小越靠前</span>
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="status">状态</label>
+							<div class="controls">
+								<select id="status" name="status">
+									<option value="1" <if condition="$vo['status'] neq 0">selected</if>>启用</option>
+									<option value="0" <if condition="$vo['status'] eq 0">selected</if>>停用</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="group-title">升级条件</div>
+						<div class="control-group">
+							<label class="control-label" for="min_direct">直推人数</label>
+							<div class="controls">
+								<input type="text" id="min_direct" name="min_direct" class="input-mini" value="{$vo.min_direct|default=0}" /> 人
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="min_team">团队人数</label>
+							<div class="controls">
+								<input type="text" id="min_team" name="min_team" class="input-mini" value="{$vo.min_team|default=0}" /> 人
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="min_team_perf">团队业绩</label>
+							<div class="controls">
+								<input type="text" id="min_team_perf" name="min_team_perf" class="input-small" value="{$vo.min_team_perf|default=0}" /> 元
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="min_self_perf">个人业绩</label>
+							<div class="controls">
+								<input type="text" id="min_self_perf" name="min_self_perf" class="input-small" value="{$vo.min_self_perf|default=0}" /> 元
+							</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="upgrade_type">升级方式</label>
+							<div class="controls">
+								<select id="upgrade_type" name="upgrade_type">
+									<option value="0" <if condition="$vo['upgrade_type'] neq 1">selected</if>>自动升级</option>
+									<option value="1" <if condition="$vo['upgrade_type'] eq 1">selected</if>>人工审核</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="group-title">返佣比例（单位 %）</div>
+						<div class="control-group">
+							<label class="control-label" for="self_rate">自购返佣</label>
+							<div class="controls"><input type="text" id="self_rate" name="self_rate" class="input-mini" value="{$vo.self_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="first_rate">一级返佣</label>
+							<div class="controls"><input type="text" id="first_rate" name="first_rate" class="input-mini" value="{$vo.first_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="second_rate">二级返佣</label>
+							<div class="controls"><input type="text" id="second_rate" name="second_rate" class="input-mini" value="{$vo.second_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="third_rate">三级返佣</label>
+							<div class="controls"><input type="text" id="third_rate" name="third_rate" class="input-mini" value="{$vo.third_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="team_rate">团队奖</label>
+							<div class="controls"><input type="text" id="team_rate" name="team_rate" class="input-mini" value="{$vo.team_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="equal_rate">平级奖</label>
+							<div class="controls"><input type="text" id="equal_rate" name="equal_rate" class="input-mini" value="{$vo.equal_rate|default=0}" /> %</div>
+						</div>
+						<div class="control-group">
+							<label class="control-label" for="dividend_rate">全球分红</label>
+							<div class="controls"><input type="text" id="dividend_rate" name="dividend_rate" class="input-mini" value="{$vo.dividend_rate|default=0}" /> %</div>
+						</div>
+
+						<div class="group-title">备注</div>
+						<div class="control-group">
+							<label class="control-label" for="remark">说明</label>
+							<div class="controls">
+								<textarea id="remark" name="remark" rows="3" style="width:420px;">{$vo.remark}</textarea>
+							</div>
+						</div>
+
+						<div class="form-actions">
+							<button type="submit" class="btn btn-info">保存</button>
+							<a href="{:U(GROUP_NAME.'/Partner/index')}" class="btn">返回列表</a>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<script src="__PUBLIC__/js/jquery-1.9.1.min.js"></script>
+		<script src="__PUBLIC__/js/bootstrap.min.js"></script>
+		<script src="__PUBLIC__/js/bbc-elements.min.js"></script>
+		<script src="__PUBLIC__/js/bbc.min.js"></script>
+	</body>
+</html>
